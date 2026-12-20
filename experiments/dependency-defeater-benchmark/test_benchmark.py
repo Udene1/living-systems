@@ -35,7 +35,8 @@ class BenchmarkTests(unittest.TestCase):
             for case in result["case_results"]:
                 if worlds[case["scenario"]].unobservable:
                     self.assertFalse(case["found"])
-                    self.assertTrue(case["correct_abstention"])\n                    self.assertEqual(case["positive_probes"], [])
+                    self.assertTrue(case["correct_abstention"])
+                    self.assertEqual(case["positive_probes"], [])
 
     def test_greedy_and_diverse_policies_select_only_available_probes(self):
         scenarios, worlds = benchmark.generate(7, 14)
