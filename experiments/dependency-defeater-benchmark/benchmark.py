@@ -28,12 +28,12 @@ class Scenario:
     id: str
     candidate_categories: tuple[str, ...]
     probes: tuple[Probe, ...]
-    evidence_unavailable: bool = False
 
 @dataclass(frozen=True)
 class HiddenWorld:
     category: str
     outcomes: dict[str, bool]
+    unobservable: bool
 
 def generate(seed: int, cases: int) -> tuple[list[Scenario], dict[str, HiddenWorld]]:
     rng = random.Random(seed)
@@ -59,7 +59,7 @@ def generate(seed: int, cases: int) -> tuple[list[Scenario], dict[str, HiddenWor
                 outcomes[probe.id] = (rng.random() < (0.82 if hit else 0.08))
         scenario_id = f"case-{rng.getrandbits(32):08x}"
         scenarios.append(Scenario(scenario_id, candidates, tuple(probes), unavailable))
-        worlds[scenario_id] = HiddenWorld(hidden, outcomes)
+        worlds[scenario_id] = HiddenWorld(hidden, outcomes, unavailable)
     return scenarios, worlds
 
 Policy = Callable[[Scenario, int], list[str]]
@@ -133,8 +133,8 @@ def evaluate(policy: Policy, scenarios: list[Scenario], worlds: dict[str, Hidden
                      "false_positive_probes": false, "abstained": abstained,
                      "correct_abstention": world.unobservable and abstained})
     n = len(rows)
-    discoverable = sum(not s.evidence_unavailable for s in scenarios)
-    found = sum(r["found"] for r in rows if not next(s for s in scenarios if s.id == r["scenario"]).evidence_unavailable)
+    discoverable = sum(not worlds[s.id].unobservable for s in scenarios)
+    found = sum(r["found"] for r in rows if not worlds[r["scenario"]].unobservable)
     return {"policy": policy.__name__, "seed": None, "budget_per_case": budget,
             "cases": n, "discoverable_cases": discoverable, "found": found,
             "recall_on_discoverable_cases": round(found / discoverable, 4) if discoverable else None,
