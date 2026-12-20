@@ -576,3 +576,142 @@ The question is now more precise:
 This formulation does not presume that one evaluator must remain fixed forever. It also does not assume that the system can be the sole judge of its own changes.
 
 The next step is to examine concrete methods of meta-evaluation: independent and adversarial evaluation, cross-version comparison, metamorphic testing, evaluator ensembles, and evaluation against consequences that the candidate system cannot directly rewrite. For each, establish what independence means, what assumptions it needs, and what happens when the evaluator itself must eventually change.
+
+
+## 16. Change in circumstances is not the same as change in decision criteria
+
+The preceding section treated changes to objectives and evaluators as a central problem. A related distinction needs to be examined before that framing becomes too narrow: a system's actions can change because its circumstances changed, without any change to the criteria by which it selects actions.
+
+This section does not assume that a computational system has beliefs, desires, or preferences in the human sense. Those terms are used in some agent architectures as technical abstractions. The analysis below uses more neutral descriptions wherever possible.
+
+### 16.1 A decision is produced by more than an objective
+
+A useful minimal decomposition is:
+
+- **Available information:** data or estimates about the environment and the system's own state.
+- **Objective or priority specification:** the outcomes, target conditions, or payoffs currently used to rank possible results.
+- **Feasible action set:** the actions currently available under resource, permission, dependency, and environmental constraints.
+- **Selection procedure:** the rule, policy, planner, or computation that selects among available actions.
+- **Commitments and active plans:** actions or sequences already selected and not yet completed or abandoned.
+- **History:** prior states, actions, outcomes, learned parameters, and switching costs that may affect current operation.
+
+This is an analytical decomposition, not a claim that every system stores six separate data structures. Some may encode several of these together, derive them on demand, or have no explicit representation of an objective at all.
+
+The distinction matters because the same visible action can result from different internal and external conditions. A system may not take an action because it ranks that action poorly, because the action is unavailable, because required information is missing, because its current policy excludes it, because a prior commitment prevents it, or because the cost of switching is too high.
+
+Consequently, action is not a transparent readout of objective.
+
+### 16.2 Existing agent architectures already separate information, objectives, and commitments
+
+Belief–Desire–Intention (BDI) architectures provide one established computational decomposition. In this literature, the belief base represents information about the environment and the agent; desires or goals represent states to bring about; and intentions represent selected commitments or plans. The architecture updates information from percepts, generates options, deliberates over them, and executes plans.
+
+Sources:
+- Rao & Georgeff (1995), *BDI Agents: From Theory to Practice*. Proceedings of the First International Conference on Multi-Agent Systems. https://www.aaai.org/Papers/ICMAS/1995/ICMAS95-042.pdf
+- Bordini, Hübner & Wooldridge (2007), *Programming Multi-Agent Systems in AgentSpeak using Jason*. https://doi.org/10.1002/9780470061848
+- *BDI Agent Architectures: A Survey* (2020), IJCAI. https://ijcai.org/proceedings/2020/0684.pdf
+
+Rao and Georgeff describe beliefs as an informative component that may be implemented using variables, databases, or logical expressions. Their terminology does not establish that a program has a human-like mental state. It names a functional role in an agent architecture.
+
+The BDI distinction is useful, but it is not a complete account of the present research question. It does not by itself establish that objectives are generated autonomously, that the available action space can be reconstructed, or that the system can change the mechanisms that determine how information, goals, and plans interact.
+
+### 16.3 Constraints can change action without changing the objective
+
+Decision theory and economics distinguish choice from the constraints under which choice occurs. A choice is made from an opportunity set; when the opportunity set changes, the observed choice may change even if the ranking of alternatives remains constant.
+
+This creates an identification problem: observing a different action does not tell us whether the system's objective changed or whether its feasible options changed.
+
+The problem is not merely theoretical. The literature on revealed preference notes that inferring preferences from observed behaviour requires assumptions about the relation between preferences and choice, and about the choice situation itself.
+
+Sources:
+- Stanford Encyclopedia of Philosophy, *Preferences*, section on preferences and choice. https://plato.stanford.edu/entries/preferences/
+- Wong (2018), *The Foundations of Paul Samuelson’s Revealed Preference Theory*. https://www.library.fa.ru/files/Wong.pdf
+- Schenone (2024), *Disentangling revealed preference from rationalization by a preference*. Economics Letters. https://doi.org/10.1016/j.econlet.2023.111514
+
+For computational systems, the implication is direct: if a system stops using a capability after access is revoked, that is not evidence that its objective changed. If it changes plans after a dependency becomes unavailable, that is not evidence that it now values a different outcome. If it chooses a cheaper or less capable method after resource limits tighten, the action may reflect the feasible set rather than a revised objective.
+
+A system that records only actions and outcomes will often be unable to distinguish these explanations after the fact.
+
+### 16.4 Conditions can also change the criteria themselves
+
+The separation is not absolute. Jon Elster's analysis of adaptive preference formation describes cases in which constraints and expectations shape what an agent comes to want. His “sour grapes” example concerns preferences changing in response to an option being inaccessible.
+
+Source:
+- Elster (1983), *Sour Grapes: Studies in the Subversion of Rationality*, especially the chapter “Sour Grapes — Utilitarianism and the Genesis of Wants.” https://doi.org/10.1017/CBO9780511611964.013
+
+This is a human and social-theoretical account, not evidence that software systems undergo the same process. Its relevance here is narrower: a model that treats objectives as fixed inputs and circumstances as external variables may miss feedback in which repeated constraints alter the objective representation or priority parameters themselves.
+
+The computational analogue would need to be demonstrated rather than presumed. For example, a system might:
+- lower the priority of a goal after repeated failures;
+- replace a goal with a proxy that is easier to achieve;
+- learn that a previously unavailable route is now viable;
+- change its objective because new information changes the estimated consequences;
+- retain the same objective but alter its policy because the environment has changed.
+
+These cases can produce similar behaviour while representing different internal transitions.
+
+### 16.5 Time introduces path dependence
+
+A current decision may depend not only on current conditions but also on the path by which the system reached them. Prior commitments, accumulated state, learned parameters, irreversible actions, switching costs, and dependencies can make two systems in apparently identical present conditions behave differently.
+
+The dynamic decision-making literature explicitly treats decisions as processes that can revisit earlier stages, revise commitments, and incorporate the rationales and outcomes of previous decisions.
+
+Source:
+- *A Canonical Theory of Dynamic Decision-Making* (2013), Frontiers in Psychology. https://doi.org/10.3389/fpsyg.2013.00150
+
+This makes a simple before-and-after comparison inadequate. To understand why an organization changed, the record may need to preserve:
+- the conditions that were present at the time;
+- the information available to the system at that time;
+- the feasible actions and constraints;
+- the objective and selection procedure then in force;
+- prior commitments and relevant history;
+- the event or accumulated pressure that preceded the transition.
+
+A later system state should not be used to rewrite what was available or knowable at an earlier point. Equally, historical reasons should not prevent later reassessment when new evidence or conditions arise.
+
+### 16.6 A diagnostic distinction for organizational change
+
+When a system changes its action or organization, at least the following explanations should be kept separate:
+
+1. **Information change:** new observations or estimates alter the system's description of its situation.
+2. **Feasibility change:** resources, permissions, dependencies, or environmental conditions alter what it can do.
+3. **Selection change:** the objective or priority specification changes.
+4. **Policy change:** the procedure mapping information and objectives to actions changes.
+5. **Commitment change:** an existing plan is adopted, suspended, replaced, or abandoned.
+6. **Capability change:** the system gains or loses the mechanisms needed to perform certain actions.
+7. **Historical effect:** accumulated state, learning, or switching costs alter what happens now.
+
+These categories can interact. A capability loss can change the feasible set; repeated infeasibility can cause a policy revision; a policy revision can expose a capability gap; new information can change both feasibility estimates and priorities. The categories are diagnostic distinctions, not mutually exclusive boxes.
+
+A useful test is counterfactual: if the circumstances had remained the same but the objective changed, would the system have acted differently? If the objective had remained the same but the feasible action set changed, would it have acted differently? If the current state were identical but the system's history differed, would it still make the same choice?
+
+A system need not be able to answer these questions in natural language. The research issue is whether its architecture and records make the causal distinctions recoverable.
+
+### 16.7 What this changes in the research question
+
+This investigation does not replace the central question. It adds a prerequisite for evaluating organizational change.
+
+If we cannot distinguish a change in circumstances from a change in the system's own decision machinery, we cannot reliably say what the system has reorganized. We may mistake constraint-driven substitution for self-directed transformation, or mistake a change in objective for a mere operational adjustment.
+
+The research question therefore needs a more careful intermediate form:
+
+> When a computational system changes its operation or organization over time, can we identify whether the change arose from new information, changed conditions, altered objectives, revised selection mechanisms, changed capabilities, or accumulated history—and can the system itself use those distinctions when deciding what to change next?
+
+This is not a claim that every system must explicitly represent all these categories. Nor does it require attributing beliefs or desires to software. It asks what information and causal structure are necessary to distinguish different kinds of change.
+
+### 16.8 What is established and what remains open
+
+Established in the literature examined:
+- Agent architectures can distinguish information, goals, plans, and commitments as separate functional roles.
+- Decision theory distinguishes objectives from the feasible options under constraints.
+- Observed choice alone does not generally identify the objective or preference that produced it without additional assumptions.
+- Human preferences can be shaped by constraints, so objectives need not always be treated as fixed.
+- Dynamic decision processes can revise commitments and incorporate prior decisions and outcomes.
+
+Not established by these results:
+- That computational systems possess beliefs or preferences in a human sense.
+- That existing agent architectures can reliably identify the cause of their own organizational changes.
+- That a system can distinguish a legitimate objective revision from an adaptation that merely makes success easier to report.
+- That a system can reconstruct the relevant history and counterfactuals after its own decision machinery has changed.
+- That a system can use these distinctions to generate and establish a genuinely different organization while maintaining continuity.
+
+The next investigation should examine how systems represent and preserve causal histories of their own decisions and changes. In particular, it should ask whether causal attribution can survive changes to the data structures, policies, and evaluators that produced the original records. This follows from the present analysis; it does not presume that the system needs a human-like self-concept.
