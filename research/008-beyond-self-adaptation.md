@@ -1049,3 +1049,120 @@ The more precise research question becomes:
 > When a computational system changes the mechanisms through which it observes and evaluates itself, how can it preserve not just historical records, but the validity, scope, and limits of the claims that can be made from those records?
 
 This question may ultimately require different mechanisms for different claims. The research should not assume that one universal continuity proof exists.
+
+
+## 20. Observational equivalence: when no observer can recover the missing distinction
+
+Sections 17–19 examined provenance, monitor transitions, incomplete traces, semantic drift, and attestation. A deeper limit now needs to be separated from engineering failure: sometimes distinct underlying histories are compatible with exactly the same available observations. In that case, no analysis of those observations alone can determine which history occurred.
+
+### 20.1 Indistinguishable executions are a formal concept
+
+Distributed-computing theory studies what a process can know from its local state and received messages. Two global configurations are indistinguishable to a process when they leave that process in the same local state. If the process has the same state in two possible executions, it cannot distinguish which execution it is in using that state alone.
+
+The standard treatment makes this an explicit method for proving impossibility and lower bounds: if two executions require different answers but are indistinguishable to the process that must answer, no deterministic procedure based only on that process's information can always answer correctly.
+
+Source:
+- Attiya & Welch, *Distributed Computing: Fundamentals, Simulations, and Advanced Topics*, chapter on indistinguishability. https://www.cs.toronto.edu/~faith/chapters1and2.pdf
+
+This is not a claim that all distributed systems are unknowable. It is a conditional result: given a model of what information reaches a process, some distinctions between global executions may not be available to that process.
+
+### 20.2 A simple example
+
+Consider two histories:
+
+- **History A:** a remote component receives a command and applies it, but the acknowledgement is lost.
+- **History B:** the command never reaches the remote component.
+
+From the sender's perspective, both histories may produce the same local record: command sent, no acknowledgement received.
+
+If no other evidence is available, the sender cannot determine whether the remote operation occurred. Retrying may be safe for an idempotent operation, unsafe for a non-idempotent operation, or require a query against the remote system. The correct response depends on additional system properties, not on pretending the original record resolves the ambiguity.
+
+The point generalizes: a record of an attempted transition is not necessarily a record of its completion. A record of no acknowledgement is not proof of non-execution. A record of an observer's silence is not proof that nothing happened.
+
+### 20.3 The same limit appears in causal inference
+
+Causal inference distinguishes observed association from causal effect. Causal effects concern counterfactual outcomes—what would have happened under a different intervention—which are not simultaneously observed. Whether a causal quantity can be identified depends on assumptions about the causal model and the data-generating process.
+
+Pearl's formal treatment of identifiability gives a useful criterion: a quantity is identifiable within a model class when every model in that class that produces the same observable distribution also gives the same value for that quantity. If two compatible models agree on the observations but disagree about the causal quantity, the quantity is not identifiable from those observations under that model class.
+
+Sources:
+- Pearl & Paz (2014), *Confounding Equivalence in Causal Inference*. Journal of Causal Inference, 2(1), 75–93. https://doi.org/10.1515/jci-2013-0020
+- Pearl, *Probabilistic and Causal Inference: The Works of Judea Pearl*, discussion of identifiability. https://ftp.cs.ucla.edu/pub/stat_ser/ACMBook-published-2022.pdf
+
+This is a precise way to frame a problem in self-reorganization. Suppose a system changes its architecture and subsequently performs better. The observed record may be consistent with several explanations:
+- the new architecture caused the improvement;
+- a simultaneous environmental change caused it;
+- the evaluation procedure changed;
+- an unrecorded capability or dependency changed;
+- the apparent improvement is measurement noise.
+
+Unless the relevant causal quantity is identifiable under defensible assumptions, the system cannot infer from the before-and-after record alone which explanation is correct.
+
+### 20.4 More computation cannot recover information that was never distinguished
+
+Suppose two possible histories produce the same complete record available to the system. Any deterministic analysis that receives only that record receives identical input in both cases. It must therefore produce the same output for both. If the correct answer differs between the histories, the analysis must be wrong in at least one case.
+
+A probabilistic procedure may express uncertainty or assign probabilities if it has a justified prior or statistical model. But that does not turn the missing historical distinction into observed fact. The result depends on the added assumptions or prior information.
+
+This establishes an important boundary:
+- Better algorithms can extract information already present in observations.
+- Additional sensors or independent records can introduce new information.
+- Model assumptions can make an inference possible, but the conclusion is conditional on those assumptions.
+- No algorithm can uniquely reconstruct a distinction that the available evidence and assumptions leave unresolved.
+
+### 20.5 Observational equivalence can be broken, but not retroactively by wish
+
+There are several ways to distinguish histories that were previously observationally equivalent:
+- add an independent observation channel;
+- query the affected component or external environment;
+- use a transaction protocol that records durable completion;
+- introduce identifiers, sequence numbers, or causal metadata before the transition;
+- constrain operations so retries and partial completion have defined semantics;
+- use assumptions about the environment that rule out some histories.
+
+These approaches do not all solve the same problem. Some prevent ambiguity in future operations. Some provide additional evidence after an event. Some merely reduce the set of plausible explanations by adding assumptions.
+
+If the missing event was not observed and no independent evidence survives, a later observer cannot manufacture certainty about that past event. The correct historical result may remain unknown permanently.
+
+### 20.6 Implications for a system that changes itself
+
+A system capable of changing its own architecture, evaluator, or observation mechanisms faces a special version of this issue.
+
+It may be tempted to reconstruct its past using its current model of what its earlier components meant. But if the old and new models are not semantically equivalent, or if relevant events were never recorded, the reconstruction may be underdetermined.
+
+A system should therefore distinguish:
+- **observed history:** events directly recorded by a specified observation mechanism;
+- **derived history:** events or causes inferred from records and assumptions;
+- **alternative histories:** other explanations consistent with the evidence;
+- **unrecoverable distinctions:** differences that no surviving evidence can resolve;
+- **newly acquired evidence:** information obtained after the original transition that narrows the possibilities.
+
+These categories prevent an inferred explanation from silently becoming a purported observation.
+
+### 20.7 What is established and what remains open
+
+Established in the literature examined:
+- Indistinguishability of executions is a formal method for proving limits on what distributed processes can know.
+- Distinct global executions can be indistinguishable to a process with limited local information.
+- Causal quantities are identifiable only relative to a model class and assumptions that make them uniquely determined by observations.
+- Missing acknowledgements and incomplete traces can leave multiple execution histories consistent with the same local record.
+- Additional sensors, protocols, assumptions, or independent evidence can distinguish some histories, but do not guarantee recovery of every past event.
+
+Not established by these results:
+- That a self-reorganizing computational system can reliably determine which of its own historical changes are identifiable.
+- That it can preserve the assumptions under which prior causal conclusions were valid while changing its own models.
+- That it can detect every distinction made unrecoverable by changes to its observation mechanisms.
+- That there is a general procedure for deciding which additional observations are worth acquiring before a future reorganization.
+- That a system can always distinguish an actual organizational improvement from alternative causal explanations using its own records.
+
+### 20.8 Revised research question
+
+The problem should no longer be framed as preserving a complete account of every past event. That may be impossible once distinctions have been lost.
+
+A more defensible question is:
+
+> Can a computational system identify which claims about its own history are supported, which depend on assumptions, and which are no longer recoverable—and can it preserve that distinction while changing its own organization and observation mechanisms?
+
+This question is narrower than universal self-knowledge. It concerns the limits of justified claims under changing computational organization.
+
+The next investigation should examine whether a system can maintain explicit uncertainty and provenance of assumptions across model replacement, and whether it can decide when to acquire new independent evidence before making an irreversible organizational change.
