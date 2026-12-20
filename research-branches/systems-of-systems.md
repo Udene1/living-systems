@@ -252,3 +252,34 @@ The broad idea of a self-governing computational collective is not new. Normativ
 The possible research opportunity, if one survives further investigation, lies in the interaction between institutional change, changing authority, changing evaluators, and continuity under concurrent structural transformation. It is not yet clear whether this is a distinct research problem or a combination of existing problems.
 
 Keep this branch exploratory. Do not claim novelty, create a design, or change the main research direction on the basis of this evidence alone.
+
+
+### 4. Normative change has its own formal theory—and trade-offs
+
+Boella, Pigozzi, and van der Torre (2009) develop a framework for normative system change by adapting ideas from AGM belief revision to rule-based norms. They study expansion, contraction, and revision: adding norms, removing norms, and changing a normative system in response to potentially conflicting norms.
+
+The paper identifies a significant formal difficulty: some familiar AGM postulates cannot be expressed for their norm representation, while other properties are consistent only under some input/output logics and not others. It also notes that adding or revising norms can make a normative system increasingly complex, creating a need to identify and remove redundancy.
+
+This gives us a more exact result than the broad idea of recursive governance: even the formal semantics of changing a rule system involve trade-offs. A change operation cannot simply be assumed to preserve every desirable property.
+
+Scope matters. The paper's abstract model focuses on regulative norms and formal properties of norm change. It does not solve the wider operational problem of a collective changing the institutions, roles, authorities, adaptation procedures, and assurance mechanisms responsible for governing those changes.
+
+Source: Boella, Pigozzi & van der Torre (2009), [Normative Framework for Normative System Change](https://doi.org/10.1145/1558013.1558036).
+
+## Updated assessment after formal norm-change work
+
+We now have evidence for all of the following as established topics:
+- institutional rules that define roles and powers;
+- rules that specify who may modify a normative system;
+- distributed and nested normative authorities;
+- formal operations for expanding, contracting, and revising norm sets;
+- runtime detection, design, and execution of regulation changes;
+- constitutive and regulative norms governing the adaptation process itself.
+
+The unresolved issue must therefore be stated more carefully than "who changes the rules?" Existing models already answer that in several ways.
+
+A narrower possible issue is the **dependency structure of change**: when the rules, roles, agents, and mechanisms that authorize and evaluate changes are themselves being revised, what guarantees—if any—make the sequence coherent, non-contradictory, and continuous?
+
+The literature examined so far does not establish that this is a new or unsolved problem. It does establish that change properties are logic-dependent and that the authority to change rules is itself represented through further institutional rules.
+
+This is enough to justify a focused comparison of formal change models, but not enough to justify a new architecture or a novelty claim.
