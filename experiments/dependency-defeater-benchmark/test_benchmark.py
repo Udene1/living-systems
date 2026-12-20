@@ -11,7 +11,7 @@ class BenchmarkTests(unittest.TestCase):
             self.assertFalse(hasattr(scenario, "evidence_unavailable"))
         self.assertTrue(all(hasattr(world, "unobservable") for world in worlds.values()))
 
-    def test_generation_is_reproducible_for_same_seed(self):
+    def test_each_discoverable_case_has_a_discriminating_probe(self):\n        scenarios, worlds = benchmark.generate(2026, 70)\n        for scenario in scenarios:\n            if not worlds[scenario.id].unobservable:\n                self.assertTrue(any(worlds[scenario.id].category in p.covers for p in scenario.probes))\n\n    def test_generation_is_reproducible_for_same_seed(self):
         a, aw = benchmark.generate(99, 21)
         b, bw = benchmark.generate(99, 21)
         self.assertEqual(a, b)
