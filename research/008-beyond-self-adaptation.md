@@ -283,3 +283,179 @@ These examples reveal three distinct generative routes:
 All three are relevant to organizational generation. None alone demonstrates the complete target of a continuing computational individual that can recognize inadequacy, generate a different organization, and maintain continuity through the change.
 
 The next useful comparison is with program synthesis and meta-programming. There we can ask whether a computational system can change not only the programs it produces, but also the language, representation, search process, and evaluative machinery through which it produces programs.
+
+
+## 13. Program synthesis and systems that evolve their own generative machinery
+
+The question is not only whether a system can generate new programs. It is whether it can change the machinery by which programs, strategies, or successor systems are generated. Several research traditions already address parts of this problem.
+
+### 13.1 DreamCoder: the language of synthesis can grow
+
+DreamCoder performs inductive program synthesis while learning a library of reusable symbolic abstractions. Its wake-sleep process alternates between:
+- exploring for programs that solve supplied tasks;
+- compressing recurring program structures into new abstractions;
+- extending the domain-specific language (DSL) with those abstractions;
+- training a neural search policy to make later synthesis more effective.
+
+The library and search policy bootstrap one another. The system therefore changes more than the programs it produces: it changes the vocabulary in which future programs can be expressed and improves the policy that searches that vocabulary.
+
+Sources:
+- Ellis et al. (2021), *DreamCoder: Bootstrapping Inductive Program Synthesis with Wake-Sleep Library Learning*. PLDI. https://doi.org/10.1145/3453483.3454080
+- Ellis et al. (2023), *DreamCoder: Growing generalizable, interpretable knowledge with wake-sleep Bayesian program learning*. Philosophical Transactions of the Royal Society A. https://doi.org/10.1098/rsta.2022.0050
+
+**What changes:** the library of abstractions and learned search policy.
+
+**What remains specified:** the underlying language and execution machinery, synthesis and compression procedures, neural architecture/training approach, task examples, and evaluation framework. Learned abstractions enlarge and reorganize the effective DSL; this is not equivalent to replacing the entire interpreter or inventing an unrestricted new computational substrate.
+
+This is a meaningful counterexample to the claim that synthesis always searches a completely fixed vocabulary. The vocabulary can grow. But the mechanism that permits and evaluates that growth remains substantially designed.
+
+### 13.2 Promptbreeder: the mutation process can evolve too
+
+Promptbreeder evolves task prompts using an LLM and a population-based search procedure. Its self-reference is more specific than simply asking a model to improve its instructions:
+- task prompts are varied by mutation prompts;
+- mutation prompts are themselves evolved;
+- hyper-mutation prompts can modify mutation prompts;
+- the resulting task prompts are evaluated on a training set.
+
+The paper explicitly describes this as evolution of evolvability: the system changes part of the process by which it changes its task-solving strategy.
+
+Source:
+- Fernando et al. (2024), *Promptbreeder: Self-Referential Self-Improvement via Prompt Evolution*. Proceedings of ICML, PMLR 235, 13481–13544. https://proceedings.mlr.press/v235/fernando24a.html
+
+**What changes:** task prompts and the prompts that govern their mutation.
+
+**What remains specified:** the underlying LLM, the general evolutionary procedure, the evaluation task and training data, and the overall representation of the evolving units. The system does not rewrite the model's architecture or replace the evaluator that determines prompt fitness.
+
+This demonstrates a genuine recursive improvement mechanism, but within a deliberately bounded adaptation domain.
+
+### 13.3 Autoconstructive evolution: individuals encode how they reproduce
+
+This is one of the closest precedents to the deeper question.
+
+In conventional genetic programming, candidate programs evolve while reproduction, mutation, and crossover are supplied by the experimenter. In autoconstructive evolution, individuals encode not only candidate solutions but also their own methods for generating and varying offspring. Those methods can therefore evolve along with the problem-solving programs.
+
+Sources:
+- Spector (2001), *Autoconstructive Evolution: Push, PushGP, and Pushpop*. GECCO. https://faculty.hampshire.edu/lspector/pubs/ace.pdf
+- Spector et al. (2016), *Evolution Evolves with Autoconstruction*. https://doi.org/10.1145/2908961.2931727
+
+The 2016 AutoDoG work reports a new approach capable of solving at least some harder synthesis problems than earlier autoconstructive systems. The authors are careful: their evidence includes visualizations from single successful runs, and they say further study is needed to identify which design features explain the improvement.
+
+The limitations are revealing. Even autoconstructive systems require designers to decide:
+- which instructions are available for offspring variation;
+- how individuals can access other individuals;
+- when reproduction occurs relative to fitness assessment;
+- how cloning and pathological replication are constrained;
+- how parent selection and diversity are maintained.
+
+Earlier Pushpop systems could solve relatively simple problems and sometimes reached suboptimal equilibria. The 2016 paper does not establish that autoconstructive evolution generally outperforms conventional evolutionary computation.
+
+**What changes:** the variation and reproduction procedures encoded by individuals.
+
+**What remains specified:** the representational framework, available instruction mechanisms, population and evaluation arrangements, and constraints governing the evolutionary process.
+
+This is a substantial result. It means that the mechanism producing future variation need not be wholly external to the evolving individuals. It does not mean every condition of evolution is itself open to evolution.
+
+### 13.4 Darwin Gödel Machine: the system modifies its own implementation
+
+The Darwin Gödel Machine (DGM) is a more recent example of self-referential software improvement. It modifies its own coding-agent codebase, evaluates descendants on coding benchmarks, and keeps an archive from which later modifications can branch.
+
+The reported experiments improved performance on SWE-bench from 20.0% to 50.0%, and on Polyglot from 14.2% to 30.7%. The changes included better code-editing tools, long-context handling, and peer-review mechanisms.
+
+Source:
+- Zhang et al. (2025), *Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents*. https://arxiv.org/abs/2505.22954
+
+The paper explicitly identifies an important boundary: archive maintenance and parent selection—the open-ended exploration process—are fixed and not modifiable by the DGM. The experiments also use frozen pretrained foundation models; rewriting the training scripts or training a new foundation model is proposed as future work, not demonstrated.
+
+The benchmark is an external evaluator. It estimates coding performance, and the system assumes that improvement on coding tasks is a useful proxy for improvement in its ability to self-modify.
+
+A further caution comes from a 2026 preprint analysing public DGM logs. Across 145 eligible modifications, the author found no detectable target-specific advantage from the failure feedback shown to the system. Controlled experiments found more nuanced results: directed repair occurred in some settings, but did not reliably imply held-out improvement. The paper also identifies limitations in the available logs and experiments.
+
+Source:
+- He (2026), *Does Failure Feedback Direct Agent Self-Modification?* https://arxiv.org/abs/2610.14662
+
+This does not invalidate DGM's reported benchmark improvements. It challenges a stronger interpretation: observed improvement after self-modification does not by itself prove that the system understood and repaired the particular failure that motivated the change.
+
+**What changes:** the coding agent's own implementation and some of its problem-solving and self-modification capabilities.
+
+**What remains specified or external:** the foundation model, the outer archive and parent-selection procedure, the benchmark-based evaluation regime, and the experimental infrastructure.
+
+DGM is a strong precedent for recursive software improvement, but not yet a system that can reorganize every mechanism responsible for its own evolution.
+
+### 13.5 Reflection across languages is possible, but not the same as generative autonomy
+
+Inter-language reflection research studies systems in which one language can reason about and causally modify another language's computational structures. This extends reflection beyond a single language's self-description.
+
+Source:
+- Gybels et al. (2006), *Inter-language reflection: A conceptual model and its implementation*. Computer Languages, Systems & Structures, 32(2–3), 109–124. https://doi.org/10.1016/j.cl.2005.10.003
+
+This matters because the boundary between a system and the language used to describe it need not be absolute. But a reflective mechanism that can inspect and modify language structures is not, by that fact alone, capable of generating and establishing a new organization for its continued operation. Causal access to a representation is a capability; the origin, scope, and evaluation of new representations are separate questions.
+
+### 13.6 A more precise map of what can change
+
+The examined work suggests that the phrase "the system changes itself" is too coarse. At least six distinct objects of change should be tracked:
+
+1. **Produced programs or behaviours:** the system changes what it does.
+2. **Representational vocabulary:** it adds abstractions or primitives through which future programs can be expressed.
+3. **Search and construction procedures:** it changes how candidates are generated and explored.
+4. **Variation and reproduction mechanisms:** it changes how future versions or offspring are produced.
+5. **Evaluation and selection:** it changes how candidates are judged and retained.
+6. **Execution and organizational substrate:** it changes the machinery and relationships that make the system operate.
+
+The examples cover different subsets:
+
+| System | Demonstrated change | Important boundary |
+|---|---|---|
+| DreamCoder | DSL abstractions and learned search policy | Underlying synthesis/execution framework remains specified |
+| Promptbreeder | Task prompts and mutation prompts | LLM and evolutionary/evaluation framework remain specified |
+| Autoconstructive evolution | Individual-encoded variation/reproduction | Evolutionary environment and meta-level constraints remain designed |
+| Darwin Gödel Machine | Agent codebase and capabilities | Outer exploration process and foundation model remain fixed |
+| Inter-language reflection | Causally connected cross-language modification | Reflection does not itself establish open-ended organizational generation |
+
+This table is not a ranking. These systems have different objectives and units of analysis.
+
+### 13.7 An important correction to the project's question
+
+The literature makes it untenable to frame the problem as whether a system can change its own programs, language, search strategy, or even reproduction mechanism. Those things have all been explored.
+
+The more difficult issue is how changes across these layers relate to one another.
+
+For example:
+- A system may evolve a better search procedure but remain unable to change the language it searches.
+- It may expand its language but lack a way to replace the interpreter that gives the language meaning.
+- It may change its mutation process while relying on a fixed evaluator that rewards a narrow class of outcomes.
+- It may modify its evaluator but lack a reliable way to distinguish genuine improvement from reward manipulation.
+- It may generate a successor organization without establishing whether the original system continued or was replaced.
+
+These are not necessarily failures of the cited systems. They are boundaries of what their respective experiments set out to demonstrate.
+
+A further methodological distinction is necessary: changing a mechanism is not the same as changing the conditions under which that mechanism is judged. The DGM's benchmark gains, for example, are evidence of improved benchmark performance under the specified evaluation regime. They are not proof of improvement in every capacity relevant to the system's continued operation.
+
+### 13.8 Interim conclusion
+
+The strongest result from this examination is that **generative machinery can itself be made endogenous to a computational evolutionary process**. Autoconstructive evolution demonstrates this directly for variation and reproduction. DreamCoder demonstrates growth in the vocabulary and search policy used for synthesis. Promptbreeder evolves part of its own mutation process. DGM demonstrates empirical improvement through modification of its own software implementation.
+
+This is already a substantial body of precedent. We should not claim that the project is the first to investigate recursive self-modification or evolving generative mechanisms.
+
+What remains unestablished in the work examined is a general account of a continuing computational organization that can:
+- recognize that the mechanisms defining its current range of possible organization are inadequate;
+- generate alternatives that may require changes across multiple generative layers;
+- establish the new mechanisms and their dependencies in operation;
+- assess changes without assuming that the current evaluator is always sufficient;
+- preserve or reconstruct the continuity of the organization through the transition.
+
+This is a boundary in the literature reviewed, not a demonstrated impossibility or a novelty claim.
+
+## 14. Next investigation: when the evaluator changes
+
+The next investigation should focus on a problem now visible across DreamCoder, Promptbreeder, autoconstructive evolution, and DGM:
+
+**What happens when a system changes the mechanism by which it judges whether its own changes are improvements?**
+
+Study:
+1. Co-evolution of representations, generators, and evaluators.
+2. Reward hacking and specification gaming in systems that modify themselves.
+3. Multi-objective and quality-diversity methods that preserve alternatives rather than selecting only the current top scorer.
+4. Formal and empirical methods for evaluating a changed evaluator.
+5. Cases where a system's old and new evaluation procedures disagree about the same candidate.
+
+Do not assume the evaluator must be immutable. Do not assume it can safely be changed by the same process it evaluates. First establish what existing research has achieved and where its guarantees end.
