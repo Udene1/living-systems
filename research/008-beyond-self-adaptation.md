@@ -3767,3 +3767,118 @@ The next step should be a comparison matrix and a small adversarial test suite, 
 5. a proposed semantic-change policy whose own acceptance criteria are challenged by new evidence.
 
 If the combined baseline handles all five, this candidate is not a new computational paradigm. If it fails, we must identify the exact missing operation and show why existing methods cannot supply it.
+
+
+---
+
+## 41. Adversarial test of the combined baseline: what it handles, and where it becomes conditional
+
+The proposed baseline combines semantic versioning, provenance, assumption tracking, active diagnosis, runtime assurance, and change-impact analysis. This section tests the five cases from Section 40 against the capabilities established in the literature. It is an analytical comparison, not an implementation benchmark.
+
+### 41.1 Baseline architecture
+
+Assume the baseline stores:
+- immutable event records and their source metadata;
+- versioned schemas, ontologies, and interpretation rules;
+- explicit assumptions used to derive claims;
+- provenance links from claims to evidence, models, and transformations;
+- a dependency graph connecting changed artifacts to affected claims;
+- monitors that can return pass, fail, or unknown;
+- an active-diagnosis mechanism that can request or select additional evidence;
+- an assurance case that records claims, arguments, evidence, context, and defeaters.
+
+This is already a substantial system. It is not a straw man. Ontology evolution work explicitly handles semantic validity of instances after changes, including semantic views and indirect semantic effects. Provenance research supports tracing the origins of inferences and inconsistencies. Dynamic assurance approaches update claims and evidence when system artifacts change.
+
+Sources:
+- *Evaluating the validity of data instances against ontology evolution over the Semantic Web* (2009): https://doi.org/10.1016/j.infsof.2008.01.004
+- Schenk, Dividino & Staab (2011), *Using provenance to debug changing ontologies*: https://doi.org/10.1016/j.websem.2011.06.009
+- Abeywickrama et al., *Towards a Model-Driven Continuous Assurance*: https://openreview.net/pdf?id=nBIXPPmpX4
+
+### 41.2 Five-case test
+
+| Case | What the baseline can do | Remaining difficulty |
+|---|---|---|
+| Known sensor fault | Trace the sensor-health assumption, invalidate dependent claims, use diagnostic evidence, return unknown until resolved. | Evidence channels may share a fault or fail to cover the relevant time interval. |
+| Unrecorded historical fault | Preserve alternative histories; identify that the historical claim depends on an unverified assumption; request external records if available. | If no distinguishing evidence survives, the historical state is not identifiable. |
+| Semantic change valid only prospectively | Version interpretations, scope the new rule to future events, retain old interpretation for historical records, mark cross-version claims conditional. | Correct temporal scope and interpretation mapping may themselves be disputed. |
+| Two interpretations indistinguishable from current evidence | Keep both interpretations and report the claim as underdetermined; choose a discriminating intervention if one exists. | The system cannot infer which interpretation is true when no discriminating evidence or justified assumption exists. |
+| Acceptance policy itself challenged | Record the policy change, its dependencies, and the claims it invalidates; compare proposed alternatives and seek independent evidence or review. | The baseline has no automatic guarantee that its dependency graph or available review process captures the reason the acceptance policy is inadequate. |
+
+The first four cases are substantially addressed by combinations of existing techniques. The fifth is the most demanding, but it is not yet evidence of a new paradigm: assurance-case evolution, model change impact, and dynamic assurance already provide partial mechanisms for policy and argument revision.
+
+### 41.3 Change-impact analysis is not a complete answer
+
+A particularly important empirical result prevents us from treating dependency analysis as a perfect solution. A comprehensive study of dynamic change-impact analysis found low precision and recall in the evaluated techniques: reported average precision was 38–50% and recall 50–56% for most tested settings. The authors also found lower recall for short executions.
+
+Source:
+- *A comprehensive study of the predictive accuracy of dynamic change-impact analysis* (2015): https://doi.org/10.1016/j.jss.2015.02.018
+
+This does not show that all dependency analysis is poor. The study concerns particular dynamic techniques and evaluated software changes. It does establish a warning: a dependency graph or observed execution trace cannot simply be assumed complete. An assurance system that invalidates only the claims it knows to depend on a changed artifact can miss unrecorded dependencies.
+
+Therefore the baseline must distinguish:
+- **known dependency:** a recorded relation connects a claim to a changed artifact;
+- **suspected dependency:** evidence suggests a relation, but it is not established;
+- **unmapped dependency:** the analysis cannot establish whether the claim depends on the changed artifact;
+- **no identified dependency:** the current model found none, which is not proof that none exists.
+
+This is a more honest result than treating absence of a dependency edge as proof of independence.
+
+### 41.4 A discriminating challenge to the baseline
+
+Construct an assurance system whose acceptance policy says that a sensor is valid if its own health flag reports `healthy`. All existing claims and provenance links are complete relative to that policy.
+
+A new investigation reveals that the health flag and the measurement channel share the same internal diagnostic circuit. A single failure can make both report apparently normal values while the sensor is disconnected.
+
+The baseline can:
+1. record the newly discovered common dependency;
+2. invalidate claims that relied on the false independence assumption;
+3. seek an independent measurement or physical inspection;
+4. propose a new sensor-assurance policy;
+5. mark historical periods as uncertain where no independent evidence exists.
+
+But notice what happened: the system could respond because a new investigation supplied evidence about a previously unrepresented common cause. It did not discover the common cause from a complete absence of evidence.
+
+If there had been no external discrepancy, no intervention, no independent record, and no theoretical reason to suspect the shared circuit, the baseline could not logically infer that exact hidden failure from the same unchanged observations. This is an information limit, not merely a missing algorithm.
+
+### 41.5 What is genuinely left after this comparison?
+
+The combined baseline can already do much of what our earlier candidate described:
+- preserve multiple versions of meaning;
+- identify semantic invalidation of old data;
+- track evidence and inference provenance;
+- record assumptions;
+- identify known claim dependencies;
+- select diagnostic evidence;
+- update assurance arguments;
+- preserve unknown and conditional conclusions.
+
+The remaining challenge is not simply to revise the acceptance policy. It is to handle evidence that challenges the *adequacy of the process that generated the dependency map, evidence categories, or acceptance policy itself*.
+
+Even here, the system needs a trigger: an anomaly, contradiction, external report, intervention, theoretical counterexample, or some other signal. Without one, it cannot know which invisible inadequacy to investigate.
+
+A useful target is therefore not universal self-discovery of unknown unknowns. It is **evidence-responsive revision of the inquiry and assurance process**, with explicit limits on what the system can infer before and after it obtains the challenging evidence.
+
+### 41.6 Current verdict
+
+The five-case comparison does not establish a distinct computational paradigm.
+
+Cases 1–4 can be handled in principle by a well-integrated baseline, with the expected limits of incomplete evidence and underdetermination. Case 5 reveals a difficult recursive dependency problem, but existing dynamic assurance, model evolution, and provenance methods already address parts of it. The literature reviewed here does not yet establish whether their combination is sufficient.
+
+The candidate must now be stated narrowly:
+
+> Can a computational system use evidence that challenges its current inquiry or assurance process to revise that process, identify which prior claims depended on the challenged assumptions, and establish the limits of the revised process without treating either process as self-validating?
+
+This is still a research question. It is not yet a claim of novelty.
+
+### 41.7 Next step: test the trigger, not add more machinery
+
+The next experiment should hold the baseline architecture fixed and vary only how the challenge becomes available:
+- **T1 — Explicit counterexample:** a supplied observation contradicts a policy assumption.
+- **T2 — Indirect discrepancy:** two channels disagree, but their dependency is unknown.
+- **T3 — Intervention result:** a controlled test reveals a shared failure mode.
+- **T4 — External challenge:** an independent observer supplies a counterexample the system's own sensors did not capture.
+- **T5 — No trigger:** the hidden failure produces no observable difference in available evidence.
+
+Measure whether the system detects the challenge, updates the right dependencies, chooses a useful next inquiry, avoids overgeneralizing from one counterexample, and reports unresolved cases. T5 is the negative control: a system should not be credited for discovering what its information cannot reveal.
+
+If the candidate's advantage disappears when the baseline receives the same trigger and evidence, then the supposed novelty is likely integration and engineering rather than a new computational principle. That would still be useful engineering, but it is not the paradigm we set out to discover.
