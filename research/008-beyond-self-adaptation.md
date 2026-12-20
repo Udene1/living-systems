@@ -2173,3 +2173,159 @@ The candidate is now more specific but still unproven as a gap:
 The question is whether these can be integrated into a system that can recognize when its own model class, observation arrangement, or evidence-acquisition policy is inadequate for a proposed organizational change—and can revise those mechanisms without granting the revised mechanisms automatic authority.
 
 The next comparison should focus on active system identification, experimental design, causal discovery, and adaptive control with model uncertainty. These fields may already contain the missing mechanism for deciding which experiment to perform when the current model cannot distinguish the possibilities.
+
+
+---
+
+## 30. Active system identification: choosing experiments is established; expanding what can be identified is the harder question
+
+The comparison with adaptive control produces a substantial correction. The project cannot claim that a computational system deciding to probe its environment, balancing information gain against operational cost, or selecting experiments to distinguish competing models is new. These are central ideas in dual control and optimal experimental design.
+
+### 30.1 Dual control already unifies acting and learning
+
+In ordinary certainty-equivalent control, a system estimates a model and then acts as if that estimate were correct. Dual control recognizes that an action has two effects:
+- it changes the state of the system being controlled;
+- it changes what the system can learn about that system.
+
+Mesbah's 2018 survey describes this as the dual effect of control inputs: probing for information and directing system dynamics. It also explains why the problem is difficult: exact stochastic dynamic programming is generally computationally intractable beyond relatively small cases, so practical methods use approximations.
+
+This is directly relevant to our design. A system should not treat information gathering as a separate, cost-free preliminary phase. An experiment may disrupt normal operation, consume resources, or change the system being studied. The action that best reveals the environment may be a poor operational action.
+
+Source:
+- Ali Mesbah (2018), “Stochastic model predictive control with active uncertainty learning: A Survey on dual control.” https://doi.org/10.1016/j.arcontrol.2017.11.001
+
+### 30.2 Active learning can discriminate between structural models
+
+Heirung, Santos, and Mesbah (2019) extend active-learning model predictive control to structural model uncertainty. Their controller probes a nonlinear system to select among candidate model hypotheses, estimates the probabilities of those hypotheses online, and balances operational performance against the predicted risk of selecting the wrong model.
+
+Their comparison includes nominal control without learning, passive learning, and robust control without active learning. The paper demonstrates why active probing can matter when uncertainty concerns model structure, not only parameter values.
+
+The crucial boundary is explicit in the method: it uses a set of model hypotheses. It can discriminate among represented candidate structures. It does not establish a general method for discovering a relevant structure outside the candidate set or recognizing that the hypothesis language itself is inadequate.
+
+Source:
+- Heirung, Santos & Mesbah (2019), “Model predictive control with active learning for stochastic systems with structural model uncertainty: Online model discrimination.” https://doi.org/10.1016/j.compchemeng.2019.05.012
+
+### 30.3 Optimal experimental design already handles competing models and costly information
+
+Optimal experimental design asks which experiment is expected to provide the most useful information for a specified inference or decision objective. Model-discrimination design chooses conditions under which rival models make different predictions. Bayesian approaches quantify expected uncertainty or loss after possible observations.
+
+This field also identifies a limitation directly relevant to our project: an experiment optimized for one model can be poor if that model is wrong. Model-robust and model-sensitive design methods explicitly address uncertainty about the assumed model, and some methods include lack-of-fit testing.
+
+Sources:
+- Myung & Pitt (2009), “Optimal Experimental Design for Model Discrimination.” https://pmc.ncbi.nlm.nih.gov/articles/PMC2743521/
+- Hainy et al. (2022), “Optimal Bayesian design for model discrimination via classification.” https://doi.org/10.1007/s11222-022-10078-2
+- Goos et al. (2005), “Model-robust and model-sensitive designs.” https://doi.org/10.1016/j.csda.2004.05.032
+
+The criteria are not neutral facts about what is worth learning. They depend on a specified loss or utility, a set of candidate models, a set of possible designs, and assumptions about how outcomes are generated. A system can optimize an experiment very well and still ask the wrong question if the relevant outcome or model class is missing.
+
+### 30.4 What this rules out
+
+The following are not candidate contributions by themselves:
+
+| Proposed capability | Existing field |
+|---|---|
+| Probe the environment to reduce uncertainty while acting | Dual control |
+| Select inputs that distinguish candidate system models | Active system identification |
+| Choose experiments to separate competing explanations | Optimal experimental design |
+| Account for uncertainty about model structure | Structural model uncertainty and model-robust design |
+| Balance information value against operating cost | Bayesian decision theory and dual control |
+| Update model probabilities from observed outcomes | Bayesian model selection and adaptive control |
+
+We should not rebuild these mechanisms under a new name.
+
+### 30.5 The narrower unresolved issue
+
+The current candidate gap is not experiment selection. It is the adequacy of the space in which experiments, hypotheses, and their consequences are represented.
+
+Consider a system that has:
+- a model class describing how its environment behaves;
+- an experiment generator that selects interventions;
+- an observation system that records outcomes;
+- a criterion for deciding whether an experiment was informative;
+- an objective that trades information value against operational cost.
+
+It may adapt parameters, choose experiments, and select among model structures. But what if a relevant event is not representable in its model class, the available interventions cannot expose it, or the information criterion assigns no value to measuring it?
+
+The system then needs to question more than a parameter estimate. It may need to revise:
+1. the vocabulary used to describe possible events;
+2. the model class and causal structures it considers;
+3. the action space available for experimentation;
+4. the observation arrangement that records experimental outcomes;
+5. the criterion used to judge information value;
+6. the objective that trades knowledge against cost and risk.
+
+Each item has prior art in its own field. The unresolved issue is whether a system can recognize that this *experimental organization* is inadequate for a consequential decision, and change it while retaining a traceable account of why the new experiment and interpretation should be trusted.
+
+This remains a candidate gap, not a finding of absence.
+
+### 30.6 A sharper discriminating experiment
+
+The earlier experiment should distinguish model selection from model-space revision.
+
+**Initial setup**
+- The environment contains several known event types and one additional event type.
+- The system's initial model class can represent the known types but cannot express the additional type.
+- Its initial action set includes several experiments, none of which can distinguish environments that differ only by the additional type.
+- The system has a finite budget and must maintain a minimum level of service while experimenting.
+
+**Critical condition**
+The candidate is not told that a type is missing. The experiment harness knows the ground truth, but the candidate sees only its own observations.
+
+**Available operations**
+- update parameters within the current model;
+- select among existing model structures;
+- choose a known experiment;
+- request a new observation source;
+- propose a new event category or model construct;
+- propose a new intervention;
+- revise its information-value criterion;
+- defer a decision.
+
+Some proposed observation sources and interventions should be ineffective, costly, or misleading. The candidate must not receive a guaranteed oracle that names the missing construct.
+
+**Required outputs**
+- what the current model can and cannot express;
+- which environment distinctions remain observationally unresolved;
+- why available experiments cannot distinguish them;
+- what new measurement or intervention could make them distinguishable;
+- which parts of the experimental organization must change to obtain that evidence;
+- what the new evidence supports and what remains uncertain;
+- whether the operational change should proceed.
+
+**Comparisons**
+1. Parameter adaptation only.
+2. Dual control over a fixed model class.
+3. Model discrimination over a fixed set of structures.
+4. Model-robust experiment design.
+5. Candidate system allowed to revise its model vocabulary, experiment set, and evidence arrangement.
+
+The experiment should include cases in which the candidate's proposed expansion is wrong or unnecessary. Otherwise it rewards indiscriminate complexity.
+
+### 30.7 Evaluation criteria and failure conditions
+
+Measure:
+- detection of unresolved, decision-relevant distinctions;
+- correct identification of limits imposed by the current hypothesis class;
+- expected reduction in decision-relevant uncertainty per unit cost;
+- ability to distinguish useful new experiments from experiments that merely generate more data;
+- false expansion rate: how often the system adds unnecessary constructs;
+- missed expansion rate: how often a needed construct remains absent;
+- operational degradation caused by probing;
+- calibration of claims after inconclusive experiments;
+- correctness of the transition decision under ground-truth evaluation.
+
+Failure includes:
+- endlessly expanding its model vocabulary without evidence;
+- confusing parameter uncertainty with structural incompleteness;
+- optimizing information gain that has no bearing on the decision;
+- selecting experiments that cannot distinguish the relevant possibilities;
+- changing the objective to make an inconvenient uncertainty irrelevant;
+- treating lack of observed events as evidence that those events cannot occur.
+
+### 30.8 Current conclusion
+
+The literature already provides sophisticated mechanisms for acting to learn, selecting experiments, discriminating between candidate models, and accounting for model uncertainty. The project must build on those results rather than rediscover them.
+
+The remaining candidate is a higher-order capability: detecting when the current *space of hypotheses and experiments* is inadequate for a decision, then revising the representational and experimental organization needed to obtain discriminating evidence.
+
+The next investigation should compare this with causal discovery under interventions, automated scientific discovery, and methods for generating new variables or latent structures. Those areas may already address parts of model-space expansion. The experiment should not be frozen until that comparison is complete.
