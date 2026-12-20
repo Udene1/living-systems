@@ -26,3 +26,5 @@ jobs:
       - name: Run benchmark
         working-directory: experiments/dependency-defeater-benchmark
         run: python benchmark.py --budget 5
+
+# v0.2 seeded benchmark validation
