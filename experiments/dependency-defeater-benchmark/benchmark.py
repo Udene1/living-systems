@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import statistics
 from dataclasses import dataclass
 from typing import Callable
 
@@ -152,24 +153,46 @@ def run(seed: int, cases: int, budget: int) -> list[dict]:
         result["seed"] = seed
     return results
 
+def summarize(runs: list[list[dict]]) -> list[dict]:
+    summaries = []
+    for policy in POLICIES:
+        rows = [next(r for r in run_result if r["policy"] == policy.__name__) for run_result in runs]
+        recalls = [r["recall_on_discoverable_cases"] for r in rows if r["recall_on_discoverable_cases"] is not None]
+        total_cases = sum(r["cases"] for r in rows)
+        summaries.append({
+            "policy": policy.__name__,
+            "runs": len(rows),
+            "mean_recall": round(statistics.mean(recalls), 4) if recalls else None,
+            "recall_sd": round(statistics.pstdev(recalls), 4) if len(recalls) > 1 else 0.0,
+            "mean_false_positive_probes_per_case": round(sum(r["false_positive_probes"] for r in rows) / total_cases, 4),
+            "mean_cost_per_case": round(sum(r["total_cost"] for r in rows) / total_cases, 4),
+            "mean_correct_abstentions_per_run": round(statistics.mean(r["correct_abstentions"] for r in rows), 2),
+        })
+    return summaries
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=20261220)
     parser.add_argument("--cases", type=int, default=70)
     parser.add_argument("--budget", type=int, default=8)
+    parser.add_argument("--repeats", type=int, default=1, help="number of consecutive seeds to evaluate")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    if args.cases < 7 or args.budget < 0:
-        parser.error("--cases must be >= 7 and --budget must be non-negative")
-    results = run(args.seed, args.cases, args.budget)
+    if args.cases < 7 or args.budget < 0 or args.repeats < 1:
+        parser.error("--cases must be >= 7, --budget non-negative, and --repeats >= 1")
+    runs = [run(args.seed + offset, args.cases, args.budget) for offset in range(args.repeats)]
+    summaries = summarize(runs)
     if args.json:
-        print(json.dumps(results, indent=2))
+        print(json.dumps({"summary": summaries, "runs": runs}, indent=2))
         return
-    print(f"Seeded dependency benchmark | seed={args.seed} cases={args.cases} budget/case={args.budget}")
-    print(f"{'policy':<25} {'recall':>8} {'abstain':>9} {'false+':>8} {'cost':>8}")
-    for r in results:
-        print(f"{r['policy']:<25} {r['found']}/{r['discoverable_cases']: <5} "
-              f"{r['correct_abstentions']:>9} {r['false_positive_probes']:>8} {r['total_cost']:>8}")
+    print(f"Seeded dependency benchmark | seeds={args.seed}..{args.seed + args.repeats - 1} "
+          f"cases/seed={args.cases} budget/case={args.budget}")
+    print(f"{'policy':<25} {'mean recall':>12} {'recall sd':>10} {'false+/case':>12} "
+          f"{'cost/case':>10} {'abstain/run':>12}")
+    for r in summaries:
+        print(f"{r['policy']:<25} {r['mean_recall']:>12.3f} {r['recall_sd']:>10.3f} "
+              f"{r['mean_false_positive_probes_per_case']:>12.3f} "
+              f"{r['mean_cost_per_case']:>10.3f} {r['mean_correct_abstentions_per_run']:>12.2f}")
 
 if __name__ == "__main__":
     main()
