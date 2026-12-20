@@ -165,3 +165,90 @@ This formulation forces the investigation to identify actual dependencies and li
 5. Look for impossibility results, instability, strategic manipulation, and failure modes—not only successful adaptation demonstrations.
 
 Do not promote this branch to the main research sequence unless these comparisons reveal a well-defined unresolved problem.
+
+
+## Further examination: institutional and constitutional change
+
+This examination found direct prior work on the modification of the rules that constitute a computational organization. The branch's question must be narrowed again.
+
+### 1. Constitutive norms explicitly govern modification of the normative system
+
+Boella and van der Torre (2004) distinguish:
+- **Regulative norms:** obligations, prohibitions, and permissions governing behaviour.
+- **Constitutive norms:** rules that establish institutional facts and govern modification of the normative system itself.
+
+Their framework asks how to represent such systems, how to reason about their modification, and how agents act within them. It specifies that a normative system must define how it can be changed, including by whom. Legislative-role agents can introduce or remove norms and institutional categories; ordinary agents can also create particular normative relations, such as contractual obligations.
+
+This is a direct counterexample to any claim that computational collectives cannot formally represent or govern changes to their own constitutive rules.
+
+The authors also state important scope limits: their model uses a static rule-based representation and considers only a limited set of games. It is a formal framework for reasoning about normative change, not evidence of an indefinitely self-revising, operational computational collective.
+
+Source: Boella & van der Torre (2004), [Regulative and Constitutive Norms in Normative Multiagent Systems](https://cdn.aaai.org/KR/2004/KR04-028.pdf).
+
+### 2. Virtual organizations already model distributed institutional authority
+
+Boella, Hulstijn, and van der Torre (2005) model virtual organizations as normative multiagent systems. Their framework distinguishes local and global authorities, local and global enforcement, and multiple normative systems interacting at different levels.
+
+Agents can change a virtual organization when they occupy roles with the relevant powers. The paper explicitly considers legislative, enforcement, and adjudicative roles, and describes agents changing rules through institutionally recognized acts.
+
+Crucially, the authors say that the net behaviour of a normative system is determined by agents playing predefined roles governed by further norms. Their model is a prescriptive conceptual model, not an empirical demonstration of deployed autonomous organizations.
+
+This makes the remaining dependency visible: organizational change is possible, but the authority and roles through which change occurs are represented within an existing normative structure.
+
+Source: Boella, Hulstijn & van der Torre (2005), [Virtual Organizations as Normative Multiagent Systems](https://doi.org/10.1109/HICSS.2005.677).
+
+### 3. A 2026 model explicitly specifies regulation adaptation
+
+Yan et al. (2026), first published online on 25 August 2026, propose a general regulation adaptation model for multi-agent systems. It separates adaptation into three capabilities:
+
+- **Detect:** identify regulations that may need to change.
+- **Design:** construct changes, including creating, modifying, or removing regulations.
+- **Execute:** apply the changes.
+
+The model uses constitutive norms to generate adaptation facts and regulative norms to govern the agents that carry out adaptation. It is illustrated through extensions to normative engines and an agent architecture.
+
+This is especially relevant because it connects rule change to a process that is itself governed by rules. The paper also states that the decision functions for detect, design, and execute are domain-dependent and outside its scope. Its future work includes completing the implementation and validating the model in organizational and hybrid settings.
+
+The paper therefore provides a concrete model for regulation adaptation, but does not demonstrate that the adaptation process can autonomously revise all of its own decision criteria, authority relations, and constitutive mechanisms.
+
+Source: Yan et al. (2026), [A Regulation Adaptation Model for Multi-Agent Systems](https://doi.org/10.3233/FAIA251245).
+
+## What has been ruled out
+
+The following are not defensible novelty claims:
+
+- A collective can change its own rules.
+- Agents can hold powers to create, modify, or remove norms.
+- Constitutive rules can define institutional roles and authority.
+- Multiple normative systems can interact across local and global levels.
+- Regulation adaptation can be decomposed into detection, design, and execution.
+- The regulation adaptation process can itself be governed by norms.
+
+All of these have direct precedents in the literature cited above.
+
+## The remaining uncertainty
+
+The models examined do not establish a general solution to the following combined problem:
+
+A computational collective changes its membership, objectives, constitutive rules, institutional roles, adaptation procedures, and assurance mechanisms. Some of the agents or mechanisms responsible for proposing, authorizing, evaluating, and enforcing changes may themselves be replaced or reorganized.
+
+The open issue is not simply whether these elements can change. It is how their dependencies are represented and maintained when several of them change together.
+
+Questions for further investigation:
+
+1. **Authority regress:** If rules authorize agents to change rules, what happens when the rules defining those agents' authority are themselves challenged?
+2. **Decision-function dependence:** If an adaptation model leaves its detect, design, and execute decision functions domain-dependent, what happens when those functions need to change?
+3. **Constitutional conflict:** How are competing claims to authority resolved when different constituents recognize different rule systems?
+4. **Continuity under institutional change:** What persists when the roles and procedures that define the collective are replaced?
+5. **Assurance under revision:** How can a change be evaluated when the evaluator, its criteria, or its authority are part of the change?
+6. **Empirical adequacy:** Which formal models have been implemented and tested in running systems, rather than only proposed as conceptual or logical frameworks?
+
+These are questions, not findings that the literature has failed to answer.
+
+## Current branch assessment
+
+The broad idea of a self-governing computational collective is not new. Normative multiagent systems and virtual-organization research already contain much of its conceptual machinery.
+
+The possible research opportunity, if one survives further investigation, lies in the interaction between institutional change, changing authority, changing evaluators, and continuity under concurrent structural transformation. It is not yet clear whether this is a distinct research problem or a combination of existing problems.
+
+Keep this branch exploratory. Do not claim novelty, create a design, or change the main research direction on the basis of this evidence alone.
