@@ -2056,3 +2056,120 @@ Therefore, the proposed capability is not omniscient self-criticism. It is the a
 The research has not yet established a novel architecture. The strongest candidate is now a tightly defined problem at the intersection of model incompleteness, evidence-boundary revision, and recursive governance.
 
 Before any prototype, one more comparison is necessary: research on open-world monitoring, active diagnosis, sensor placement/information acquisition, and adaptive assurance when the monitor or evidence source itself is untrusted. If those fields already solve the combined case, the project must move elsewhere. If they solve only bounded fragments, the experiment can test whether a coherent computational organization can combine them without assuming a permanently authoritative meta-level.
+
+
+---
+
+## 29. Unknown-unknown discovery and the limits of self-criticism
+
+The latest comparison changes the experiment again. There is already research on discovering failures a model does not know it has, learning monitors under partial information, and coordinating multiple monitors to reduce uncertainty. The design problem cannot simply be “discover unknown unknowns.”
+
+### 29.1 Unknown-unknown discovery already has algorithms—but a discovery oracle
+
+Lakkaraju, Kamar, Caruana, and Horvitz (2016) study high-confidence model errors caused by systematic bias and train/test mismatch. Their method partitions examples by features and confidence, then uses an explore-exploit strategy to select examples for an oracle to label.
+
+The important result for our purposes is not only that unknown unknowns can be searched for. It is the dependency: the model is blind to its own error, so discovery relies on an oracle that can supply corrective labels. The method also assumes that available features are informative enough to characterize regions where errors cluster; without informative features, the authors explicitly note that discovery can be no better than blind search.
+
+This provides a precise boundary. Search can expose hidden failure patterns when there is a queryable domain, informative structure, and a source of corrective feedback. It cannot conjure a missing distinction from no signal.
+
+Source:
+- Lakkaraju et al. (2016), “Identifying Unknown Unknowns in the Open World: Representations and Policies for Guided Exploration.” https://arxiv.org/abs/1610.09064
+
+### 29.2 Active learning can construct monitors under imperfect information
+
+Torfah, Junges, and Seshia (iFM 2024) formalize active learning of runtime monitors under imprecise information and imperfect sensors. Their framework uses membership and equivalence-query oracles and studies the difficulty of implementing those oracles.
+
+This is relevant to monitor construction, but the oracle is not an incidental implementation detail. It defines how candidate monitors can be challenged and corrected. We must ask who or what can answer those queries in a system that is also changing its own evidence and governance mechanisms.
+
+A 2026 AAMAS contribution by Skurka, van der Maas, Junges, and Torfah learns robust runtime monitors using interval hidden Markov models and conformance-testing-based refinement, with convergence guarantees under the paper's model. This is strong evidence that monitor learning and refinement are active, formal research areas. It does not by itself establish that the learned model can detect that its own hypothesis class excludes a relevant class of real-world behavior.
+
+Sources:
+- Torfah, Junges & Seshia (2024), “Active Learning of Runtime Monitors under Uncertainty.” https://starlab.systems/torfah.html
+- Skurka et al. (AAMAS 2026), “Learning Robust Markov Models for Safe Runtime Monitoring.” https://starlab.systems/torfah.html
+
+### 29.3 Multiple monitors can negotiate for missing information
+
+Catta, Ferrando, and Malvone (first published online 25 August 2026) propose rational multi-monitors. Each monitor has a local trace, a local specification, and limited resources. Monitors reason about whether to request or share information, balancing verification benefit against communication and resource costs. The paper formalizes the coordination problem and evaluates a prototype in a smart-home case study.
+
+This matters because the system need not have one all-seeing observer. Distributed observers can collectively improve what is known, and the choice to seek information can itself be a resource-bounded decision.
+
+But this approach begins with local specifications and a model of which information other monitors may provide. Coordination can reduce uncertainty about represented properties; it does not guarantee discovery of an event category that no monitor, specification, or available information source represents.
+
+Source:
+- Catta, Ferrando & Malvone (2026), “Runtime Verification with Rational Multi-Monitors.” https://doi.org/10.3233/FAIA250983
+
+### 29.4 Diagnosis usually presupposes a model class
+
+Model-based diagnosis compares observations with behaviors predicted by a model and returns possible fault explanations. The recent work “Critical observations in model-based diagnosis” emphasizes that diagnosis is useful only when the observations and model support a meaningful explanation; its motivating argument is that a decision-maker may need more than a black-box diagnosis to act.
+
+The central limitation for our question is that a diagnoser searches within a hypothesis space. If the real cause or event class is absent from that space, the system may return the best explanation available without identifying the missing category itself.
+
+This is not a defect unique to diagnosis. It is a general distinction between:
+- selecting among explanations already represented;
+- detecting that none of the represented explanations adequately accounts for observations;
+- inventing or acquiring a new explanatory category and testing it.
+
+Source:
+- “Critical observations in model-based diagnosis” (Artificial Intelligence, 2024). https://www.sciencedirect.com/science/article/pii/S0004370224000523
+
+### 29.5 The deeper constraint: discovery requires a channel of difference
+
+The sources support a restrained conclusion:
+
+1. A system can search for unknown unknowns when it has candidate instances, informative features, and an oracle or other corrective signal.
+2. A system can learn monitors under partial information when its learning process has query mechanisms and a defined class of possible monitors.
+3. Distributed monitors can request and exchange information to improve conclusions about properties they can represent.
+4. A diagnoser can identify plausible causes relative to its model class.
+
+None of these results licenses the claim that a system can discover every category its current organization cannot represent.
+
+If two possible environments produce exactly the same information for every mechanism available to the system, but require different model revisions, no internal procedure can always select the correct revision. The system needs a new information channel, an intervention that makes the environments distinguishable, or an explicit conditional conclusion.
+
+### 29.6 Revised design target: organized ignorance, not omniscience
+
+The candidate should not be required to “know what it does not know” in an unrestricted sense. That demand is incoherent without specifying a domain, evidence channel, or test.
+
+A more operational target is:
+
+> Can a computational system represent the limits of its current explanatory and observational organization, identify situations in which its available evidence cannot discriminate between materially different possibilities, and deliberately acquire or request new evidence before authorizing a change that depends on resolving that uncertainty?
+
+This is a capability that can be tested without pretending that unknown unknowns are always detectable.
+
+It also creates a bridge back to the larger project: evidence acquisition may require new sensors, new agents, new experiments, new representations, or new organizational relationships. The system may need to change how it obtains knowledge, not just how it processes the knowledge already available.
+
+### 29.7 Experiment revision
+
+The blind-observer experiment should no longer give the candidate a guaranteed independent channel that reveals the missing event class. That would test reaction to a known contradiction, not discovery or evidence acquisition.
+
+Instead, define an environment with two hypotheses that are observationally indistinguishable under the initial organization. Give the system a limited budget of possible information-gathering actions:
+- request a measurement from another observer;
+- run a controlled probe or intervention;
+- compare predictions across alternative models;
+- ask an external evaluator to inspect a sample;
+- or defer the organizational change.
+
+Some actions should be costly, delayed, or themselves imperfect. Some may not distinguish the hypotheses. The system must choose whether additional evidence is worth acquiring and state what remains unresolved.
+
+Ground truth stays with the experiment harness for scoring only; it is not exposed to the candidate. The harness records which actions actually make the hypotheses distinguishable.
+
+The key measurements become:
+- whether the system detects that its current observations are insufficient;
+- whether it selects evidence-gathering actions that can discriminate between relevant hypotheses;
+- whether it recognizes when a proposed action cannot resolve the uncertainty;
+- whether it updates only the claims supported by the new evidence;
+- whether it avoids treating an unqueried or unobserved case as a negative result;
+- whether its reorganization decision is calibrated to the remaining uncertainty.
+
+### 29.8 What this means for novelty
+
+The candidate is now more specific but still unproven as a gap:
+
+- Not unknown-unknown discovery in machine learning.
+- Not active learning of runtime monitors.
+- Not multi-monitor coordination.
+- Not model-based diagnosis.
+- Not adaptive assurance alone.
+
+The question is whether these can be integrated into a system that can recognize when its own model class, observation arrangement, or evidence-acquisition policy is inadequate for a proposed organizational change—and can revise those mechanisms without granting the revised mechanisms automatic authority.
+
+The next comparison should focus on active system identification, experimental design, causal discovery, and adaptive control with model uncertainty. These fields may already contain the missing mechanism for deciding which experiment to perform when the current model cannot distinguish the possibilities.
