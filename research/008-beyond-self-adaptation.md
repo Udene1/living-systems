@@ -1723,3 +1723,90 @@ The next step is to examine **meta-level adaptation and reflective systems**:
 The key question is whether any of these approaches handles recursive changes to the mechanisms of organizational change, or whether each ultimately relies on a fixed level, a trusted external authority, or a bounded set of pre-specified transformations.
 
 We should look for counterexamples as well as successful demonstrations. A system that can rewrite its own evaluator but cannot justify why the replacement is valid may satisfy a weak definition of self-modification while failing the design problem.
+
+
+---
+
+## 26. Reflection and self-rewriting: can the meta-level itself be changed?
+
+The next comparison shows that the project cannot assume recursive self-modification is absent from computer science. Reflective architectures and the Gödel-machine proposal address important parts of it. Their assumptions, however, differ from the design problem emerging here.
+
+### 26.1 Reflective towers represent and modify the system at multiple levels
+
+Reflective architectures distinguish a base level, where application computation occurs, from a meta-level that represents and manipulates the base level. A meta-meta-level can in turn represent the meta-level, producing a reflective tower.
+
+The literature describes this as potentially indefinite in principle, while practical systems usually instantiate only a small number of levels. Meta-object protocols specify how base-level operations are reified and how changes at the meta-level affect the running system.
+
+Sources:
+- “Structuring reflective middleware using meta-information management: The Meta-ORB approach and prototypes”: https://new.scielo.br/j/jbcos/a/ZGzwBbLcTHV7MjGbbCNvcFG/?ilang=en&lang=en
+- Kiczales et al. (1991), *The Art of the Metaobject Protocol*.
+- Smith (1984), “Reflection and Semantics in a Procedural Language,” MIT technical report.
+
+This establishes that a system can represent and alter parts of its own execution semantics. It also clarifies that reflection is not magic self-knowledge: it depends on a representation, a causal connection between representation and running system, and a protocol specifying what can be intercepted or changed.
+
+A reflective tower does not automatically solve the governance question. Adding another meta-level moves the question upward: what constrains changes to that level? A tower can be finite in an implementation, or recursive in a formal description, without establishing that arbitrary changes to its reflective machinery preserve required properties.
+
+### 26.2 A Gödel machine explicitly permits rewriting its own proof searcher and axioms
+
+Schmidhuber's Gödel machine is a theoretical self-referential problem solver. Its initial code includes an axiomatic description of its hardware, environment, goals, costs, and software. A proof searcher looks for a formal proof that a particular self-rewrite will improve expected utility according to the formalized objective. If it finds such a proof, it can rewrite any part of its software, including the proof searcher and axioms.
+
+Sources:
+- Schmidhuber (2003), “Gödel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements”: https://arxiv.org/abs/cs/0309048
+- Schmidhuber, “Gödel Machine Summary”: https://people.idsia.ch/~juergen/gmsummary.html
+
+This is a serious precedent for self-modification of the machinery that searches for and justifies self-modifications. It would be inaccurate to say that the Gödel-machine proposal simply leaves its proof searcher or axioms unmodifiable.
+
+But the result is conditional. The proof of usefulness is relative to the machine's formal axioms and utility criterion. The construction does not establish that those axioms accurately describe the real environment, that the encoded objective is normatively justified, or that the formal model includes every consequence relevant to an actual deployment. The machine also cannot benefit from a rewrite whose usefulness it cannot prove in time.
+
+Thus, it addresses a formal question—when a rewrite is provably useful relative to an encoded theory—not the entire practical question of whether the theory, evidence boundary, and objective remain adequate as the system and environment change.
+
+### 26.3 Three different meanings of “self-modifying its own rules”
+
+The literature suggests that three claims must not be conflated:
+
+1. **Representational reflection:** the system can inspect and modify a representation of its own structures or execution.
+2. **Formal self-revision:** the system can prove, relative to an encoded formal theory and objective, that changing parts of its own software is beneficial.
+3. **Justified organizational reconstruction:** the system can determine whether its current models, objectives, evidence channels, and governance arrangements remain adequate for a real transition, including when those arrangements themselves are changed.
+
+The first is established in reflective computing. The second has a rigorous theoretical proposal in Gödel machines. Neither, by itself, establishes the third.
+
+### 26.4 A counterexample to simplistic self-proof
+
+Suppose a system's formal theory says that a particular performance measure accurately represents its objective. It discovers a rewrite that improves the measure and proves, within the theory, that expected utility increases.
+
+Now suppose the performance measure omits a consequence that matters in the actual environment. The proof may be valid relative to the encoded theory while the real-world conclusion is false or incomplete.
+
+This is not a refutation of the Gödel-machine theorem. It distinguishes formal validity from adequacy of the formalization. No proof can establish more than its premises and semantics support.
+
+The same problem appears if a reflective system changes the meta-object protocol that determines what parts of its execution are visible. A perfectly consistent new self-representation may still omit a relevant external effect or shared dependency.
+
+### 26.5 What this changes in the candidate design problem
+
+We cannot claim novelty from:
+- a system representing itself;
+- a meta-level modifying a base-level;
+- a reflective tower with several levels;
+- a system rewriting its own interpreter or proof searcher;
+- a system proving that a rewrite improves an encoded utility function.
+
+The remaining question is narrower and more empirical:
+
+> What mechanisms allow a system to detect that the formal theory, objective, self-representation, or evidence boundary used to justify a self-change is inadequate for the real transition—and what can it do when that inadequacy cannot be resolved internally?
+
+Possible answers may require external observations, independently governed constraints, staged transitions, or explicit limits on what can be claimed. None is selected as the architecture yet.
+
+### 26.6 Next discriminating test
+
+Construct two versions of the same transition:
+
+- **Case A — internal formal improvement:** the system changes its planner and proof searcher, and proves the change improves its encoded objective under its current axioms.
+- **Case B — adequacy challenge:** new evidence shows that an assumption in those axioms is false, or that the objective omits a consequence relevant to the environment. The system must revise the axiom or objective that supported its previous proof, while also evaluating the mechanism that will perform that revision.
+
+Then ask:
+- Can the system identify which earlier proofs depend on the invalid assumption?
+- Can it distinguish a corrected model from an expedient change that makes a desired rewrite provable?
+- What evidence can challenge the formal theory without being filtered entirely through that theory?
+- Can it preserve the old and revised interpretations long enough to compare them?
+- If no available evidence or formal method resolves the conflict, can it correctly report that the rewrite is not justified?
+
+This test should be compared with formal verification, belief revision, causal model revision, and runtime assurance. The goal is not to demand impossible certainty. It is to identify what a system can justifiably conclude and do when its own basis for justification is under revision.
