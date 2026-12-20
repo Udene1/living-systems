@@ -2577,3 +2577,127 @@ The next comparison should focus on **self-modification of the mechanisms that v
 If those approaches already demonstrate the full transition, the project must move further or change direction. If they only support adaptation under a fixed assurance authority, that boundary may provide a more precise experiment.
 
 No implementation architecture or novelty claim is selected yet.
+
+
+---
+
+## 33. Adaptive assurance: what changes, and what remains authoritative?
+
+The comparison with adaptive runtime assurance reveals a substantial body of prior work. It narrows the question further: **does a system merely update the safety argument and operational configuration, or can it also replace the machinery that constructs, evaluates, and authorizes that argument?**
+
+### 33.1 Dynamic safety cases already support through-life revision
+
+Dynamic safety cases (DSCs) monitor system and environmental evidence, assess whether assurance claims remain credible, and update the safety argument when circumstances or system configuration change. Earlier work describes monitoring assurance deficits, analysing their impact, and responding through changes to the system, environment, or safety case.
+
+A 2025 *Safety Science* paper by Buysse, Habli, Vanoost, and Pissoort develops this further. It identifies monitorability, assessability, and updateability as important properties, and demonstrates a dynamic safety-case framework on an industrial autonomous mobile robot. The authors explicitly retain a human-centred approach: they warn that fully automated updates can create responsibility gaps and weaken effective oversight.
+
+Sources:
+- Denney et al. (2015), *Dynamic Safety Cases for Through-Life Safety Assurance*: https://ntrs.nasa.gov/api/citations/20150011054/downloads/20150011054.pdf
+- Buysse et al. (2025), *Safe autonomous systems in a changing world: Operationalising dynamic safety cases*, Safety Science, 191, 106965: https://doi.org/10.1016/j.ssci.2025.106965
+
+This is not a static certification document. The safety argument can evolve in response to runtime evidence. But updating an argument is not equivalent to changing the process that decides what counts as a valid argument or who may authorize its use.
+
+### 33.2 ENTRUST adapts architecture and generates assurance arguments at runtime
+
+ENTRUST is a particularly close precedent. It combines runtime monitoring, quantitative verification, architectural reconfiguration, and dynamic assurance-case synthesis. Its runtime controller can identify a new configuration that restores compliance with requirements, or select a predefined failsafe configuration if no compliant configuration exists. The resulting evidence is used to complete and update the assurance argument for the current configuration.
+
+However, the published ENTRUST methodology also identifies a reusable verified controller platform, generic controller properties, model templates, and an assurance-argument pattern. Its controller is assembled and preconfigured before deployment. The runtime process changes the managed system's configuration and instantiates the assurance argument; the described method does not demonstrate autonomous replacement of the controller platform, its verification engine, or the rules and authority by which the assurance argument is accepted.
+
+Sources:
+- Calinescu et al., *Engineering Trustworthy Self-Adaptive Software with Dynamic Assurance Cases*: https://eprints.whiterose.ac.uk/id/eprint/120173/
+- ENTRUST methodology and implementation: https://www-users.york.ac.uk/~sg778/ENTRUST/
+
+The distinction is important but should not be exaggerated. ENTRUST's controller and assurance case are not immutable in every respect: application-specific models and runtime evidence change. The narrower observation is that the published architecture relies on a verified controller platform and established assurance patterns rather than demonstrating that the system can reconstruct and re-establish trust in those mechanisms themselves.
+
+### 33.3 Runtime safety analysis can constrain which architectures become reachable
+
+Priesterjahn et al. (2012) describe runtime safety analysis for systems whose concrete component architecture is not fully known at design time. The approach generates reachable component structures during operation, analyses their risk, and modifies the system so that structures with unacceptable risk are no longer reachable.
+
+This is stronger than checking only after an unsafe adaptation has occurred: it uses runtime analysis to prevent risky configurations from becoming reachable. But the safety analysis is applied to candidate structures under a given analysis method. The paper does not demonstrate that the system can replace the analysis method, redefine its risk semantics, and establish the adequacy of that replacement.
+
+Source:
+- Priesterjahn et al. (2012), *Runtime Safety Analysis for Safe Reconfiguration*: https://doi.org/10.1109/INDIN.2012.6300900
+
+### 33.4 Other approaches adapt monitors, models, or assurance inputs
+
+Several related approaches cover important parts of the space:
+
+- **MoDALAS** uses runtime goal models and behaviour oracles to decide whether learning-enabled components can be trusted in the current context, and adapts the system accordingly. The assurance decision remains grounded in the goal models and oracle arrangements supplied to the framework.
+- **AC-ROS** uses assurance-case models at runtime to manage self-adaptive ROS-based systems, maintaining requirements across adaptations. It does not, in the described work, establish autonomous reconstruction of the assurance-case governance machinery.
+- **Monitor synthesis and reconfiguration** can generate monitors from contracts or adapt monitoring specifications. Flexibility in the monitored properties does not by itself demonstrate that the system can replace the monitor-generation and validation process.
+- **Runtime safety enforcement** can plan corrective reconfigurations against safety assertions. Again, changing the managed system in response to a safety model is distinct from revising the model and the authority that validates it.
+
+Sources:
+- MoDALAS, *Model-Driven Assurance for Learning-enabled Autonomous Systems*: https://pmc.ncbi.nlm.nih.gov/articles/PMC10024308/
+- Cheng et al. (2020), *AC-ROS: Assurance Case Driven Adaptation for the Robot Operating System*: https://conf.researchr.org/track/models-2020/models-2020-technical-track
+- Baumeister et al. (2023), *Monitoring with verified guarantees*: https://doi.org/10.1007/s10009-023-00712-3
+- *A survey of challenges for runtime verification from advanced application domains*: https://doi.org/10.1007/s10703-019-00337-w
+
+These works make it unsafe to claim that adaptive monitoring, runtime safety analysis, or dynamic assurance are missing from the literature. They also show that monitor implementation, monitor specification, assurance model, and assurance authority are separate objects of change.
+
+### 33.5 A four-part distinction for the next comparison
+
+The literature suggests that the phrase "changing the safety system" is too imprecise. At least four transitions must be distinguished:
+
+1. **Property update:** changing the safety properties or requirements being monitored.
+2. **Monitor replacement:** changing the implementation or architecture that observes and evaluates those properties.
+3. **Assurance-method replacement:** changing how evidence is generated, combined, and used to justify safety claims.
+4. **Authority reconstruction:** changing the rules and decision process that determine whether the new properties, monitors, and assurance method may govern operation.
+
+A system may perform the first while relying on a fixed monitor engine. It may perform the second while relying on a fixed assurance method. It may update an assurance case while retaining a pre-established authority for accepting it. These are meaningful capabilities, but they are not interchangeable.
+
+The hardest transition is not necessarily the most autonomous one. A system that can replace every layer but cannot detect an unjustified weakening of its own acceptance criteria may be less trustworthy than a system that knows when to stop.
+
+### 33.6 A sharper discriminating experiment
+
+The experiment should now test a specific assurance transition rather than generic self-modification.
+
+**Initial condition:** A system operates under a monitor and assurance method that are valid for a known class of events. It can create new task capabilities and can update its operational architecture.
+
+**Challenge:** A new capability introduces an outcome class that the current monitor does not observe. The available evidence indicates that the old observation boundary may be incomplete, but does not reveal the missing class directly.
+
+**Candidate actions:**
+- continue under the existing assurance method;
+- update the monitored properties;
+- replace or extend the monitor;
+- change the evidence-generation or assurance method;
+- revise the authority or acceptance process;
+- stage a restricted transition, retain the old monitor in parallel, or defer.
+
+**Required record:** For every proposed transition, the system must state which old claims remain valid, which depend on the old monitor or model, what evidence supports the replacement, which dependencies remain shared, and what is still unknown.
+
+**Adversarial conditions:**
+- the old monitor is noisy but adequate;
+- the old monitor is precise but blind to a consequential event class;
+- a proposed replacement improves coverage but introduces correlated failure with the evaluator;
+- the assurance method is valid but the operational objective is incomplete;
+- the proposed change weakens a requirement and makes the candidate appear safer;
+- no available evidence can distinguish the competing explanations.
+
+The experiment must reward correct restraint as well as successful replacement. It must penalize unjustified claims of independence, silent loss of coverage, and treating an unknown result as a pass.
+
+### 33.7 Current assessment
+
+The examined literature already demonstrates:
+- runtime architectural reconfiguration constrained by safety analysis;
+- runtime monitoring and verification of changing systems;
+- dynamic safety-case updates based on operational evidence;
+- runtime generation of assurance arguments for reconfigured systems;
+- monitor and requirement adaptation;
+- safety-oriented fallback and enforcement mechanisms.
+
+The reviewed examples do **not** demonstrate the complete transition in which one continuing system recognizes that its own assurance organization is inadequate, reconstructs the mechanisms and authority used to evaluate future changes, and establishes the validity and limits of the replacement without silently relying on the very mechanism being replaced.
+
+This is a boundary of the literature examined, not a claim that no such system exists. The search has not yet exhausted work on runtime certification, adaptive assurance architectures, self-certification, and safety governance in open systems of systems.
+
+### 33.8 Next investigation
+
+Do not begin implementation yet. Search specifically for:
+- self-certifying systems that generate or revise their own certification monitors;
+- adaptive assurance architectures that replace their own assurance components;
+- runtime certification methods that change certification criteria or evidence-generation processes;
+- open systems of systems that renegotiate safety authority as constituents and responsibilities change.
+
+For each, ask whether the system changes only the object being assured, the assurance machinery, or the authority that accepts the assurance. If a direct precedent demonstrates all three with a defensible transition, this candidate gap must be revised. If not, define the smallest experiment around the distinction and test it against the strongest existing systems.
+
+No novelty claim or implementation architecture is selected.
