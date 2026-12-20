@@ -834,3 +834,117 @@ The next question is narrower than “can a system remember why it changed?”:
 > Can a computational system reorganize the mechanisms through which its own activity is observed and recorded while preserving a verifiable relationship between its past and present accounts of what happened?
 
 This question has a known neighbouring field—provenance and runtime assurance—so novelty cannot be claimed from the question alone. The next investigation should compare mechanisms for continuity across observer replacement: external reference monitors, independently maintained records, cross-version event translation, overlapping observation during transitions, and attestations of capture integrity. It should establish what each can actually guarantee, what assumptions it requires, and whether those assumptions can survive the very reorganization being studied.
+
+
+## 18. Changing the monitor, changing its rules, and changing its observation boundary are different transitions
+
+The proposed comparison of external monitors, overlapping observers, independent records, and attestation needs a more exact starting point. Existing work already supports some forms of monitor evolution without replacing the monitor itself. Other work supports safe handover between running implementations. Remote attestation offers a way to appraise evidence about a system from outside that system. These mechanisms address different parts of the problem and should not be treated as interchangeable.
+
+### 18.1 A monitor's specification can change while its state is retained
+
+Kristensen et al. introduce DynSRV, a 2026 Stream Runtime Verification approach for dynamically updating monitored properties during execution. Its motivation is that restarting a monitor with a new specification can discard internal state and produce incorrect verdicts. DynSRV introduces primitives for properties that can be supplied later or updated repeatedly, while retaining the state of remaining properties.
+
+The paper identifies a further issue: a newly introduced property may need to be evaluated against events that occurred before the property was introduced. The implementation therefore considers memory strategies that trade memory use against the ability to resolve new properties from historical data.
+
+Source:
+- Kristensen et al. (2026), *DynSRV: Dynamically Updated Properties for Stream Runtime Verification*. https://clagms.github.io/assets/pdfs/Kristensen2026.pdf
+
+This is a significant refinement of the previous question. A monitor can evolve its rules without being restarted, and without necessarily losing all state. But DynSRV does not by itself demonstrate that the monitored system autonomously changes the monitor's implementation, capture mechanism, or trust basis. Nor does retaining state prove that the newly introduced property has access to all historical events it would need. The paper treats historical-data availability as an implementation and memory-management problem.
+
+The distinction is:
+- **Property evolution:** the rules or properties being checked change.
+- **Monitor evolution:** the mechanism interpreting observations and producing verdicts changes.
+- **Observation evolution:** the events and state that can be seen by the monitor change.
+
+A system may perform one without performing the others.
+
+### 18.2 Live updates must carry unfinished obligations across versions
+
+Finkbeiner, Klein, and Metzger's work on LiveLTL addresses a related problem for replacing a running implementation. Conventional synthesis often analyses each implementation from its own initial state. That assumption is unsuitable for a live system because the old implementation may have unfinished obligations at the moment of replacement.
+
+LiveLTL specifies requirements for both implementations and ensures that the new implementation inherits obligations left unsatisfied by the old one. For example, if the old implementation has accepted a request but has not yet granted it, the new implementation must still fulfil that obligation.
+
+Source:
+- Finkbeiner, Klein & Metzger (2022), *Live synthesis*. Innovations in Systems and Software Engineering, 18, 443–454. https://doi.org/10.1007/s11334-022-00447-5
+
+This is stronger than simply transferring a snapshot of internal state. It treats the transition itself as something that must satisfy a specification, including obligations created before the transition.
+
+However, the work assumes that the relevant specifications are available and that the transition can be expressed in the formal model. It does not establish that an arbitrary self-reorganizing system can discover all of its own unfinished obligations, or autonomously determine which old requirements should remain binding when its organizational regime changes.
+
+### 18.3 Independent attestation moves appraisal outside the target, but does not eliminate trust assumptions
+
+The IETF's Remote ATtestation procedureS (RATS) architecture separates several roles:
+- an **Attester** produces evidence about a target environment;
+- a **Verifier** appraises that evidence using reference values, endorsements, and an appraisal policy;
+- a **Relying Party** uses the resulting attestation result under its own policy.
+
+Source:
+- Birkholz et al. (2023), RFC 9334, *Remote ATtestation procedureS (RATS) Architecture*. https://www.rfc-editor.org/rfc/rfc9334.html
+
+This is an important architectural separation. The target system does not have to be the sole judge of the evidence about itself. An external verifier can appraise measurements and claims, and a relying party can make its own decision based on the result.
+
+But remote attestation does not create trust from nothing. RFC 9334 makes the assumptions explicit:
+- the verifier relies on trust anchors and endorsements;
+- the attesting environment must be capable of collecting the relevant claims;
+- a TPM does not independently collect every measurement—it requires another component to feed it values;
+- the verifier's appraisal policy and reference values also need a trustworthy origin and management process;
+- the relying party must decide what an attestation result means for its own use.
+
+Attestation therefore shifts and structures trust. It can make some claims independently checkable, especially when measurements originate in hardware-backed or otherwise protected environments. It does not prove every aspect of a system's semantic behaviour, nor does it guarantee that the selected measurements cover every event relevant to organizational change.
+
+### 18.4 Overlap can protect continuity, but only if the two observers' coverage is related
+
+Running old and new observers simultaneously during a transition appears to offer a practical way to detect gaps. The old observer continues to record under its existing model while the new observer begins recording under the new one.
+
+However, overlap alone is not a proof of continuity. The observers may:
+- interpret the same event differently;
+- observe different event sets;
+- share the same faulty instrumentation;
+- disagree about event ordering or identity;
+- use incompatible schemas;
+- both omit an event that neither is configured to observe.
+
+To establish continuity, a transition would need some relation between their coverage and outputs. For example, the system might define a period during which both observers consume a common event source, compare their outputs under an explicit translation, and record any unmatched events or unresolved differences. That can reveal some discrepancies, but it still depends on the integrity and completeness of the common source and on the correctness of the translation.
+
+This is a derived candidate technique, not a demonstrated general solution for autonomous observer replacement.
+
+### 18.5 The transition problem has at least four independent dimensions
+
+The literature suggests that a change of observation machinery should not be treated as one indivisible event. At least four questions must be answered separately:
+
+1. **Coverage continuity:** Which events and state variables were observable before and after the transition? What was not observed?
+2. **State continuity:** What temporal and accumulated state must be transferred or reconstructed so that monitoring does not forget unfinished obligations?
+3. **Semantic continuity:** How do old and new event definitions, properties, schemas, and verdicts relate? Are they equivalent, refinements, extensions, or incomparable?
+4. **Trust continuity:** What evidence supports the integrity of the new capture and appraisal mechanisms, and who or what can independently appraise that evidence?
+
+A mechanism may preserve one dimension while losing another. For example, DynSRV addresses state retention during property evolution, but that is not equivalent to proving capture coverage. LiveLTL addresses outstanding behavioral obligations across implementation replacement, but does not by itself establish the integrity of the event source. RATS provides a framework for appraisal of evidence, but the claims available for appraisal depend on the attesting environment and its trust anchors.
+
+### 18.6 A more exact research problem
+
+The earlier question was whether a system can reorganize its observation and recording mechanisms while preserving a verifiable relationship between past and present accounts.
+
+That is still too broad unless the continuity relation is specified. A more tractable formulation is:
+
+> When a computational system changes its monitoring rules, monitor implementation, or observation boundary, what conditions are sufficient to preserve coverage, accumulated state, semantic comparability, and independently appraisable evidence across the transition?
+
+This formulation deliberately does not assume that all four properties can always be preserved. Some changes may make old and new observations incomparable. Some may require a period of parallel operation. Others may require an explicit declaration that a historical gap exists and that no reliable conclusion can be drawn about it.
+
+### 18.7 What is established and what remains open
+
+Established in the literature examined:
+- Runtime-monitoring properties can be dynamically updated without restarting a monitor, while retaining state for existing properties.
+- Newly introduced monitoring properties can create a need to access historical event data.
+- Live synthesis can specify transitions between implementations while carrying unfinished obligations from the old implementation into the new one.
+- Remote attestation can separate evidence generation, evidence appraisal, and relying-party decisions.
+- Attestation depends on explicit trust anchors, reference values, appraisal policies, and a trustworthy measurement path.
+- Runtime-verification research recognizes the need for observers and monitors to adapt as systems and requirements change.
+
+Not established by these results:
+- A general procedure for a system to autonomously replace its own observation boundary and prove that no relevant events were lost during the transition.
+- A universal translation between old and new monitoring semantics that preserves the meaning of historical verdicts.
+- A general way to discover all unfinished obligations when the system's own requirements and organizational concepts are changing.
+- That overlapping observers are independent or complete merely because they run concurrently.
+- That external attestation can establish semantic correctness or complete causal understanding of arbitrary organizational change.
+- A general method that preserves all four dimensions—coverage, state, semantics, and trust—through arbitrary self-reorganization.
+
+The next step should not be to design a universal observer. It should be to examine the limits of these four dimensions separately, including cases where preserving continuity is impossible or where the correct result is an explicit uncertainty rather than a positive verdict.
