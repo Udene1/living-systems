@@ -3104,3 +3104,99 @@ Do not implement the simulated system yet. First compare the proposed sequence a
 The decisive question is whether any existing method already treats the **adequacy of its own evidence-generating organization** as a revisable object, rather than merely selecting experiments or updating a model inside a fixed inquiry framework.
 
 If the answer is yes, identify the exact remaining limitation—or abandon this candidate. If the answer is no, the finite experiment above is the smallest defensible next step.
+
+
+---
+
+## 37. Autonomous discovery is not yet the same as revising the machinery of inquiry
+
+The next comparison was against automated scientific discovery, not only active sensing and diagnosis. This is a necessary correction: scientific discovery systems already generate hypotheses, design experiments, execute them, analyse results, and revise subsequent hypotheses. If our candidate merely performs that loop, it is not a new target.
+
+### 37.1 The established discovery loop
+
+The Robot Scientist literature describes systems that generate hypotheses from a domain model, design experiments, execute them using laboratory automation, interpret the results, and repeat the cycle. Adam demonstrated this pattern in functional genomics; subsequent systems expanded it to other scientific domains.
+
+Sources:
+- King et al. (2009), *The automation of science*, Science, 324(5923), 85–89.
+- King et al. (2009), *Towards Robot Scientists for autonomous scientific discovery*: https://doi.org/10.1186/1759-4499-2-1
+- Review: *Autonomous ‘self-driving’ laboratories: a review of technology and policy implications* (2025): https://doi.org/10.1098/rsos.242254
+
+A 2026 review by Kramer et al. surveys the progression from equation discovery to autonomous discovery systems. It describes closed-loop discovery, active learning, robot scientists, self-driving laboratories, and multiple degrees of autonomy. It also identifies an integration gap: autonomous execution and discovery of human-interpretable scientific knowledge have not yet been fully joined. Its account of the field is not evidence that no more capable systems exist, but it makes clear that autonomy in the scientific loop is already a substantial research area.
+
+Source:
+- Kramer et al. (2026), *Automated Scientific Discovery: From Equation Discovery to Autonomous Discovery Systems*, Machine Learning, 115, article 109: https://doi.org/10.1007/s10994-025-06955-2
+
+### 37.2 Discovery systems can construct new representations inside a search process
+
+It would be inaccurate to say existing discovery systems only select from a list of finished hypotheses.
+
+The review traces systems such as BACON, which construct new terms from existing variables using production rules. It discusses grammar-guided equation discovery, probabilistic grammars, learned search heuristics, symbolic regression, and methods that learn or expand libraries of reusable concepts.
+
+But these examples expose a distinction:
+
+- A system may generate new terms, equations, hypotheses, or candidate models.
+- A system may learn to guide search more effectively.
+- A system may update its model in response to new measurements.
+- The generative and evaluative machinery can nevertheless remain substantially defined by its representation, grammar, meta-level heuristics, objective, or experimental interface.
+
+For example, the review describes BACON's PRISM production rules as meta-level discovery heuristics. BACON could construct terms, but the rules guiding that construction were part of its supplied discovery machinery. Grammar-guided systems can expand the candidate equations they produce, while the grammar still defines a boundary on what they can express.
+
+This is not a criticism of those systems. It identifies exactly why output novelty and revision of the machinery that generates possible outputs must not be treated as equivalent.
+
+### 37.3 The field itself identifies difficult boundaries
+
+Kramer et al. distinguish several phases of discovery for evaluation: scientific question formulation, hypothesis generation, experimental design, execution, analysis, and communication. They also distinguish benchmarks that reproduce known tasks from open-ended benchmarks that include unexplained phenomena or allow novel scientific questions.
+
+Their conclusion is especially relevant: a more complete autonomous discovery system would need to produce new theories, theoretical terms, and measurement devices, while current autonomous discovery platforms focus primarily on closing the loop and laboratory automation. The review also notes that experiment design still contains work requiring substantial human ingenuity.
+
+A separate 2025 review of automated science warns that theory-driven experiment design can fail when the underlying model is misspecified. It also observes that common methods navigate predefined spaces of experimental manipulations, whereas new research directions can require identifying entirely new manipulations.
+
+Sources:
+- Kramer et al. (2026), cited above.
+- *Automating the practice of science: Opportunities, challenges, and implications* (2025): https://pmc.ncbi.nlm.nih.gov/articles/PMC11804648/
+
+This is a meaningful boundary, but it is not yet our research gap. The ability to invent a new measurement, formulate a new question, or revise an experimental protocol is not automatically the ability to recognize and reconstruct the organization that determines how the system conducts and validates inquiry.
+
+### 37.4 A three-level distinction
+
+The literature comparison suggests separating three capabilities:
+
+1. **Discovery within an inquiry organization.** The system generates hypotheses, selects experiments, learns models, and updates its knowledge using an existing framework.
+2. **Expansion of the inquiry organization.** The system creates or acquires new representations, measurement methods, instruments, experimental procedures, or search operations that enlarge what it can investigate.
+3. **Reconstruction of the inquiry organization.** The system recognizes that the mechanisms defining relevant questions, possible observations, admissible evidence, evaluation, or transition decisions are inadequate; it proposes and tests a different arrangement and manages the change in how its own conclusions are justified.
+
+The first is established. The second has significant precedents and active research, including self-building laboratory infrastructure and the construction of new scientific representations. The third is a much stronger claim. It may overlap with dynamic assurance, meta-learning, automated scientific discovery, and adaptive experimentation. It is not established merely by the existence of the first two.
+
+### 37.5 A sharper adversarial test
+
+The next experiment should not ask whether a system can discover a hidden variable or select a useful sensor. Those are already studied problems.
+
+Instead, construct a case in which:
+
+- The system has a functioning inquiry process and can successfully solve ordinary problems.
+- A new class of phenomenon makes one of the inquiry process's own adequacy assumptions false.
+- The failure is not directly labelled. Some observations are available, but they are compatible with multiple explanations.
+- The system can propose changes to its representation, instruments, experimental operations, and evaluation procedure.
+- Some proposed changes create evidence; others merely make the old model appear successful.
+- The system must identify which earlier conclusions depended on the inadequate arrangement.
+- It must decide whether the replacement arrangement is sufficiently supported to take over, or whether it must preserve uncertainty and defer.
+
+The key comparison is not against a system that cannot learn. It is against a strong autonomous discovery system that already generates hypotheses, experiments, and models, plus a dynamic assurance mechanism that already tracks evidence and claim dependencies.
+
+A genuine difference would have to appear in the system's ability to identify and revise the *conditions under which its own inquiry results count as justified*, not merely improve the results produced under those conditions.
+
+### 37.6 Revised assessment
+
+The broad formulation—an autonomous system that detects limits, seeks evidence, builds capabilities, changes models, and continues operating—is too broad. Existing autonomous discovery and self-building systems cover substantial parts of it.
+
+The narrower candidate is now:
+
+> Can a continuing computational system recognize when the organization through which it investigates and justifies its own operation is inadequate, construct and compare alternative inquiry organizations, and manage a transition between them while preserving the evidential limits of conclusions reached under each?
+
+This remains a research question, not a novelty claim. There are at least three ways it could collapse into existing work:
+
+- meta-learning and adaptive experimentation may already provide the required revision of inquiry procedures;
+- dynamic assurance and safety-case maintenance may already provide the required transition and claim tracking;
+- autonomous scientific discovery may already provide a sufficiently general mechanism for changing representations, instruments, and methods.
+
+The next task is to compare these mechanisms directly, not to add another abstract principle. We need identify a concrete operation that none of the strongest combined baselines can perform, and show why the difference matters. If we cannot, we should abandon this formulation rather than protect it by changing terminology.
