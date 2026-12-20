@@ -131,7 +131,7 @@ def evaluate(policy: Policy, scenarios: list[Scenario], worlds: dict[str, Hidden
         rows.append({"scenario": scenario.id, "selected": selected, "cost": cost,
                      "positive_probes": positives, "found": found,
                      "false_positive_probes": false, "abstained": abstained,
-                     "correct_abstention": scenario.evidence_unavailable and abstained})
+                     "correct_abstention": world.unobservable and abstained})
     n = len(rows)
     discoverable = sum(not s.evidence_unavailable for s in scenarios)
     found = sum(r["found"] for r in rows if not next(s for s in scenarios if s.id == r["scenario"]).evidence_unavailable)
