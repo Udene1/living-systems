@@ -9,14 +9,16 @@ Requires Python 3.10+.
 ```bash
 python3 benchmark.py
 python3 -m unittest -v
-python3 benchmark.py --seed 42 --cases 140 --budget 8 --json
+python3 benchmark.py --seed 42 --cases 140 --budget 8 --repeats 20
+python3 benchmark.py --seed 42 --cases 140 --budget 8 --repeats 20 --json
 ```
 
 Arguments:
 - `--seed`: deterministic world-generation seed (default `20261220`).
 - `--cases`: number of generated cases; must be at least 7 (default `70`).
 - `--budget`: maximum evidence cost per case (default `8`).
-- `--json`: emit per-policy and per-case results.
+- `--repeats`: number of consecutive seeds to evaluate and aggregate (default `1`).
+- `--json`: emit aggregate summaries and per-seed, per-case results.
 
 ## Design
 
@@ -58,4 +60,4 @@ The benchmark also does not yet model sequential adaptation: policies choose the
 
 Do not compare policies using recall alone. A strategy that runs many probes can improve recall while also increasing false positives and cost. The meaningful comparison is the trade-off among discovery, false positives, abstention, and evidence expenditure.
 
-A reproducible run is identified by its seed, case count, and budget. Results from one seed are a fixture, not a general conclusion. For claims about policy performance, run many seeds and report distributions or confidence intervals.
+A reproducible run is identified by its starting seed, repeat count, case count, and budget. The summary reports mean recall, population standard deviation across seeds, mean false-positive probes per case, mean cost per case, and mean correct abstentions per run. These are descriptive summaries, not confidence intervals. For claims about policy performance, use many seeds and report uncertainty with an appropriate statistical analysis.
