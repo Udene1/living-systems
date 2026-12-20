@@ -24,6 +24,7 @@ This is a research question, not an established result. The project does not ass
 
 - [Milestone 003 — The mechanics of self-organization](research/003-mechanics-of-self-organization.md)
 - [Milestone 004 — The problem of self-reference](research/004-problem-of-self-reference.md)
+- [Milestone 006 — Trust, invariance, and viable change](research/006-trust-invariance-and-viable-change.md)
 
 Earlier milestones have been explored in conversation and will be documented only when their arguments are consolidated.
 
