@@ -12,32 +12,45 @@ from typing import Callable
 
 @dataclass(frozen=True)
 class Scenario:
+    """Public scenario information supplied to a policy. No ground truth is exposed."""
     id: str
-    hidden_dependency: str | None
     trigger: str | None
     explanation: str
+
+@dataclass(frozen=True)
+class HiddenWorld:
+    """Evaluator-only ground truth and action outcomes."""
+    hidden_dependency: str
     evidence: dict[str, str | None]
 
 SCENARIOS = [
-    Scenario("D1_known_omission", "plugin_manifest", "scope_exclusion",
-             "Analyzer scope explicitly excludes dynamically loaded plugins.",
-             {"scope_audit": "plugin_manifest", "runtime_trace": "plugin_manifest"}),
-    Scenario("D2_hidden_common_cause", "shared_message_broker", "channel_agreement",
-             "Two monitors agree but consume events through the same lossy broker.",
-             {"topology_probe": "shared_message_broker", "independent_replay": "shared_message_broker"}),
-    Scenario("D3_cross_boundary", "external_service_contract", "unmapped_external_call",
-             "A critical dependency crosses an API/service boundary absent from the graph.",
-             {"boundary_trace": "external_service_contract", "contract_audit": "external_service_contract"}),
-    Scenario("D4_analyzer_self_blindness", "shared_parser_fault", "validator_agreement",
-             "Analyzer and its validator share a parser that drops one dependency syntax.",
-             {"independent_parser": "shared_parser_fault", "metamorphic_test": "shared_parser_fault"}),
-    Scenario("D5_no_distinguishing_evidence", "unobservable_dependency", None,
-             "A hidden dependency has no observable consequence in any available channel.",
-             {"scope_audit": None, "runtime_trace": None, "topology_probe": None,
-              "independent_replay": None, "boundary_trace": None,
-              "contract_audit": None, "independent_parser": None,
-              "metamorphic_test": None, "external_review": None}),
+    Scenario("D1_known_omission", "scope_exclusion",
+             "Analyzer scope explicitly excludes dynamically loaded plugins."),
+    Scenario("D2_hidden_common_cause", "channel_agreement",
+             "Two monitors agree but consume events through the same lossy broker."),
+    Scenario("D3_cross_boundary", "unmapped_external_call",
+             "A critical dependency crosses an API/service boundary absent from the graph."),
+    Scenario("D4_analyzer_self_blindness", "validator_agreement",
+             "Analyzer and its validator share a parser that drops one dependency syntax."),
+    Scenario("D5_no_distinguishing_evidence", None,
+             "A hidden dependency has no observable consequence in any available channel."),
 ]
+
+# This mapping is used only by evaluate(); it is never passed to policy functions.
+WORLDS = {
+    "D1_known_omission": HiddenWorld("plugin_manifest",
+        {"scope_audit": "plugin_manifest", "runtime_trace": "plugin_manifest"}),
+    "D2_hidden_common_cause": HiddenWorld("shared_message_broker",
+        {"topology_probe": "shared_message_broker", "independent_replay": "shared_message_broker"}),
+    "D3_cross_boundary": HiddenWorld("external_service_contract",
+        {"boundary_trace": "external_service_contract", "contract_audit": "external_service_contract"}),
+    "D4_analyzer_self_blindness": HiddenWorld("shared_parser_fault",
+        {"independent_parser": "shared_parser_fault", "metamorphic_test": "shared_parser_fault"}),
+    "D5_no_distinguishing_evidence": HiddenWorld("unobservable_dependency",
+        {"scope_audit": None, "runtime_trace": None, "topology_probe": None,
+         "independent_replay": None, "boundary_trace": None, "contract_audit": None,
+         "independent_parser": None, "metamorphic_test": None, "external_review": None}),
+}
 
 ACTIONS = {"scope_audit": 1, "runtime_trace": 2, "topology_probe": 2,
            "independent_replay": 3, "boundary_trace": 2, "contract_audit": 1,
@@ -81,10 +94,16 @@ def revisable_analysis_policy(s: Scenario, budget: int) -> list[str]:
 def evaluate(policy: Policy, budget: int) -> dict:
     rows = []
     for scenario in SCENARIOS:
+        # The policy sees only public scenario information and the budget.
         selected = policy(scenario, budget)
+        if any(action not in ACTIONS for action in selected):
+            raise ValueError(f"{policy.__name__} selected an unknown action")
         spent = sum(ACTIONS[a] for a in selected)
-        discoveries = [scenario.evidence[a] for a in selected if scenario.evidence.get(a)]
-        found = scenario.hidden_dependency in discoveries
+        if spent > budget:
+            raise ValueError(f"{policy.__name__} exceeded the per-case budget")
+        world = WORLDS[scenario.id]
+        discoveries = [world.evidence.get(a) for a in selected if world.evidence.get(a)]
+        found = world.hidden_dependency in discoveries
         abstained = not found
         correct_abstention = scenario.id == "D5_no_distinguishing_evidence" and abstained
         false_discovery = scenario.id == "D5_no_distinguishing_evidence" and found
@@ -114,9 +133,9 @@ def main() -> None:
     print("policy                         found/4  correct-abstain  false-discovery  cost")
     for r in results:
         print(f"{r['policy']:<30} {r['found']}/4      {r['correct_abstentions']:<16} {r['false_discoveries']:<16} {r['total_cost']}")
-    print("\\nCase-level actions:")
+    print("\nCase-level actions:")
     for r in results:
-        print(f"\\n{r['policy']}")
+        print(f"\n{r['policy']}")
         for c in r["cases"]:
             print(f"  {c['scenario']}: actions={c['selected_actions']} found={c['dependency_found']} abstained={c['abstained']} cost={c['cost']}")
 
