@@ -225,7 +225,7 @@ This captures a form of collective self-maintenance: the network's products help
 Sources:
 - Hordijk & Steel (2017), *Chasing the tail: The emergence of autocatalytic networks*. BioSystems, 152, 1–10. https://doi.org/10.1016/j.biosystems.2016.12.002
 - Hordijk, Steel & Dittrich (2018), *Autocatalytic sets and chemical organizations: modeling self-sustaining reaction networks at the origin of life*. New Journal of Physics, 20, 015011. https://doi.org/10.1088/1367-2630/aa9fcd
-- Hordijk (2019), *Autocatalytic Networks at the Basis of Life's Origin and Organization*. Life, 9(3), ោះ. https://doi.org/10.3390/life9030062
+- Hordijk (2019), *Autocatalytic Networks at the Basis of Life's Origin and Organization*. Life, 9(3), 62. https://doi.org/10.3390/life9030062
 
 RAF theory is more than a metaphor. It is a mathematical and algorithmic framework for identifying and analysing self-sustaining catalytic networks. Researchers have applied it to theoretical chemical models, metabolic networks, and other domains. In generalized form, a reaction need not be a chemical reaction: it can represent a process that combines or transforms items, with other items facilitating the process.
 
