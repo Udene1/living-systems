@@ -938,3 +938,171 @@ The next step should investigate the recursive authorization problem directly:
 - accountability models that distinguish traceability from responsibility.
 
 Do not assume that a chain ending in a root key or administrator is automatically legitimate. Equally, do not assume that distributed authorization eliminates the need for a trust basis. Examine the models and their limits.
+
+
+---
+
+## Distributed delegation, revocation, and the limits of authority chains
+
+### Research question
+
+Can authority be delegated and verified across multiple independent participants without a permanently central authorization server—and what happens when a delegation is revoked, disputed, or rooted in an authority that is no longer trusted?
+
+### SPKI/SDSI: authorization as a verifiable chain
+
+SPKI/SDSI takes a key-oriented approach to authorization. A verifier can accept a request when the requester presents a certificate chain showing that its public key belongs to a group authorized by the resource's access-control list, or that authority was delegated to it through one or more certificate steps.
+
+Clarke et al. (2001), *Certificate Chain Discovery in SPKI/SDSI*, study how to find such chains efficiently and extend the method to threshold subjects, where multiple principals must co-sign an authorization request.
+
+Sources:
+- https://doi.org/10.3233/JCS-2001-9402
+- https://people.csail.mit.edu/rivest/pubs/CEEFx01.pdf
+
+SPKI certificates encode an issuer, subject, authorization, delegation flag, and validity. The delegation flag determines whether the recipient may further propagate the granted authority. The SPKI requirements document also discusses validity periods, certificate revocation lists, and online revalidation.
+
+Source: https://www.rfc-editor.org/rfc/rfc2692.html
+
+This is a concrete distributed trust model: authorization can be established through evidence presented to a verifier rather than through a single online central decision service for every request.
+
+But the chain answers a bounded question: does this credential sequence satisfy the verifier's authorization rules? It does not independently establish that the initial key or group should be trusted, or that the initial policy was legitimate.
+
+### RT: authority can be local, delegated, and constrained by roles
+
+Li, Mitchell, and Winsborough (IEEE S&P 2002), *Design of a Role-based Trust-management Framework*, introduce RT, a family of languages for distributed authorization policies and credentials.
+
+RT includes:
+- localized authority over role definitions;
+- delegation in role definition;
+- linked and parameterized roles;
+- manifold roles for threshold and separation-of-duty requirements;
+- delegation of role activations.
+
+The paper formalizes credential semantics through translation into Datalog rules and argues that the resulting reasoning is tractable.
+
+Sources:
+- https://doi.org/10.1109/SECPRI.2002.1004366
+- https://crypto.stanford.edu/~ninghui/papers/rt_discex03.pdf
+
+This is important because distributed authority need not mean every participant can authorize every action. A participant can control a local role or delegate a narrowly defined role, while policy composition determines whether a request satisfies the broader authorization requirements.
+
+A threshold or separation-of-duty rule can prevent one principal from satisfying a policy alone. It does not, by itself, explain why the selected principals or threshold policy are legitimate.
+
+### Macaroons: delegation can attenuate authority
+
+Birgisson et al. (NDSS 2014), *Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud*, introduce bearer credentials built from chained message authentication codes. A holder can delegate a macaroon while adding caveats that restrict how, where, by whom, and for what purpose it can be used.
+
+Source:
+- https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/
+- https://www.ndss-symposium.org/ndss2014/ndss-2014-programme/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-cloud/
+
+This provides a useful security property: delegation can narrow authority rather than simply copy the full permission set. A recipient cannot remove previously attached caveats without invalidating the chained authentication.
+
+But attenuation is not the same as revocation. A credential that has been delegated may remain usable until it expires or until the service checks some revocation or contextual condition. Macaroons therefore do not eliminate the problem of invalidating already-issued authority.
+
+### Capability systems: revocation is a distinct design problem
+
+Object-capability systems commonly support:
+- unforgeable references that confer authority;
+- delegation by passing a capability;
+- attenuation by producing a capability with fewer rights;
+- revocation mechanisms that invalidate or interpose on delegated capabilities.
+
+A capability derivation tree can make it possible to revoke descendants of a capability. However, this depends on the system retaining appropriate control or indirection over the derivation structure. Purely copied, independently usable bearer authority is harder to revoke instantly without some online check or key change.
+
+Murray and Grove (2008), *Non-delegatable Authorities in Capability Systems*, show that non-delegatable authority can be represented in capability systems, addressing a case where one wants to grant permission without also granting the right to propagate that same authority.
+
+Source: https://doi.org/10.3233/JCS-2008-0314
+
+A more recent example, *Enabling Cloud-Scale Distributed Capabilities* (2025), proposes a sharded decentralized capability system with capability versioning and application-defined revocability, addressing scalability, performance, and fault-tolerance limitations in prior systems.
+
+Source: https://doi.org/10.1145/3723851.3723854
+
+This is evidence that distributed delegation and revocation remain active systems-engineering problems, not merely solved primitives. The 2025 proposal's results are specific to its design and evaluation; they do not establish a universal revocation mechanism.
+
+### Revocation introduces a time and availability trade-off
+
+A verifier must decide whether a credential remains valid. Several mechanisms are possible:
+
+- **Short validity periods:** limit how long stale credentials can remain usable, but require renewal and depend on clocks and issuance availability.
+- **Revocation lists:** publish credentials that are no longer valid, but verifiers need fresh and authentic list data.
+- **Online status checks:** ask an authority or status service at use time, but reintroduce an availability and trust dependency.
+- **Indirection:** capabilities refer through a revocation-controlled object or service, which can be disabled, but access then depends on that indirection.
+- **Epochs or key rotation:** change a shared version/key so old credentials stop validating, but may invalidate more authority than intended and require coordinated distribution.
+- **Distributed revocation state:** replicate revocation information, but now the system must define consistency, freshness, and behaviour during partitions.
+
+RFC 2692 explicitly notes that revocation information itself needs a lifetime and validity interval; communication delay and clock skew make instantaneous, universally consistent status assumptions unrealistic.
+
+Source: https://www.rfc-editor.org/rfc/rfc2692.html
+
+The precise trade-off depends on the threat model and system. A system that accepts stale revocation information during a network partition may preserve availability while temporarily accepting authority that has been revoked elsewhere. A system that refuses all requests until it can obtain current revocation state may preserve a stricter authorization property while sacrificing availability.
+
+This is not a claim that all revocation designs have one universal impossibility result. The relevant consistency and availability guarantees must be specified for the particular model.
+
+### Threshold authorization distributes control, but does not settle legitimacy
+
+SPKI/SDSI certificate-chain discovery supports threshold subjects. RT supports manifold roles for threshold and separation-of-duty policies. Threshold cryptography can also split signing capability among participants so that a quorum is needed to produce a valid signature.
+
+For example, threshold-signature research formalizes schemes in which a threshold number of key shares are needed to sign, while security is intended to hold against a bounded number of corrupted participants.
+
+Source: https://doi.org/10.1016/j.tcs.2016.02.031
+
+These techniques distribute the ability to exercise an authority. They do not determine:
+- who selected the participants;
+- who selected the threshold;
+- whether the threshold should be changed;
+- how membership changes affect existing delegations;
+- what happens if a quorum is unavailable;
+- how a compromised or coercively controlled quorum is handled.
+
+A quorum can be cryptographically valid and still make an illegitimate decision under the organization's own rules. Conversely, a legitimate decision may fail to obtain a signature if enough participants are unavailable.
+
+### The trust root is not eliminated by distributing authorization
+
+The examined models distribute parts of the authorization process, but they do not make trust disappear.
+
+A verifier still needs some initial policy, key, group, role, capability, or trust-management rule against which a presented delegation chain is evaluated. The initial authority can be local, distributed, threshold-controlled, or established through a bootstrap procedure. Those are different trust architectures, not an absence of trust assumptions.
+
+The question "who authorized the first authority?" can therefore be misleading if it assumes every authorization must itself be authorized by an earlier certificate of the same type. Some systems define a resource owner, local policy, initial key, or bootstrap configuration as a starting assumption. The important research task is to make that assumption explicit and examine how it can be changed or contested.
+
+A chain of certificates proves a chain of cryptographic delegations relative to a trust anchor. It does not prove that the trust anchor deserves trust in an unrestricted moral, political, or institutional sense.
+
+### What is established, and what is not
+
+Established:
+- SPKI/SDSI supports chained delegation and certificate-chain authorization.
+- RT supports decentralized role definitions, local authority, role delegation, threshold roles, and separation-of-duty policies.
+- Macaroons support decentralized delegation with cryptographically enforced attenuation and contextual caveats.
+- Capability systems support delegation and attenuation, with multiple approaches to revocation.
+- Threshold signatures can distribute signing power across a quorum.
+- Revocation has operational freshness and availability requirements; it is not equivalent to deleting a record from an audit log.
+
+Not established:
+- That distributed authorization removes the need for an initial trust assumption.
+- That threshold control makes a decision legitimate merely because the cryptographic threshold was met.
+- That a delegation chain establishes the wisdom or justification of the original grant.
+- That a credential can be revoked instantly everywhere in an asynchronous, partitioned system without additional assumptions or trade-offs.
+- That a system can resolve conflicting claims to authority without a policy for resolving the conflict.
+- That a cryptographically valid authority chain remains legitimate after the rules governing its root or delegation process change.
+
+### Revised analytical conclusion
+
+Distributed delegation is not the missing capability. Existing systems can represent, attenuate, compose, and verify delegated authority. Some can distribute authorization across multiple principals and support revocation.
+
+The unresolved issue is the evolution and contestability of the authorization basis itself:
+
+> How can a computational organization change, revoke, or dispute the policies and trust anchors from which delegated authority derives, while preserving an auditable account of which actions were valid under each historical authorization regime?
+
+This is still a synthesis question. Existing work on trust management, capability security, revocation, distributed consensus, and normative-system change may already cover much of it. No novelty claim is justified.
+
+### Next examination
+
+Before proposing a design, compare:
+- authorization under conflicting or concurrent trust roots;
+- key compromise and recovery after compromise;
+- revocation under network partitions and stale replicas;
+- governance and rotation of threshold participants;
+- bootstrap and re-bootstrap of trust anchors;
+- delegation across administrative domains with incompatible policies;
+- the difference between cryptographic validity, policy compliance, and institutional legitimacy.
+
+The key test is whether these are genuinely one problem or several established problems that should remain separate.
