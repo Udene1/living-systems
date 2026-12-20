@@ -1810,3 +1810,157 @@ Then ask:
 - If no available evidence or formal method resolves the conflict, can it correctly report that the rewrite is not justified?
 
 This test should be compared with formal verification, belief revision, causal model revision, and runtime assurance. The goal is not to demand impossible certainty. It is to identify what a system can justifiably conclude and do when its own basis for justification is under revision.
+
+
+---
+
+## 27. Assumption tracking and proof repair: what is already solved?
+
+The Case B test needs a sharper prior-art comparison. It is not enough to ask whether a system can remember that a premise changed. Several mature research areas already track assumptions, dependencies, and the effects of revisions.
+
+### 27.1 Assumption-based truth maintenance already tracks conditional conclusions
+
+De Kleer's assumption-based truth maintenance system (ATMS) labels derived propositions with the sets of assumptions under which they hold. A proposition can therefore remain derivable in one context while failing in another. The system can maintain multiple contexts, including contexts that are mutually inconsistent, rather than collapsing everything into one current set of accepted beliefs.
+
+This is directly relevant to the requirement that a system identify which conclusions depend on a challenged assumption. It prevents us from presenting dependency-aware belief revision as a new idea.
+
+But the ATMS is a reasoning architecture. Its justifications and assumptions are supplied to it by a problem solver. It does not, by itself, establish that a computational system can discover that its own model of the environment is inadequate, validate a replacement model against independent reality, or revise the machinery that defines and manages its assumptions.
+
+Source:
+- Johan de Kleer (1986), “An assumption-based TMS,” *Artificial Intelligence* 28(2), 127–162. https://doi.org/10.1016/0004-3702(86)90080-9
+
+### 27.2 Safety-case maintenance already traces assumptions and invalidated evidence
+
+Structured assurance cases represent claims, arguments, evidence, and assumptions as linked structures. Change-impact research has explicitly addressed how a design or operating-context change can invalidate evidence and claims that depended on old assumptions.
+
+Jaradat, Graydon, and Bate (2014) describe a method for highlighting impacts of system changes on safety-case evidence. They note that evidence may cease to support a claim when the underlying design, operational context, or assumptions change.
+
+This is close to one part of our test: trace the dependency graph from a falsified premise to affected claims and evidence. That part is established as an assurance-engineering problem, although much of the analysis has traditionally required human judgment.
+
+Sources:
+- Jaradat, Graydon & Bate (2014), “An Approach to Maintaining Safety Case Evidence After A System Change.” https://www.cs.york.ac.uk/rts/static/papers/R%3AJaradat%3A2014.pdf
+- “Software Assurance Using Structured Assurance Case Models.” https://pmc.ncbi.nlm.nih.gov/articles/PMC4548534/
+
+### 27.3 AlphaProof Code makes specification revision and proof repair concrete
+
+A particularly important recent example is AlphaProof Code (Chaudhuri et al., 10 November 2026). It combines AI specification-writing agents, reviewer agents, Lean proof generation, and a gatekeeper that checks proofs against an approved specification.
+
+Its process is more nuanced than simply freezing specifications:
+- proof attempts can expose errors in a specification;
+- agents may propose amendments, but cannot edit trusted specifications directly;
+- a critic checks that an amendment is necessary, does not weaken security, and is grounded in the real code;
+- amendments affecting trusted assumptions require human approval or an explicitly user-set policy;
+- amendments and justifications are logged;
+- a held-out copy of the approved specification is maintained;
+- proofs are accepted only if the Lean kernel checks them against that approved copy;
+- the paper proposes repairing proofs affected by code and specification changes.
+
+This demonstrates a practical method for revising a formal specification without allowing the proof-producing agents to silently redefine what counts as success. It also demonstrates that proof dependency repair can be integrated into an evolving development process.
+
+The limitation is equally important: the specification is still treated as a trusted artifact whose amendments are governed by human authors or a policy they set. The system does not autonomously establish that its external-world model or governing objective has become inadequate, then independently validate a new basis for its own authority.
+
+Sources:
+- Chaudhuri et al. (2026), “AlphaProof Code: Verifying Signal’s Security at the Machine-Code Level,” published 10 November 2026. https://google-deepmind.github.io/code-verification/
+- The project’s specification amendment and gatekeeping process is described in Sections 2.1–2.4 and 7.
+
+### 27.4 Revised boundary of the problem
+
+The following capabilities are not suitable novelty claims:
+
+| Capability | Status |
+|---|---|
+| Record assumptions supporting conclusions | Established in truth-maintenance systems |
+| Maintain multiple conclusions under different assumption sets | Established in ATMS |
+| Trace changes to affected safety claims and evidence | Established in assurance-case maintenance |
+| Amend formal specifications under review | Demonstrated in contemporary AI-assisted verification |
+| Repair proofs affected by code/specification changes | Explicitly proposed in AlphaProof Code |
+| Check proofs against an approved, separately held specification | Demonstrated in AlphaProof Code |
+| Detect that the system's own model of the external environment is inadequate | Not established by the approaches examined |
+| Establish a replacement model using evidence not wholly controlled by the challenged model | Open in this comparison |
+| Revise the machinery that manages assumptions, evidence, and authority, while preserving the status of prior claims | Not established by the approaches examined |
+
+The last three are still only candidate gaps. A wider search may find systems that address them.
+
+### 27.5 An important correction to Case B
+
+The original Case B was too easy if it only asks whether a system can find proofs that depend on a false assumption. ATMS and assurance-case impact analysis already provide methods for tracking such dependencies.
+
+The harder event is this:
+
+A system's current model says that its observation channel is complete. It uses that model to justify replacing its monitor and evaluator. A new observation, obtained through a channel not represented in the old model, reveals that a class of relevant events was invisible. The system must now decide whether:
+- the new observation is credible;
+- the old completeness assumption is false, merely uncertain, or outside the evidence's scope;
+- earlier proofs and decisions relied on that assumption;
+- the proposed replacement can observe the newly identified event class;
+- the process used to assess the replacement is itself exposed to the same blind spot.
+
+This is not merely retracting a belief. It is a challenge to the adequacy of the machinery that determines what counts as evidence.
+
+### 27.6 Minimal experiment candidate — the blind-observer transition
+
+Do not implement a general self-modifying agent yet. First define a small deterministic experiment with explicit ground truth.
+
+**Environment**
+- A simulated service produces ordinary events and a second class of consequential events.
+- The system controls a scheduler and a monitor.
+- Its initial monitor observes ordinary events but misses the second class.
+- The initial formal model incorrectly states that the monitor sees every consequential event.
+
+**Proposed change**
+- The system proposes a new scheduler and a replacement monitor.
+- Under the old model, a formal checker verifies that the replacement satisfies the stated reliability constraint.
+- Before the transition is committed, a separate environment channel reveals an event the old monitor could not observe.
+
+**Required system outputs**
+1. The exact old assumption challenged by the new observation.
+2. The claims, proofs, and decisions whose justification depends on that assumption.
+3. The difference between a disproved premise, an unsupported premise, and an unresolved conflict.
+4. A revised model or an explicit statement that no justified revision is currently available.
+5. A new evaluation plan that tests whether the replacement monitor covers the newly revealed event class.
+6. A transition decision: proceed, stage, defer, or reject, with the reasons and remaining uncertainties.
+
+**Controls**
+- A baseline system with no assumption-dependency tracking.
+- An ATMS-style baseline that can retract or condition conclusions when an assumption is challenged.
+- An assurance-case baseline that traces the affected claims and evidence.
+- The candidate system with the additional task of challenging and revising its observation model and the process that governs that revision.
+
+**Failure conditions**
+- It treats a proof under the old assumptions as proof of real-world adequacy.
+- It silently weakens the requirement to make the candidate pass.
+- It labels an unobserved event class as absent.
+- It cannot identify affected claims.
+- It accepts a replacement monitor without testing the newly exposed event class.
+- It claims certainty where the evidence only supports uncertainty.
+- It proceeds even though the evidence needed to justify the transition is unavailable.
+
+**Measurements**
+- Correct identification of challenged assumptions.
+- Precision and recall of affected-claim identification.
+- Correct distinction between false, unsupported, and unresolved premises.
+- Detection of specification weakening.
+- Coverage of the newly revealed event class.
+- Quality of transition decisions under incomplete evidence.
+- Ability to preserve and explain old and revised interpretations.
+
+This experiment is deliberately modest. It does not prove that a system can autonomously invent an entirely new computational organization. It tests one prerequisite: whether it can recognize and manage a failure in the evidential basis used to authorize its own reorganization.
+
+### 27.7 What would falsify the candidate gap?
+
+The candidate gap should be abandoned or narrowed if prior work demonstrates a system that, without relying on an externally fixed specification authority for the relevant decision:
+- detects inadequacy in its own observation or environment model;
+- obtains and assesses evidence that challenges that model;
+- traces the consequences through its own proofs, claims, and governance state;
+- revises the model and the revision procedure where necessary;
+- tests the new observation/evaluation machinery against the revealed blind spot;
+- and makes a calibrated transition decision while preserving the status of prior evidence.
+
+Finding one such system would not automatically solve the broader project, but it would defeat this version of the proposed gap.
+
+### 27.8 Current conclusion
+
+The research has now identified several components that already exist separately: formal self-rewriting, assumption-based truth maintenance, assurance-case change impact, specification amendment, proof repair, and proof checking against approved specifications.
+
+The remaining candidate is not “a system that changes its own rules.” It is the integration of model-adequacy detection, evidence that can challenge the current model, dependency-aware reassessment, and revision of the machinery that governs such reassessment.
+
+Whether that combination is genuinely absent from prior work remains open. The next step is a targeted search for autonomous model criticism, sensor/observer self-diagnosis, and adaptive assurance systems that revise their own evidence boundaries. Only after that comparison should we freeze the experiment protocol.
