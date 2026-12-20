@@ -27,4 +27,4 @@ jobs:
         working-directory: experiments/dependency-defeater-benchmark
         run: python benchmark.py --budget 5
 
-# v0.2 seeded benchmark validation (opaque scenario identifiers)
+# v0.2 seeded benchmark validation (opaque scenario identifiers; test source syntax corrected)
