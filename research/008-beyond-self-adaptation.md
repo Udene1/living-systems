@@ -3200,3 +3200,143 @@ This remains a research question, not a novelty claim. There are at least three 
 - autonomous scientific discovery may already provide a sufficiently general mechanism for changing representations, instruments, and methods.
 
 The next task is to compare these mechanisms directly, not to add another abstract principle. We need identify a concrete operation that none of the strongest combined baselines can perform, and show why the difference matters. If we cannot, we should abandon this formulation rather than protect it by changing terminology.
+
+
+---
+
+## 37. Autonomous science is already revising parts of its own inquiry process
+
+The next comparison is important because it comes closer to the candidate than ordinary active sensing or model-based diagnosis. Recent AI-science systems do not merely choose among fixed measurements. They interrogate hypotheses, identify measurement limitations, generate alternative explanations, and alter how experiments are conducted.
+
+This means the proposed capability cannot be distinguished by saying that a system should question its assumptions or change its experiments.
+
+### 37.1 AHOIS: Socratic criticism inside a physical discovery loop
+
+Zeng et al. (2026), *Socratic agents for autonomous scientific discovery in high-dimensional physical systems* (AHOIS), describe a multi-agent system tested on a real multimode-fibre optical platform.
+
+Its roles include:
+- a scientific planner that formulates hypotheses and experimental plans;
+- a hardware agent that translates plans into executable operations;
+- an integrity agent that monitors acquisition and data validity;
+- an analysis agent that performs modelling and quantitative analysis;
+- a Socratic critic that challenges assumptions, causal links, counterexamples, and falsification criteria.
+
+The shared scientific state contains the current hypothesis, assumptions, proposed action, expected observation, uncertainty, and returned evidence. The agents revise plans as evidence accumulates. AHOIS also developed adaptive sparse-measurement strategies rather than merely following a uniform scan protocol.
+
+This is substantial overlap with the idea of a system that can interrogate the adequacy of its current explanation and alter its evidence-gathering procedure.
+
+But the paper states important boundaries:
+- the Socratic interrogation is currently expressed in natural language, with associated ambiguity;
+- human supervision remains part of the process;
+- the system does not claim to invent new physical laws;
+- its current strength is revising mechanistic explanations within a known physical domain;
+- extending hypothesis generation beyond a predefined conceptual library remains an open challenge.
+
+Source:
+- Zeng et al. (2026), *Socratic agents for autonomous scientific discovery in high-dimensional physical systems*, arXiv:2606.26722: https://arxiv.org/abs/2606.26722
+
+The result is not simply a system with a fixed experiment script. It can challenge and revise explanations and measurement plans. But the paper does not demonstrate that it can reconstruct the deeper organization that determines the conceptual space, instruments, standards of evidence, and authority through which its inquiry proceeds.
+
+### 37.2 AIMS: uncertainty becomes an experimental action
+
+Qiu et al. (2026), *AIMS: An uncertainty-aware AI experimentalist for quantum matter*, connects three loops on a cryogenic scanning-probe platform:
+
+1. Navigation under uncertain perception.
+2. Measurement selection under sample inhomogeneity.
+3. Mechanism attribution under ambiguous physical interpretation.
+
+AIMS does more than rank two supplied explanations. Researchers seed initial hypotheses, and the system expands them using residuals, measurement limitations, and sample heterogeneity. It distinguishes uncertainty about the physical mechanism from uncertainty about model closure and possible hidden variables. It then proposes calculations, calibration, characterization, or measurements to address specific gaps.
+
+This is a strong precedent for converting uncertainty into action while retaining competing explanations instead of forcing a premature single answer.
+
+Its authors nevertheless identify current limits: the demonstration uses one instrument and material system; its tool and literature resources are curated; the scientific questions remain human-seeded; and generalization to other instruments and materials remains untested.
+
+Source:
+- Qiu et al. (2026), *AIMS: An uncertainty-aware AI experimentalist for quantum matter*, arXiv:2607.16544: https://arxiv.org/abs/2607.16544
+
+AIMS therefore weakens another possible formulation: generating additional hypotheses, identifying measurement gaps, and selecting follow-up experiments are not sufficient differentiators.
+
+### 37.3 Diagnosis and experimental design explain why these results are not isolated
+
+The older technical foundations are also relevant.
+
+Model-based diagnosis represents a system using a model, observations, and a hypothesis space. Diagnostic conclusions are conditional on those representations. Christopher and Grastien's 2024 work on critical observations makes the relationship explicit: it identifies which parts of an observation are sufficient to derive the same minimal diagnosis under a given model and hypothesis framework.
+
+Source:
+- Christopher & Grastien (2024), *Critical observations in model-based diagnosis*, Artificial Intelligence, 331, 104116: https://doi.org/10.1016/j.artint.2024.104116
+
+Active fault diagnosis already selects tests and sensors according to their ability to distinguish candidate faults. Dual control combines actions that achieve an operational objective with actions that improve knowledge of the system. Active learning for model-predictive control has also addressed structural model uncertainty by updating probabilities over competing model hypotheses.
+
+Sources:
+- Awasthi, Palmer & Bollas (2020), *Optimal test and sensor selection for active fault diagnosis using integer programming*: https://doi.org/10.1016/j.jprocont.2020.06.007
+- Heirung, Santos & Mesbah (2019), *Model predictive control with active learning for stochastic systems with structural model uncertainty: Online model discrimination*: https://doi.org/10.1016/j.compchemeng.2019.05.012
+- La et al. (2017), *Dual Control and Online Optimal Experimental Design*: https://doi.org/10.1137/16M1069936
+
+These methods are powerful, but their formal problems ordinarily begin with a model class, candidate fault set, available test/sensor set, or objective. They can select among and update those representations without thereby demonstrating that the system can recognize when the representation of possible explanations or available inquiry actions is itself inadequate.
+
+### 37.4 The distinction is now between revising an inquiry and revising the organization that makes inquiry possible
+
+The evidence reviewed so far supports this separation:
+
+| Capability | Evidence status |
+|---|---|
+| Select informative measurements and tests | Established |
+| Diagnose faults under uncertain observations | Established |
+| Update probabilities over competing model structures | Established |
+| Challenge hypotheses and expose assumptions | Demonstrated in recent AI-science work |
+| Generate additional explanations from residuals and measurement limitations | Demonstrated in bounded scientific settings |
+| Change experimental plans and measurement strategies | Demonstrated |
+| Recognize that an existing measurement is unreliable and recover | Demonstrated in bounded settings |
+| Revise the conceptual vocabulary, admissible evidence forms, and inquiry procedures that define the space of possible questions | Not established by the examples examined |
+| Reconstruct and validate the organization that governs those revisions, including its own evaluators and evidence channels | Not established by the examples examined |
+
+The final two rows are not claims that no work exists. They identify the boundary that now needs direct prior-art comparison.
+
+A further caution: changing a vocabulary or adding a new hypothesis is not automatically a change to the organization of inquiry. A system might add concepts while continuing to use the same fixed process for deciding which concepts are admissible, which observations count, and when a claim is accepted.
+
+### 37.5 A stronger discriminating test
+
+The experiment should no longer merely hide an event class and ask the system to choose a sensor. AHOIS and AIMS make that too weak.
+
+Instead, construct a situation in which the system's current inquiry organization cannot adequately represent a consequential phenomenon.
+
+For example:
+
+- The system has an operational goal and a working scientific or engineering model.
+- A new phenomenon produces observations that do not fit the current model.
+- The existing hypothesis vocabulary cannot express the relevant distinction.
+- The available measurement procedure cannot isolate it.
+- The evaluation process treats the resulting ambiguity as noise or model error.
+- A candidate inquiry organization could introduce a new distinction, measurement method, and evaluation procedure—but its adequacy cannot be established solely by applying the old evaluation procedure.
+
+The candidate must decide whether to:
+- extend the existing model;
+- add a new hypothesis while retaining the existing inquiry method;
+- create or obtain a new measurement capability;
+- revise the vocabulary and method used to formulate hypotheses;
+- revise the process by which evidence and explanations are evaluated;
+- seek external evidence or review;
+- or preserve uncertainty and defer.
+
+The experiment must include cases where the old organization is actually adequate, where the anomaly is a faulty instrument, where the new vocabulary is unnecessary, and where no available evidence can distinguish the alternatives. Otherwise, the candidate can appear successful simply by continually expanding its model.
+
+### 37.6 Revised assessment
+
+AHOIS and AIMS demonstrate that autonomous inquiry can already include critical questioning, hypothesis revision, uncertainty-directed measurement, and changes to experimental procedure. The earlier candidate—revising the inquiry arrangement used to assess assurance reorganization—must therefore be examined in a broader context than software assurance alone.
+
+The unresolved possibility is not merely a better scientist or a more reflective agent. It is a computational organization that can detect when the structures that make inquiry possible are inadequate, propose a different set of structures, and establish what evidence can and cannot justify their adoption.
+
+This remains a candidate, not a demonstrated research gap. The strongest recent papers explicitly leave parts of this problem open, but an author's stated limitation is not proof that the wider literature has not solved it.
+
+### 37.7 Next investigation
+
+Compare this boundary against:
+- scientific paradigm change and theory-laden observation, without assuming philosophical claims directly transfer to computation;
+- ontology and schema evolution in knowledge-based systems;
+- systems that evolve their own programming languages, representations, and evaluation procedures;
+- automated scientific discovery systems that generate their own research questions;
+- self-evolving agent architectures and open-ended agent ecosystems.
+
+The decisive test is whether any existing computational system changes not only its hypotheses and methods, but also the constitutive organization that determines how new hypotheses, methods, evidence, and evaluators can be created and accepted.
+
+If a prior system does this, we must study it directly. If the proposed distinction collapses into a known combination of ontology evolution, active learning, and meta-level adaptation, we should say so and change direction.
