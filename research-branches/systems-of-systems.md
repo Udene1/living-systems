@@ -1106,3 +1106,113 @@ Before proposing a design, compare:
 - the difference between cryptographic validity, policy compliance, and institutional legitimacy.
 
 The key test is whether these are genuinely one problem or several established problems that should remain separate.
+
+
+## Conflicting authority claims and recovery after compromise
+
+### Question
+
+What can an organization do when two administrative domains assert incompatible authority, or when the trust anchor used to validate authority has itself been compromised?
+
+These are related but distinct problems. Policy conflict concerns how multiple valid rules are interpreted together. Trust-root compromise concerns whether the mechanism used to establish validity can still be trusted at all.
+
+### 1. Policy conflict has established combination mechanisms
+
+OASIS XACML 3.0 specifies policy and rule combining algorithms, including:
+
+- **Deny-overrides:** a denial takes priority over a permit.
+- **Permit-overrides:** a permit takes priority over a denial.
+- **First-applicable / ordered variants:** the result depends on policy ordering and applicability.
+- **Only-one-applicable:** intended for cases where exactly one applicable policy is expected.
+
+The algorithms also preserve indeterminate results in cases where evaluation uncertainty affects the outcome. This matters: a policy engine need not turn every conflict or evaluation failure into a confident authorization decision.
+
+Source: OASIS, *eXtensible Access Control Markup Language (XACML) Version 3.0* (2013), especially Appendix C:
+https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html
+
+**Limit:** a combining algorithm presupposes a policy set and a chosen algorithm. It computes a result under those assumptions. It does not decide which independent institution has legitimate authority to select the algorithm, nor settle a dispute over the policy set itself. A technically deterministic result is not necessarily an institutionally accepted result.
+
+### 2. TUF provides a concrete root-rotation protocol
+
+The Update Framework (TUF) addresses secure software-update metadata and explicitly specifies key rotation.
+
+A client begins with a trusted root copy provisioned through an out-of-band process. To accept a new root metadata version, it verifies signatures against both:
+1. the threshold of keys in the currently trusted root; and
+2. the threshold of keys declared by the proposed new root.
+
+Root versions must be traversed sequentially. This makes the transition auditable and prevents an attacker from skipping directly to an arbitrary later version. Expiration also limits how long a repository can freeze a client on stale metadata.
+
+TUF additionally distinguishes rollback, freeze, and fast-forward attacks. When timestamp or snapshot keys rotate, clients discard corresponding old metadata to recover from certain fast-forward attacks.
+
+Sources:
+- The Update Framework Specification, sections “Update the root role” and “Key management and migration”:
+  https://github.com/theupdateframework/specification/blob/master/tuf-spec.md
+
+This is stronger than merely publishing a new key or asking clients to trust a replacement certificate. It creates a verifiable transition from one trust configuration to the next.
+
+**Critical boundary:** TUF's transition depends on satisfying the old root's threshold as well as the new root's threshold. If an attacker controls the old root threshold, they may be able to authorize an attacker-selected replacement root. The protocol cannot, by its own signatures, distinguish that malicious transition from a legitimate one. TUF explicitly assumes an initial trusted root is obtained out of band and does not attempt to solve secure bootstrapping for arbitrary installations.
+
+Therefore, root rotation is not equivalent to recovery from total compromise of the authority needed to authorize root rotation.
+
+### 3. Key-management guidance treats recovery as planned organizational procedure
+
+NIST SP 800-57 Part 2 Rev. 1 says key-management specifications should describe recovery after compromise, corruption, or loss. This includes replacement keys/certificates, revocation, compromise notification, and reissuance of certificates with new public keys.
+
+Source:
+- NIST SP 800-57 Part 2 Rev. 1, section 4.10:
+  https://doi.org/10.6028/NIST.SP.800-57pt2r1
+
+This guidance reinforces that cryptographic key replacement is only one part of recovery. An organization also needs procedures, responsibilities, communications, and a way to distribute and install replacement trust material.
+
+It does not, by itself, solve the hardest governance case: the body or people empowered to initiate recovery may be the compromised party.
+
+### 4. The recovery problem has several distinct failure cases
+
+The mechanisms above should not be treated as one generic “authority compromise” scenario:
+
+- **Delegated key compromised, root intact:** an uncompromised parent authority can revoke or replace the delegated key.
+- **One root key compromised, threshold intact:** a threshold-controlled root update may replace it while retaining a verifiable transition.
+- **Root threshold compromised:** the attacker may be able to authorize a replacement trust configuration. Recovery may require a separate, previously established channel or independently held recovery authority.
+- **Recovery authority unavailable:** a safe transition may be impossible without waiting for participants or using a separately specified emergency process.
+- **Two legitimate domains disagree:** each may be internally consistent while their policies conflict. A policy-combination rule can resolve the computational result only if the domains have already agreed to that rule or accept the authority that selected it.
+- **Participants have divergent or stale views:** some may accept a new root while others retain an old one. Versioning, expiration, authenticated distribution, and explicit reconciliation matter; a signed announcement alone does not guarantee universal convergence.
+
+These cases have different safety and availability consequences. Rejecting every disputed update may preserve a conservative safety posture while preventing recovery. Accepting an update through an emergency channel may restore operation while introducing a new trust assumption.
+
+### 5. Revised analytical distinctions
+
+The evidence supports keeping at least four questions separate:
+
+1. **Policy composition:** Given multiple policies, how is their combined effect computed?
+2. **Authority resolution:** Which domain or principal is entitled to establish or change the governing policy?
+3. **Trust-root continuity:** How can a new trust configuration be authenticated relative to the old one?
+4. **Compromise recovery:** What happens when the old authority cannot safely authenticate its own replacement?
+
+A fifth issue cuts across all four: **view convergence**. Different participants may receive updates at different times, retain different trust states, or disagree about which recovery procedure was valid.
+
+### 6. What this establishes—and what it does not
+
+Established:
+- Formal policy-combination semantics exist.
+- Threshold-controlled, versioned trust-root rotation exists.
+- Key compromise, revocation, notification, and replacement are recognized key-management requirements.
+- Secure update frameworks explicitly address rollback, freeze, and fast-forward attacks.
+
+Not established:
+- That one policy-combination algorithm can resolve disputes between autonomous institutions without a prior agreement about authority.
+- That threshold signatures make an authority legitimate.
+- That a system can recover safely after every key in its root threshold is compromised.
+- That a universally accepted replacement trust anchor can be generated without some independent recovery assumption.
+- That all participants can converge immediately during partitions or after conflicting updates.
+
+### Current research question
+
+The question is now narrower:
+
+> When the authority that validates organizational rules is compromised or disputed, what independently grounded process can establish a replacement authority, and how can participants distinguish legitimate recovery from an attacker-authenticated change?
+
+This is not yet evidence of a novel mechanism. It is a boundary question assembled from established policy-combination, key-management, and secure-update work.
+
+### Next examination
+
+Investigate the hardest case directly: recovery when the root threshold itself is compromised or unavailable. Compare independent recovery channels, pre-authorized recovery keys, social/institutional root-store decisions, threshold reconstitution, and transparency mechanisms. Examine the trade-offs between preventing attacker takeover, avoiding permanent lockout, and preserving a coherent historical record. Do not assume that one solution can satisfy all three.
