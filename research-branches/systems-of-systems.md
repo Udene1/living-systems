@@ -1216,3 +1216,130 @@ This is not yet evidence of a novel mechanism. It is a boundary question assembl
 ### Next examination
 
 Investigate the hardest case directly: recovery when the root threshold itself is compromised or unavailable. Compare independent recovery channels, pre-authorized recovery keys, social/institutional root-store decisions, threshold reconstitution, and transparency mechanisms. Examine the trade-offs between preventing attacker takeover, avoiding permanent lockout, and preserving a coherent historical record. Do not assume that one solution can satisfy all three.
+
+
+## Recovery when the trust root itself fails
+
+### Question
+
+If the root authority's signing threshold is compromised, or its authorized recovery process is unavailable, what can establish a replacement trust anchor without simply trusting the compromised authority again?
+
+This examination distinguishes key compromise from key loss, and cryptographic recovery from institutional reauthorization.
+
+### 1. TUF explicitly identifies a limit to cryptographic root rotation
+
+The current TUF specification distinguishes two cases:
+
+- If fewer than the configured threshold of root keys are compromised, the repository can revoke the compromised keys through ordinary root rotation.
+- If a threshold of root keys is compromised, the specification says root keys should be updated out of band. It warns that safe recovery from threshold compromise is nearly impossible and recommends making compromise of all offline root keys extremely difficult in the first place.
+
+TUF clients initially receive a trusted root through an out-of-band process. Ordinary root rotation then requires signatures from both the currently trusted root threshold and the proposed new root threshold. This protects normal transitions, but cannot distinguish an attacker-authorized root replacement from a legitimate one once the old threshold is controlled by the attacker.
+
+Sources:
+- The Update Framework Specification, root role and root metadata update procedure:
+  https://github.com/theupdateframework/specification/blob/master/tuf-spec.md
+
+**Finding:** TUF does not claim that cryptography can recover from every root compromise. It makes the residual trust assumption explicit and moves catastrophic recovery outside the ordinary authenticated update chain.
+
+### 2. DNSSEC root operations provide a concrete institutional recovery procedure
+
+The Root Zone KSK Operator's October 2026 DNSSEC Practice Statement documents an emergency KSK rollover process.
+
+For a suspected or known KSK compromise:
+- The Root Key Signing Operator Security team assesses the situation and develops an action plan.
+- Implementation requires approval from the Policy Management Authority (PMA) and PTI executive management.
+- The operator maintains the capability to generate and publish an interim trust anchor within 48 hours.
+- The interim anchor may facilitate an orderly automatic rollover to a new, sanctioned trust anchor generated at a later key ceremony.
+- The community is informed through established communication channels.
+
+For permanent key loss, the procedure also provides for a new or interim key, notice to validating resolvers, and a staged transition. The document states that resolvers that do not update their trust anchors will become inoperable once signing moves to the new anchor.
+
+Sources:
+- Root Zone KSK Operator, *DNSSEC Practice Statement*, 9th edition, 7 October 2026, sections 1.4, 4.5.3 and 4.5.4:
+  https://www.iana.org/dnssec/procedures/ksk-operator/ksk-dps-20261007.html
+- Root Zone KSK Operator, *Emergency KSK Rollover Plan*:
+  https://www.iana.org/dnssec/procedures/ksk-operator/KSK_Emergency_Rollover_Plan_v3.6.pdf
+
+This is a useful real-world precedent because it does not rely solely on signatures made by the key being replaced. It specifies distinct operational and policy roles, executive approval, an interim recovery capability, a later sanctioned key ceremony, public communication, and relying-party migration.
+
+**Limit:** this does not eliminate the trust problem. It locates emergency authority in a documented institutional structure: the security team, PMA, PTI executive management, key-ceremony participants, and the relying-party community. The procedure assumes those roles and their governance remain sufficiently trustworthy. It is a governance arrangement, not a cryptographic proof that the decision is legitimate.
+
+### 3. DNSSEC emergency rollover exposes a security/availability trade-off
+
+RFC 6781 describes the consequences of a compromised DNSSEC key. Keeping the chain of trust intact during rollover can leave a window in which the compromised key can still authenticate attacker-controlled data. Breaking the chain can make the legitimate zone fail validation or become unavailable to validating clients.
+
+The RFC therefore describes both emergency rollover approaches:
+- Preserve the chain while introducing the new key and carefully coordinating parent DS records, signature expiry, and cache timing.
+- Break the chain deliberately, accepting validation failure or insecure status during recovery.
+
+Source:
+- Kolkman, Mekking and Gieben, *DNSSEC Operational Practices, Version 2*, RFC 6781, sections 4.2 and 4.2.1:
+  https://www.rfc-editor.org/rfc/rfc6781.html
+
+This is a concrete instance of a more general trade-off: continuity of service can preserve a compromised trust path, while immediate rejection of that path can interrupt legitimate service. There is no universally correct choice independent of threat model and consequences.
+
+### 4. Threshold cryptography distributes key control but does not settle recovery legitimacy
+
+NIST's threshold-cryptography work describes schemes that distribute trust among human operators and allow cryptographic operations without reconstructing the private key in one place.
+
+Source:
+- NIST IR 8214A, *NIST Roadmap Toward Criteria for Threshold Schemes for Cryptographic Primitives*:
+  https://doi.org/10.6028/NIST.IR.8214A
+
+Threshold control reduces single-person or single-device compromise risk. But it does not by itself answer:
+- Who selected the participants and threshold?
+- Who may replace a participant who is unavailable or suspected of compromise?
+- What if enough participants collude?
+- What if the participant-selection policy is disputed?
+- What authority can change the recovery policy?
+- How do disconnected participants learn which replacement key is legitimate?
+
+Threshold cryptography protects a decision procedure against some key-compromise patterns. It does not independently establish the legitimacy of the procedure or its governing institution.
+
+### 5. Key loss and key compromise must not be conflated
+
+The DNSSEC procedure makes this distinction operationally important.
+
+- **Key loss:** the legitimate authority cannot sign, but there is no necessary evidence that an attacker can sign instead. A recovery key or interim trust anchor can restore operation.
+- **Key compromise:** an attacker may still produce cryptographically valid signatures. A replacement must not merely be published; relying parties need a way to distinguish the legitimate recovery from attacker-authenticated state.
+- **Authority compromise:** the people, organization, or governance process empowered to declare a key compromised or authorize replacement may themselves be compromised. This is more severe than loss of key material.
+
+A process that handles key loss may fail under active compromise. A process that handles a compromised signing key may still fail if the institution authorizing the replacement is itself captured.
+
+### 6. The independent recovery channel is a trust assumption, not an escape from trust
+
+The mechanisms examined so far use different forms of independence:
+
+- TUF: out-of-band root replacement.
+- DNSSEC root operations: a separately specified institutional approval and key-ceremony process, with interim anchor capability and community notification.
+- Threshold cryptography: distribution of signing power among multiple participants.
+- DNSSEC rollover: coordination with parent-zone operators and relying parties, sometimes accepting a temporary break in validation.
+
+Each reduces dependence on the ordinary compromised key path. None removes the need to trust something: a separate channel, an institutional body, a participant-selection process, a parent authority, or a set of relying parties willing to adopt the replacement.
+
+The relevant question is therefore not whether a trustless recovery mechanism exists. The evidence does not support that framing. It is which trust assumptions are independent of the compromised mechanism, how those assumptions are established, and how they can themselves be challenged or replaced.
+
+### 7. Revised conclusions
+
+Established:
+- Ordinary root rotation can be secured through old-root and new-root thresholds.
+- TUF explicitly treats root-threshold compromise as requiring out-of-band recovery and warns that safe recovery is nearly impossible.
+- DNSSEC root operations document an institutional emergency process with an interim trust anchor, policy and executive approvals, key ceremonies, public notice, and relying-party migration.
+- Threshold cryptography distributes key-control risk but does not establish the legitimacy of participant selection or recovery policy.
+- Emergency key rollover can require choosing between continued exposure to a compromised trust path and disruption of validation/service.
+
+Not established:
+- That a cryptographic protocol can determine which institution is legitimate after all relevant trust anchors are compromised.
+- That out-of-band recovery is automatically trustworthy merely because it is separate from the ordinary protocol.
+- That threshold reconstitution resolves a dispute over who may appoint the new threshold participants.
+- That one recovery procedure can preserve security, availability, and universal agreement under every compromise and partition scenario.
+
+### Current research question
+
+> When the cryptographic root and its ordinary authorization path can no longer be trusted, how should a distributed organization identify and validate an independent recovery authority—and how can that recovery authority be contested or replaced without an infinite chain of prior authorities?
+
+This remains a research question, not a proposed solution. The evidence points toward explicit, bounded trust assumptions and institutional recovery procedures, not the elimination of trust.
+
+### Next examination
+
+Compare how public trust ecosystems handle root distrust and replacement: browser root programs, certificate-authority incident response, and transparency logs. Examine who can distrust a root, how that decision reaches relying parties, how conflicting trust stores arise, and whether append-only evidence helps resolve disputes or merely records competing claims. Keep the distinction between technical trust-anchor replacement and institutional recognition central.
