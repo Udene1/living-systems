@@ -1514,3 +1514,100 @@ This intersection may have close precedents in adaptive assurance, dynamic safet
 The design must not assume every change is safe, every uncertainty can be resolved, or that the system must always continue operating. Deferral, rejection, and recovery may be valid outcomes.
 
 The next investigation should examine **dynamic safety cases and assurance-case evolution**: how claims, arguments, evidence, assumptions, and defeaters are maintained as a system changes. This is a close precedent because it addresses how assurance arguments can become invalid after modification. We need to determine whether it already covers the organizational and evaluator changes at the center of this project, or whether a narrower gap remains.
+
+
+---
+
+## 24. Dynamic assurance cases: the closest prior art so far
+
+This investigation found work that substantially overlaps the current design problem. It is important to state that clearly: maintaining assurance as a system adapts is not an unexplored idea.
+
+### 24.1 ENTRUST already combines self-adaptation with evolving assurance arguments
+
+The ENTRUST methodology jointly develops self-adaptive software and its assurance case. At runtime, its controller updates models of the system and environment, assesses compliance with requirements, plans and executes reconfiguration, and uses adaptation-correctness evidence to synthesize a dynamic assurance argument for the reconfigured system. Versions of the evidence and argument are retained.
+
+Sources:
+- Calinescu et al., ENTRUST project and methodology: https://www-users.york.ac.uk/~sg778/ENTRUST/
+- ENTRUST runtime stages and dynamic assurance argument: https://www-users.york.ac.uk/~sg778/ENTRUST/
+
+This is a direct precedent for a system whose architecture changes and whose assurance argument is updated in response. Therefore, neither runtime architectural adaptation nor dynamic generation of assurance cases can be presented as the project's novelty.
+
+The documented ENTRUST instance also relies on a reusable verified controller platform, generic controller properties, application-specific models, and a pre-developed assurance argument pattern. This leaves a question about the boundary of what is allowed to change: the adaptive system's configuration is revised, while the framework that structures and assures that adaptation is substantially established in advance.
+
+That observation describes the documented methodology; it does not prove that every possible ENTRUST extension must preserve the same boundary.
+
+### 24.2 ACCESS already supports evolving, machine-evaluable assurance cases
+
+ACCESS is an engineering methodology and tool-supported approach for model-based assurance cases. It traces assurance arguments to heterogeneous engineering artifacts, integrates formal methods, and demonstrates automated evaluation at development time and runtime in an autonomous underwater vehicle case study.
+
+Source:
+- Wei et al. (2024), “ACCESS: Assurance Case Centric Engineering of Safety-critical Systems,” *Journal of Systems and Software*, 213, 112034. https://doi.org/10.1016/j.jss.2024.112034
+
+This directly overlaps with the proposed need to track how changes to architecture, models, and evidence affect the validity of assurance claims.
+
+### 24.3 Dynamic safety cases now have a broad and recent treatment
+
+Laure Buysse's September 2026 doctoral dissertation, *Dynamic Safety Cases for Autonomous Systems: Enabling Continuous Safety Assurance in a Complex and Evolving Context*, develops a framework in which safety arguments evolve with system operation and observed data. It connects safety cases to runtime safety performance indicators and digital twins, and discusses how monitoring and argument structures can remain aligned with evolving system behaviour.
+
+The dissertation's state-of-the-art review also identifies limits in existing approaches: runtime assurance often depends on predefined, formally monitorable constraints; model-based assurance cases still face challenges in runtime updating; and dynamic safety cases need stronger formalization and integration of operational evidence.
+
+Source:
+- Buysse (2026), *Dynamic Safety Cases for Autonomous Systems*, KU Leuven doctoral dissertation: https://lirias.kuleuven.be/retrieve/23ebfe69-0c24-4883-96d9-ddcc1b29e8bf
+
+This makes it especially important not to frame our project as inventing “living assurance cases” or continuous safety justification.
+
+### 24.4 Change-impact analysis already tracks evidence invalidation
+
+Jaradat, Graydon, and Bate (2014) describe a method for identifying safety-case evidence that may become stale after system changes. Their approach records artifact versions and evidence input manifests, then flags evidence and claims that depend on earlier versions. They explicitly note that a system change can invalidate evidence or assumptions even when the impact is not immediately obvious.
+
+Source:
+- Jaradat, Graydon & Bate (2014), “An Approach to Maintaining Safety Case Evidence After A System Change”: https://www.cs.york.ac.uk/rts/static/papers/R%3AJaradat%3A2014.pdf
+
+This is a concrete predecessor for tracking which assurance claims survive a change and which require re-evaluation.
+
+### 24.5 What remains a candidate gap—and what does not
+
+The reviewed work already covers substantial parts of the following:
+- runtime architectural adaptation;
+- verification of candidate configurations against requirements;
+- dynamic synthesis or evaluation of assurance cases;
+- traceability between claims, evidence, models, and system artifacts;
+- detection of stale or invalidated evidence after change;
+- runtime monitoring of assumptions and operational indicators.
+
+A narrower question remains worth investigating:
+
+> What happens when the system's proposed reorganization changes not only the application architecture, but also the mechanisms, models, policies, evidence channels, or authority arrangements that generate and evaluate its assurance case?
+
+This is not yet established as a research gap. The existing work may contain extensions that address some or all of it. In particular, the ENTRUST methodology, ACCESS, and the 2026 dissertation require deeper examination of their actual change boundaries and assumptions before we can claim a distinction.
+
+The important distinction is between:
+1. **Reconfiguration under an assurance framework:** the system changes while the framework used to evaluate and justify the change remains sufficiently stable.
+2. **Reconstruction of the assurance framework:** the system changes the mechanisms or assumptions by which it determines what counts as an acceptable change.
+3. **Reconstruction of the authority structure:** the system changes who or what can authorize, reject, or constrain those changes.
+
+These are analytical categories for comparison, not claims that existing literature always keeps them separate.
+
+### 24.6 A discriminating research test
+
+To decide whether the remaining problem is real, use a case that ordinary adaptive assurance does not automatically settle:
+
+A running computational system detects that its current architecture cannot meet a requirement. It proposes a replacement architecture. The replacement also requires changing the monitor, evidence-generation process, or policy used to judge future changes.
+
+The investigation should ask:
+- Which claims in the old assurance case remain valid for the new architecture?
+- Which claims become invalid because their evidence source, model, or assumptions are changing?
+- Can the candidate system generate evidence about the replacement assurance machinery without controlling all of that evidence?
+- What happens if the new assurance machinery cannot be justified before the old machinery must be retired?
+- Can the system stage the transition, preserve a recoverable prior configuration, or identify that no justified transition is currently available?
+- Does the same problem recur when the recovery mechanism itself must change?
+
+A useful result may be a counterexample showing that a particular class of transition cannot be justified under stated assumptions. We should not force the answer to be a new architecture.
+
+### 24.7 Current design position
+
+The project has not yet established a novel computational paradigm. It has established a more precise candidate problem at the intersection of self-reorganization, dynamic assurance, and revision of the mechanisms that govern change.
+
+The next step is to examine the closest systems and papers in depth, especially the exact boundary of what ENTRUST and dynamic safety-case methods permit to change. Then construct a small set of discriminating scenarios and compare what existing methods can and cannot justify.
+
+Only after that comparison should we decide whether a new design is warranted, what its minimum distinctive capability would be, and whether a prototype can test it.
