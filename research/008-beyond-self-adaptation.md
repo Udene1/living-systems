@@ -2967,7 +2967,7 @@ The operational state and transition state must be considered together. A proper
 
 ### 36.3 Claims are dependency-bound, not simply true forever
 
-Let each assurance claim (c\in C) have a dependency set:
+For each assurance claim c in C, define a dependency set:
 
 `D(c) = {d_1, d_2, ..., d_n}`
 
