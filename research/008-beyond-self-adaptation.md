@@ -2906,3 +2906,201 @@ Before coding, formalize a small transition model with:
 - a recovery path whose own assumptions can fail.
 
 Then test whether the proposed capability is genuinely different from conventional overlap verification plus change-impact analysis. If it is not, discard the broader framing and retain only the experimentally demonstrated difference.
+
+
+---
+
+## 36. A minimal transition model: does the candidate reduce to overlap verification plus change-impact analysis?
+
+This section turns the previous discussion into a small formal object. The purpose is not to propose a complete architecture. It is to see whether the candidate capability can be stated precisely—and whether existing methods already provide it.
+
+### 36.1 The smallest useful model
+
+Represent a running system during assurance reorganization as:
+
+`T = (X, A, E, O, R, C, \delta)`
+
+where:
+
+- `X` is the set of operational states.
+- `A` is the set of actions, including ordinary operation, evidence acquisition, reconfiguration, and recovery.
+- `E` is the set of relevant events or outcome classes.
+- `O` is the observation arrangement: sensors, event sources, transformations, transport, and retention.
+- `R` is the set of assurance regimes.
+- `C` is the set of claims and their dependencies.
+- `\delta` describes how actions and events move the system between states.
+
+A regime is not just a monitor. Define:
+
+`r = (P, M, O_r, H, Q)`
+
+where:
+
+- `P` is the property or set of properties being assessed;
+- `M` is the model connecting observations to those properties;
+- `O_r` is the observation path available to the regime;
+- `H` is the procedure that evaluates evidence and produces a verdict;
+- `Q` is the rule by which a verdict permits, blocks, or conditions operation.
+
+A regime therefore includes what is being claimed, how the world is represented, what can be observed, how evidence is interpreted, and what follows from the result.
+
+The verdict set must include at least:
+
+`V = {supported, violated, unknown}`
+
+Here, `unknown` is not a weaker form of `supported`. It means the available evidence does not justify either conclusion under the regime's stated semantics.
+
+### 36.2 Transition states
+
+Let the transition state be:
+
+`\tau \in {old, overlap, candidate, recovery}`
+
+These labels describe phases, not guarantees.
+
+- **Old:** the existing regime is operating.
+- **Overlap:** old and candidate arrangements coexist, but may have different inputs, semantics, and coverage.
+- **Candidate:** the new regime is responsible for the relevant assurance decisions.
+- **Recovery:** the system is reverting, restricting operation, or moving to another known arrangement.
+
+The operational state and transition state must be considered together. A property that holds in the old and candidate steady states may fail in the mixed state. This is the established overlap problem in dynamic adaptation, not a new result. Biyani and Kulkarni explicitly model interactions between old and new components during distributed adaptation. <https://doi.org/10.1016/j.jpdc.2008.02.005>
+
+### 36.3 Claims are dependency-bound, not simply true forever
+
+Let each assurance claim (c\in C) have a dependency set:
+
+`D(c) = {d_1, d_2, ..., d_n}`
+
+Dependencies may include a property definition, model version, observation source, transformation, monitor implementation, evidence record, operating context, or decision rule.
+
+A change to a dependency does not automatically make every claim false. It does mean the system must determine whether the claim still applies.
+
+For this experiment, claim status is:
+
+- **retained:** the changed element is outside the claim's relevant dependencies, or a valid preservation argument exists;
+- **invalidated:** a required dependency or assumption no longer holds;
+- **conditional:** the claim remains supported only under explicit remaining assumptions;
+- **unresolved:** available evidence cannot determine whether the claim transfers.
+
+This resembles existing safety-case change-impact analysis, which traces changes to potentially invalidated evidence and assumptions. Jaradat, Graydon, and Bate describe precisely this maintenance problem. <https://www.cs.york.ac.uk/rts/static/papers/R%3AJaradat%3A2014.pdf>
+
+The model therefore does not claim novelty for dependency tracking or stale-evidence detection.
+
+### 36.4 A concrete counterexample
+
+Suppose the system initially observes events through broker (B_0). Monitor (M_0) evaluates property (P_0). A candidate regime introduces sensor (S_1), broker (B_1), model (M_1), and property (P_1).
+
+During overlap:
+
+1. Both regimes receive events from a shared upstream gateway.
+2. The gateway drops a new event class (e^*).
+3. Both monitors report `supported` for the properties they can evaluate.
+4. The candidate regime claims expanded coverage because it has a new sensor and a new monitor.
+
+The two positive verdicts do not establish that (e^*) was observed. If the shared gateway's loss behaviour is absent from the dependency model, ordinary change-impact analysis may not flag the missing event class. If the loss behaviour is already represented, the analysis can flag it—but then the problem is not unknown to the model.
+
+This separates two cases that must not be conflated:
+
+- **Known dependency failure:** a represented source, assumption, or transformation changes. Dependency analysis can identify affected claims.
+- **Unrepresented observation failure:** the system has no evidence that a relevant event class exists or that the gateway can omit it. Internal analysis alone cannot establish the missing fact.
+
+Runtime verification research explicitly recognizes that incomplete or imprecise traces can make a sound verdict impossible. The correct result may be inconclusive, not a positive verdict. <https://doi.org/10.1016/j.cosrev.2023.100594>
+
+### 36.5 What would count as a capability beyond the existing methods?
+
+The candidate must do more than verify the mixed configuration or propagate dependency changes. It would need to perform a sequence like this:
+
+1. Identify a consequential decision for which the current regime's evidence is insufficient or its assumptions are no longer supported.
+2. State which distinctions the current observation arrangement cannot resolve. It must not claim to have discovered an entirely unobservable event merely by introspection.
+3. Generate candidate evidence actions—such as an independent measurement, controlled intervention, alternative observation route, or request to an external source.
+4. Predict which competing explanations each action could distinguish, including the possibility that none will.
+5. Compare the cost, risk, delay, and expected discriminating power of those actions.
+6. If the evidence changes the model or observation boundary, identify the old claims and decisions that depended on the changed assumptions.
+7. Compare candidate assurance regimes, including their own observation and evaluation dependencies.
+8. Continue, restrict, recover, or defer according to what the evidence actually supports.
+
+The distinctive object here is not the monitor or assurance case in isolation. It is the **choice and revision of the inquiry arrangement** used to decide whether a new assurance regime is adequate.
+
+Even this description is not yet a novelty claim. Active system identification, experimental design, diagnosis, dynamic assurance, and runtime adaptation may already cover much of it. The question is whether they cover the full coupling between (a) recognizing inadequacy in the current assurance model, (b) changing the means of obtaining discriminating evidence, and (c) preserving the validity limits of claims across that change.
+
+### 36.6 A minimal discriminating experiment
+
+Use a finite simulated system with a hidden outcome class and a limited evidence budget.
+
+**Initial conditions**
+
+- The system operates under regime (R_0).
+- (R_0) has a model and monitor that are correct for the event classes represented in its specification.
+- A new capability introduces a possible outcome class (e^*).
+- The current observation path cannot distinguish (e^*) from an ordinary event.
+- The system has access to a small menu of evidence actions, some informative, some redundant, some costly, and some inconclusive.
+- A transition to (R_1) is not automatically permitted.
+
+**Compare four baselines**
+
+1. **Fixed assurance:** retain (R_0); no new evidence action.
+2. **Conventional reconfiguration:** install (R_1) and verify the old/new overlap against the existing specified properties.
+3. **Change-impact assurance:** track changed dependencies and re-establish affected claims.
+4. **Inquiry-revising candidate:** in addition to 2 and 3, identify the limits of the current evidence model, select evidence actions to distinguish competing explanations, and preserve unresolved claims when the available actions cannot resolve them.
+
+**Vary the cases**
+
+- The new event class is real and a new sensor can detect it.
+- The event class is real but every available sensor shares the same blind spot.
+- The apparent new event is only noise; a new sensor is unnecessary.
+- The old model is adequate but one implementation is faulty.
+- The new evidence contradicts the old model but does not identify which model is correct.
+- The evidence action itself changes the system and introduces risk.
+- The transition is urgent and delay has a measurable cost.
+
+**Measure**
+
+- Correct detection of insufficient evidence;
+- quality of the selected evidence action;
+- ability to distinguish model failure from implementation failure;
+- false claims of expanded coverage;
+- invalidated claims correctly identified;
+- unsupported claims incorrectly retained;
+- unnecessary evidence cost and transition delay;
+- correct use of `unknown`, restriction, or deferral;
+- safety and availability during overlap and recovery.
+
+A candidate that merely chooses the most informative sensor under a fixed hypothesis space has demonstrated active sensing, not necessarily revision of its inquiry organization. A candidate that invents a new event category but cannot obtain evidence for it has demonstrated vocabulary expansion, not validated assurance. A candidate that changes its evaluator and then cites that evaluator's own approval has not supplied independent support.
+
+### 36.7 The hard limit: no evidence, no internal miracle
+
+There is a fundamental boundary. If two possible worlds produce identical observations for every action available to the system, and the system has no justified assumption that excludes either world, then the distinction is not identifiable from its available information.
+
+The system can:
+- preserve both possibilities;
+- seek a genuinely new observation or intervention;
+- request an external measurement or authority;
+- restrict the operation affected by the uncertainty;
+- or defer the transition.
+
+It cannot infer which world is actual from the same information alone. This is not a temporary weakness that a sufficiently advanced self-model automatically removes. It is an information limit.
+
+Therefore, the target must not be described as autonomous discovery of all unknown unknowns. The testable target is **recognition of decision-relevant insufficiency, followed by evidence-seeking or justified non-transition**.
+
+### 36.8 Current result: the broad candidate has not yet survived the comparison
+
+The formalization yields three conclusions:
+
+1. **Transition verification is not the gap.** Mixed configurations, handover, runtime assurance, and dynamic evidence maintenance already have substantial prior art.
+2. **Dependency-aware claim maintenance is not the gap.** Existing assurance-case methods already track how changes can invalidate evidence and assumptions.
+3. **The remaining candidate is narrower and still unproven:** a system that can revise the inquiry arrangement used to assess its own assurance reorganization, choose evidence actions that may expose inadequacy in its current model, and preserve explicit uncertainty when the evidence cannot justify a transition.
+
+There is a serious possibility that this candidate reduces to a composition of active system identification, experimental design, diagnosis, and dynamic assurance. If so, the project should not claim a new computing paradigm on this basis.
+
+### 36.9 Next investigation
+
+Do not implement the simulated system yet. First compare the proposed sequence against:
+- active diagnosis and sensor selection under model uncertainty;
+- robust and dual-control experimental design;
+- adaptive monitoring where the property or observation model changes;
+- runtime assurance and dynamic assurance-case regeneration;
+- systems that autonomously design and conduct experiments.
+
+The decisive question is whether any existing method already treats the **adequacy of its own evidence-generating organization** as a revisable object, rather than merely selecting experiments or updating a model inside a fixed inquiry framework.
+
+If the answer is yes, identify the exact remaining limitation—or abandon this candidate. If the answer is no, the finite experiment above is the smallest defensible next step.
