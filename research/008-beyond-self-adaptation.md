@@ -1432,3 +1432,85 @@ This is a design-relevant capability, not yet a complete design.
 The research now points to a concrete class of system behavior worth investigating: a system proposes a change, identifies what the change could influence, establishes what evidence and checks are available outside those influence paths, and reports exactly which claims the resulting evaluation supports. The system may still be unable to justify acceptance when critical dependencies remain unresolved.
 
 The next step is to examine whether this can be expressed as a bounded change process with explicit influence boundaries, evidence channels, and failure conditions—and whether that would be genuinely different from existing runtime assurance, secure boot, reference monitors, and change-management systems.
+
+
+---
+
+## 23. Existing bounded-change mechanisms: what they protect, and what they assume
+
+The design-facing test is whether the problem under investigation is already handled by runtime assurance, reference monitors, secure boot, or conventional change management. If so, the project must identify a remaining gap rather than rename established engineering.
+
+### 23.1 Runtime assurance
+
+The Simplex architecture allows a complex or unverified controller to operate while a verified safety controller and decision module provide a fallback. Formal work has extended this approach to hybrid systems, autonomous vehicles, and distributed control.
+
+Sources:
+- Bak et al. (2014), “Real-Time Reachability for Verified Simplex Design”: https://www.taylortjohnson.com/research/bak2014rtss.pdf
+- Slagel et al. (2024), “A Formal Verification Framework for Runtime Assurance”: https://ntrs.nasa.gov/citations/20230017350
+- Mehmood et al. (2025), “The Black-Box Simplex Architecture for Runtime Assurance of Autonomous CPS”: https://doi.org/10.1007/s11334-024-00553-6
+- Mehmood et al. (2023), “A Distributed Simplex Architecture for Multi-Agent Systems”: https://doi.org/10.1016/j.sysarc.2022.102784
+
+**Established capability:** an advanced, less-assured component can operate under a separate assurance mechanism that protects specified safety properties, subject to the model, monitor, fallback, and switching assumptions.
+
+**Remaining question:** can the system replace or reconstruct the safety property, assurance mechanism, evidence boundary, and authority structure that determine whether future organizational changes are admissible? Simplex does not, by itself, establish this. Its guarantees are conditional on the properties and trusted components specified in a particular design.
+
+### 23.2 Reference monitors
+
+The classical reference-monitor requirements are complete mediation (every relevant access is checked), tamper resistance, and verifiability (the mechanism is sufficiently structured to be analyzed and tested).
+
+Source:
+- NIST CSRC, “Reference Monitor”: https://csrc.nist.gov/glossary/term/reference_monitor
+
+**Established capability:** a well-defined security boundary can enforce access-control policy if all relevant accesses are mediated and the monitor remains trustworthy.
+
+**Remaining question:** how can a system change the monitor, policy, or mediation boundary while retaining justified assurance that the replacement is complete and resistant to the changes it governs? Excluding the monitor from the change process is a legitimate solution to a different engineering problem; it leaves the monitor outside the self-reorganization problem.
+
+### 23.3 Secure boot
+
+Secure boot verifies authorization of boot components before transferring control, under a configured chain of trust.
+
+Source:
+- Microsoft, “Secure Boot”: https://learn.microsoft.com/en-us/azure/security/fundamentals/secure-boot
+
+**Established capability:** a platform can enforce an authorization chain for components it loads, rooted in configured keys and policy.
+
+**Remaining question:** authorization does not establish semantic correctness, policy adequacy, or that a running system can revise its own trust roots and justify the resulting authorization. A valid signature establishes a relationship to a key and policy, not that the signed component is a good reorganization.
+
+### 23.4 Conventional change management
+
+Change management can require proposals, review, tests, approvals, staged rollout, rollback, and records. These practices are relevant precedents, but their approval authority and acceptance criteria are ordinarily established outside the change process being governed.
+
+A workflow requiring a human or fixed external authority to approve every change does not answer whether a computational system can recognize inadequacy in its own organization and generate a viable alternative. Removing that authority does not, by itself, make autonomous approval justified.
+
+### 23.5 Where the assumptions reside
+
+| Mechanism | Main object protected | Important assumptions typically held fixed or externally established |
+|---|---|---|
+| Simplex/runtime assurance | Operation within specified safety properties | Safety property, system model, fallback and switching assurance |
+| Reference monitor | Access to protected resources | Mediation boundary, policy authority, monitor integrity |
+| Secure boot | Authorization of boot components | Trust anchors, authorization policy, key governance |
+| Change management | Controlled modification | Approval authority, review criteria, organizational policy |
+| Research problem | Continuity through changes to organization and its governing mechanisms | Not yet known; must be investigated |
+
+This is a schematic comparison, not a claim that every implementation has exactly these limits.
+
+### 23.6 The possible gap is not “a system that changes itself”
+
+Runtime reconfiguration, policy updates, component replacement, safe upgrades, and fault recovery already exist. None can serve as a novelty claim by itself.
+
+The narrower unresolved intersection is:
+- the system identifies a limitation in its current organization;
+- it proposes a different organization, potentially including changes to the mechanisms that evaluate and authorize change;
+- it determines which parts of the current assurance basis still apply;
+- it establishes what new evidence or independent constraints are needed where that basis no longer applies;
+- it decides whether to proceed, stage, defer, or reject the transition without treating missing justification as proof of safety.
+
+This intersection may have close precedents in adaptive assurance, dynamic safety cases, and reconfigurable trusted systems. A dedicated literature search is required before any novelty claim.
+
+### 23.7 Candidate design problem
+
+> Construct a computational system that can propose and carry out changes to its own organization, including changes to the mechanisms that govern those changes, while making explicit which assurance claims survive each transition, which require new evidence, and which cannot currently be justified.
+
+The design must not assume every change is safe, every uncertainty can be resolved, or that the system must always continue operating. Deferral, rejection, and recovery may be valid outcomes.
+
+The next investigation should examine **dynamic safety cases and assurance-case evolution**: how claims, arguments, evidence, assumptions, and defeaters are maintained as a system changes. This is a close precedent because it addresses how assurance arguments can become invalid after modification. We need to determine whether it already covers the organizational and evaluator changes at the center of this project, or whether a narrower gap remains.
