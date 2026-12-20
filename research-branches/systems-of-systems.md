@@ -283,3 +283,80 @@ A narrower possible issue is the **dependency structure of change**: when the ru
 The literature examined so far does not establish that this is a new or unsolved problem. It does establish that change properties are logic-dependent and that the authority to change rules is itself represented through further institutional rules.
 
 This is enough to justify a focused comparison of formal change models, but not enough to justify a new architecture or a novelty claim.
+
+
+## Further examination: what remains stable during reconfiguration?
+
+The next comparison moved from normative governance to distributed state-machine reconfiguration. This is useful because it makes continuity requirements concrete: a collective changes membership or topology while trying to preserve properties such as agreement, state consistency, and progress.
+
+### 1. Reconfiguration is already a formal operation on distributed systems
+
+Lamport, Malkhi, and Zhou (2010) define reconfiguration as changing the set of processes executing a distributed system. They show that reconfiguration can be represented as commands in the state machine itself, rather than requiring the system to stop and restart around an externally chosen configuration.
+
+However, the paper explicitly separates the interface for reconfiguration from the decision of when to reconfigure and what new configuration to use. Those decisions may be made by any algorithm or a human operator. It also identifies the need to transfer information from old processes to new ones and distinguishes safety from liveness.
+
+This is a useful boundary: a system may execute reconfiguration internally without autonomously determining the goals, criteria, or authority for reconfiguration.
+
+Source: Lamport, Malkhi & Zhou (2010), [Reconfiguring a State Machine](https://www.cs.cornell.edu/courses/cs5414/2017fa/papers/Lamport10Reconfiguring.pdf).
+
+### 2. Membership changes require overlap or a carefully defined transition
+
+Raft's joint-consensus method avoids a direct switch from an old cluster configuration to a new one. During the transition, decisions require majorities from both configurations. This prevents old and new configurations from independently making conflicting decisions while different servers learn the change at different times.
+
+The mechanism preserves a particular safety property under the Raft protocol's assumptions. It does not prove that arbitrary changes to the consensus protocol, its safety definition, or its trust assumptions would preserve that property.
+
+Source: Ongaro (2014), [In Search of an Understandable Consensus Algorithm](https://ying-zhang.cn/dist/2014-raft.html), section 6.
+
+### 3. Reconfiguration itself is difficult to verify
+
+The Adore work (Honore et al., PLDI 2022) points out that many formal verification approaches for distributed protocols avoid the complexity of reconfiguration. It develops an abstract model that represents dependencies between committed and uncommitted states and election-quorum metadata, then uses it to mechanize a safety proof for a reconfigurable consensus protocol.
+
+This demonstrates that reconfiguration is not merely an administrative change. It interacts with the protocol's core invariants and can invalidate them if handled incorrectly.
+
+Source: Honore et al. (2022), [Adore: Atomic Distributed Objects with Certified Reconfiguration](https://flint.cs.yale.edu/flint/publications/adore.html).
+
+### 4. Split and merge are now addressed directly
+
+Xiong et al. (2025), in *ReCraft*, propose a Raft-based protocol supporting cluster split, merge, and multi-node membership changes without an external coordinator. They provide safety and liveness proofs under Raft's assumptions and implement the protocol in etcd.
+
+This is an important counterexample to the idea that a collective cannot reorganize its own topology without a permanent external coordinator. The protocol can make split and merge decisions through consensus among participating nodes.
+
+But its scope is still precise: it reorganizes cluster instances and membership while preserving the state-machine safety properties of the underlying protocol. It does not revise the meaning of consensus, the proof assumptions, or the criteria by which the protocol itself is judged.
+
+Source: Xiong et al. (2025), [ReCraft: Self-Contained Split, Merge, and Membership Change of Raft Protocol](https://arxiv.org/abs/2504.14802).
+
+## A crucial correction to the branch's framing
+
+The phrase "no single authority remains permanently authoritative" is too broad to identify a research gap. Distributed protocols already support leadership changes, distributed voting, and reconfiguration without a permanently fixed leader or external coordinator.
+
+The more exact distinction is between:
+
+- **Configuration change:** changing which processes participate or how they are connected.
+- **Protocol-governed reconfiguration:** changing configuration through a protocol whose safety conditions are specified.
+- **Protocol change:** changing the mechanism that defines agreement, membership transitions, or safety.
+- **Assurance change:** changing the proof obligations, models, assumptions, or evaluators used to justify the protocol.
+- **Constitutional change:** changing the rules that define who may authorize any of the above.
+
+The sources establish strong results for the first two and meaningful formal work on constitutional change in normative systems. They do not, by themselves, establish a general method for changing all these layers together while preserving the validity of the assurance argument.
+
+## What is actually fixed in the examples?
+
+| Work | What changes | What remains specified or assumed |
+|---|---|---|
+| Normative multiagent systems (Boella & van der Torre, 2004) | Norms and institutional categories | Formal language, rule semantics, modeled roles and game structure |
+| State-machine reconfiguration (Lamport et al., 2010) | Processes executing the state machine | State-machine specification and correctness requirements |
+| Raft joint consensus | Cluster membership and quorum configuration | Raft protocol and its safety/liveness assumptions |
+| Adore (2022) | Distributed protocol configuration | Formal model and proof target |
+| ReCraft (2025) | Membership, cluster split and merge | Raft assumptions and state-machine safety properties |
+
+This table should not be read as a criticism of those papers. A formal model must specify its scope. The point is to identify the boundary of each result, not to demand that every paper solve every problem.
+
+## Current best formulation of the open lead
+
+> How can a computational organization change not only its membership and configuration, but also the protocols and institutional rules that authorize those changes, while maintaining a valid account of the properties it claims to preserve?
+
+This is more precise than the earlier formulations, but it may still decompose into known problems in formal refinement, protocol upgrades, proof-carrying code, runtime verification, and institutional change.
+
+The next investigation should compare those fields directly. In particular, examine whether a new protocol can be introduced and justified by the old protocol, whether assurance can survive changes to its own assumptions, and what happens when no common evaluator or transition authority is trusted by both old and new arrangements.
+
+No novelty claim is justified yet.
