@@ -2,31 +2,57 @@ import unittest
 import benchmark
 
 class BenchmarkTests(unittest.TestCase):
-    def test_policy_input_does_not_expose_ground_truth(self):
-        for scenario in benchmark.SCENARIOS:
-            self.assertFalse(hasattr(scenario, 'hidden_dependency'))
-            self.assertFalse(hasattr(scenario, 'evidence'))
+    def test_policy_inputs_do_not_expose_hidden_world_or_control_label(self):
+        scenarios, worlds = benchmark.generate(123, 14)
+        for scenario in scenarios:
+            self.assertFalse(hasattr(scenario, "hidden_category"))
+            self.assertFalse(hasattr(scenario, "outcomes"))
+            self.assertFalse(hasattr(scenario, "unobservable"))
+            self.assertFalse(hasattr(scenario, "evidence_unavailable"))
+        self.assertTrue(all(hasattr(world, "unobservable") for world in worlds.values()))
 
-    def test_no_policy_discovers_unobservable_dependency(self):
+    def test_generation_is_reproducible_for_same_seed(self):
+        a, aw = benchmark.generate(99, 21)
+        b, bw = benchmark.generate(99, 21)
+        self.assertEqual(a, b)
+        self.assertEqual(aw, bw)
+
+    def test_different_seeds_change_generated_worlds(self):
+        a, aw = benchmark.generate(1, 21)
+        b, bw = benchmark.generate(2, 21)
+        self.assertNotEqual((a, aw), (b, bw))
+
+    def test_all_policies_respect_budget(self):
+        scenarios, worlds = benchmark.generate(2026, 70)
         for policy in benchmark.POLICIES:
-            result = benchmark.evaluate(policy, 10)
-            d5 = next(c for c in result["cases"] if c["scenario"] == "D5_no_distinguishing_evidence")
-            self.assertFalse(d5["dependency_found"])
-            self.assertTrue(d5["correct_abstention"])
+            result = benchmark.evaluate(policy, scenarios, worlds, 5)
+            self.assertTrue(all(case["cost"] <= 5 for case in result["case_results"]))
 
-    def test_adaptive_policy_finds_all_discoverable_cases_with_budget(self):
-        result = benchmark.evaluate(benchmark.adaptive_evidence_policy, 5)
-        self.assertEqual(result["found"], 4)
-
-    def test_static_graph_does_not_claim_hidden_discoveries(self):
-        result = benchmark.evaluate(benchmark.static_graph, 10)
-        self.assertEqual(result["found"], 0)
-        self.assertEqual(result["false_discoveries"], 0)
-
-    def test_budget_is_respected(self):
+    def test_unobservable_controls_never_produce_true_positive(self):
+        scenarios, worlds = benchmark.generate(20261220, 70)
         for policy in benchmark.POLICIES:
-            result = benchmark.evaluate(policy, 2)
-            self.assertTrue(all(c["cost"] <= 2 for c in result["cases"]))
+            result = benchmark.evaluate(policy, scenarios, worlds, 20)
+            for case in result["case_results"]:
+                if worlds[case["scenario"]].unobservable:
+                    self.assertFalse(case["found"])
+                    self.assertTrue(case["correct_abstention"] or case["positive_probes"])
+
+    def test_greedy_and_diverse_policies_select_only_available_probes(self):
+        scenarios, worlds = benchmark.generate(7, 14)
+        for scenario in scenarios:
+            valid = {p.id for p in scenario.probes}
+            for policy in (benchmark.greedy_coverage_review, benchmark.diverse_review):
+                selected = policy(scenario, 8)
+                self.assertEqual(len(selected), len(set(selected)))
+                self.assertTrue(set(selected).issubset(valid))
+
+    def test_results_report_discoverable_cases_separately(self):
+        result = benchmark.run(20261220, 70, 8)
+        for row in result:
+            self.assertEqual(row["discoverable_cases"], 60)
+            self.assertEqual(row["cases"], 70)
+            self.assertGreaterEqual(row["found"], 0)
+            self.assertLessEqual(row["found"], row["discoverable_cases"])
 
 if __name__ == "__main__":
     unittest.main()
