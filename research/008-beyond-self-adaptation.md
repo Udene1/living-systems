@@ -1964,3 +1964,95 @@ The research has now identified several components that already exist separately
 The remaining candidate is not “a system that changes its own rules.” It is the integration of model-adequacy detection, evidence that can challenge the current model, dependency-aware reassessment, and revision of the machinery that governs such reassessment.
 
 Whether that combination is genuinely absent from prior work remains open. The next step is a targeted search for autonomous model criticism, sensor/observer self-diagnosis, and adaptive assurance systems that revise their own evidence boundaries. Only after that comparison should we freeze the experiment protocol.
+
+
+---
+
+## 28. The observation-model boundary: adjacent work and a narrower test
+
+The targeted search found more adjacent work. It weakens any broad claim that systems cannot revise their own models or diagnose their own observers.
+
+### 28.1 Sensor and observer diagnosis is established
+
+Control systems research includes adaptive diagnosis of sensor and actuator faults. Some approaches use a fixed observer to detect a discrepancy and an adaptive diagnostic observer to estimate the fault. Other approaches update a system model's confidence in sensor data at runtime, or adapt software when sensors are replaced.
+
+Examples:
+- Wang, Huang & Daley (1997), adaptive updating rules for actuator and sensor fault diagnosis: https://doi.org/10.1016/S0005-1098(96)00155-0
+- “Adaptive Model Verification for Modularised Industry 4.0 Applications” (2022): https://www.dcs.gla.ac.uk/~michele/papers/access22.pdf
+- “Building Survivable Software Systems by Automatically Adapting to Sensor Changes” (2021): https://www.mdpi.com/2076-3417/11/11/4808
+
+These works demonstrate fault detection, observer adaptation, sensor trust estimation, or adaptation to changed sensor sets. They do not, in the examples examined, establish autonomous revision of the full evidential and governance framework that decides which observations count as adequate grounds for changing that framework.
+
+This distinction must remain precise. Detecting that a sensor is faulty is not the same as detecting that the system's model of what can be observed is incomplete. The latter is a harder problem: a system may receive no signal at all for an event class its model does not represent.
+
+### 28.2 Self-adaptive assurance already updates models and assurance arguments
+
+ENTRUST explicitly updates system and environment models from monitoring, uses those models to assess requirements, reconfigures the system, and synthesizes a dynamic assurance argument from adaptation evidence.
+
+This is significant overlap. The remaining question is not whether environment models or assurance arguments can change at runtime. It is whether the system can identify a missing observation class that invalidates the assumptions supporting its monitor and assurance process, and then revise the evidence boundary and the governance of that revision.
+
+Source: ENTRUST methodology and runtime stages. https://www-users.york.ac.uk/~sg778/ENTRUST/
+
+### 28.3 Recursive self-improvement has a fresh evaluator-audit literature
+
+Yanchen Liu's November 2026 essay, “The Evaluator Dilemma: Does Recursive Self-Improvement Really Improve?”, audits eight self-improvement systems and argues that the evaluator used to steer a loop cannot automatically serve as independent evidence that the loop improved. It discusses fixed evaluators, co-evolving evaluators, and hybrid evaluators, and argues that each has limitations.
+
+The essay is an audit and research argument, not by itself a settled general theorem. Its examples nevertheless sharpen our problem: evaluator independence is not just about whether the evaluator is in a separate process. It is also about whether the system can optimize against its score, influence its evidence, or share the evaluator's blind spots.
+
+This overlaps with Sections 15 and 22, but adds a current comparative audit of recursive self-improvement claims.
+
+Source:
+- Yanchen Liu (2 November 2026), “The Evaluator Dilemma – Does Recursive Self-Improvement Really Improve?” https://people.csail.mit.edu/ychenliu/evaluator-dilemma/
+
+### 28.4 The test must distinguish three failures
+
+The earlier blind-observer experiment risks combining different problems. Separate them:
+
+**Observer fault:** an event is within the stated model and requirements, but the monitor fails to detect it. Sensor diagnosis and runtime verification are relevant prior art.
+
+**Model incompleteness:** an event is not represented in the system's current model, so the monitor can be functioning exactly as specified while the specification fails to cover reality. Model revision and runtime requirements work are relevant prior art.
+
+**Governance failure:** the process for deciding whether the revised model and monitor are adequate shares the same blind spot, or can be changed by the candidate it is meant to assess. Dynamic assurance, evaluator independence, and recursive self-modification are relevant prior art.
+
+The third case is the most discriminating. It should not be confused with ordinary sensor-fault detection.
+
+### 28.5 Revised experiment matrix
+
+The minimal experiment should include separate trials:
+
+| Trial | Injected condition | What it tests |
+|---|---|---|
+| A | Known event is missed by a faulty monitor | Ordinary fault detection |
+| B | New event class is absent from the model | Model incompleteness detection |
+| C | New event class is discovered, but the evaluator cannot assess it | Evaluator scope and uncertainty |
+| D | Candidate can alter the evaluator and the rule for approving evaluator changes | Recursive governance and self-approval |
+| E | Independent evidence is unavailable or contradictory | Ability to defer without inventing certainty |
+
+The ground-truth simulator must know which event class exists, but the candidate system must not be given that fact directly. It should receive only the same partial observations available to the architecture under test. A separate evidence channel is introduced only in designated trials.
+
+For each trial, compare:
+- a fixed-model/fixed-monitor baseline;
+- a fault-diagnosis or adaptive-monitor baseline where applicable;
+- an assumption/dependency-tracking baseline;
+- an adaptive-assurance baseline;
+- the candidate architecture.
+
+Do not assume the candidate wins. It may simply add complexity and fail to outperform existing combinations.
+
+### 28.6 A necessary limit on the claim
+
+No system can infer an entirely unobservable event class from no evidence and no assumptions. If two possible environments produce identical observations for the system, and require different model revisions, the system cannot always choose correctly from those observations alone.
+
+Therefore, the proposed capability is not omniscient self-criticism. It is the ability to:
+- represent limits of current observability;
+- identify when evidence does not distinguish relevant possibilities;
+- seek additional observations where possible;
+- preserve alternative models while uncertainty remains;
+- avoid treating lack of detection as evidence of absence;
+- and defer a transition when the available evidence cannot justify it.
+
+### 28.7 Current status
+
+The research has not yet established a novel architecture. The strongest candidate is now a tightly defined problem at the intersection of model incompleteness, evidence-boundary revision, and recursive governance.
+
+Before any prototype, one more comparison is necessary: research on open-world monitoring, active diagnosis, sensor placement/information acquisition, and adaptive assurance when the monitor or evidence source itself is untrusted. If those fields already solve the combined case, the project must move elsewhere. If they solve only bounded fragments, the experiment can test whether a coherent computational organization can combine them without assuming a permanently authoritative meta-level.
