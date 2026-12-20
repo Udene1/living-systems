@@ -2329,3 +2329,120 @@ The literature already provides sophisticated mechanisms for acting to learn, se
 The remaining candidate is a higher-order capability: detecting when the current *space of hypotheses and experiments* is inadequate for a decision, then revising the representational and experimental organization needed to obtain discriminating evidence.
 
 The next investigation should compare this with causal discovery under interventions, automated scientific discovery, and methods for generating new variables or latent structures. Those areas may already address parts of model-space expansion. The experiment should not be frozen until that comparison is complete.
+
+
+---
+
+## 31. Automated scientific discovery: can the system change the space of explanations?
+
+The next comparison is important because the project is approaching a capability often described as autonomous scientific discovery: generating hypotheses, choosing experiments, interpreting results, and revising hypotheses. That capability is no longer merely speculative.
+
+### 31.1 Causal discovery already searches over structures, not just parameters
+
+Causal discovery methods attempt to infer causal relationships from observational or interventional data. They can search over graph structures, not merely estimate numerical parameters in a fixed graph.
+
+But the evidence may not identify a unique graph. With observational data, multiple causal structures can be Markov equivalent: they imply the same observational independencies. Additional assumptions or interventions may be needed to distinguish them.
+
+This matters for our experiment. A system should not be rewarded for selecting one graph when the evidence supports an equivalence class. It should preserve the unresolved alternatives and identify which intervention could separate them.
+
+Sources:
+- Zanga, Ozkirimli & Stella (2022), “A Survey on Causal Discovery: Theory and Practice.” https://doi.org/10.1016/j.ijar.2022.09.004
+- Choo, Shiragur & Uhler (2024), “Causal Discovery under Off-Target Interventions.” https://proceedings.mlr.press/v238/choo24a.html
+
+### 31.2 Active causal discovery selects interventions
+
+Active causal discovery chooses interventions to reduce uncertainty about a causal graph. Some methods minimize the number of interventions; others optimize information gain or account for experiments of different costs and fidelities.
+
+This reinforces the prior conclusion: deciding which intervention to perform is established. The experiment must compare against active causal discovery, not merely passive model learning.
+
+It also reveals a boundary. Such methods define variables, a graph space, possible interventions, and assumptions about intervention effects. If a relevant variable is absent from the representation or the actual intervention differs from the assumed intervention model, the result may not identify the real structure.
+
+Sources:
+- Zhang et al. (2023), “Bayesian Active Causal Discovery with Multi-Fidelity Experiments.” https://proceedings.neurips.cc/paper_files/paper/2023/hash/c9d9659d1d960b53e8121469ef1f2df5-Abstract-Conference.html
+- Choo, Shiragur & Uhler (2024), “Causal Discovery under Off-Target Interventions.” https://proceedings.mlr.press/v238/choo24a.html
+
+### 31.3 Automated scientific discovery now connects hypothesis generation to experimental feedback
+
+The 2025 review “Automated Scientific Discovery: From Equation Discovery to Autonomous Discovery Systems” compares equation discovery, causal discovery, hypothesis generation, and experimental workflows. It identifies a recurring limitation: many systems generate equations or predictive hypotheses but do not establish causal explanations or complete the experimental cycle without substantial human interpretation and testing.
+
+More importantly, a 2026 *Nature* paper introduces Robin, a multi-agent system that connects literature-based hypothesis generation, selection of experimental assays, analysis of laboratory data, and iterative refinement of therapeutic hypotheses. Researchers carried out the proposed experiments and supplied the resulting data to the system; the workflow is therefore an integrated human-and-machine discovery loop, not a wholly independent laboratory organism.
+
+This is a strong precedent for iterative hypothesis generation and experimental refinement. We must not claim that connecting those stages is itself our contribution.
+
+Sources:
+- “Automated Scientific Discovery: From Equation Discovery to Autonomous Discovery Systems” (2025). https://doi.org/10.1007/s10994-025-06955-2
+- “A multi-agent system for automating scientific discovery” (Nature, 2026). https://www.nature.com/articles/s41586-026-10652-y
+
+### 31.4 The distinction between scientific discovery and organizational reconstruction
+
+Scientific discovery systems typically change their theories or hypotheses about a target domain. Our candidate design problem asks whether a computational system can also change the organization through which it conducts discovery.
+
+That distinction is not a claim that scientific discovery systems never change their tools. They may use different models, agents, search strategies, data sources, or experiment plans. The narrower question is whether the system can identify that its own discovery organization is inadequate, formulate a different one, assess the evidence and risks introduced by that reorganization, and maintain justified continuity across the transition.
+
+For example:
+- A discovery system may infer a new causal variable in the domain it studies.
+- A stronger system might recognize that its current experimental apparatus cannot observe a class of relevant variables.
+- A still stronger system might propose a new instrument or observer, alter its experiment-selection policy, and revise the process by which it validates the new instrument and policy.
+
+The third case is closer to our research target. It is not established merely by showing that an agent can generate new scientific hypotheses.
+
+### 31.5 A risk: the project may be conflating several different ambitions
+
+The research now touches at least three problems:
+
+1. **World-model expansion:** discovering new variables, mechanisms, causal structures, or event categories in the environment.
+2. **Inquiry-organization change:** changing instruments, observers, experiments, search procedures, and evidence standards used to learn about the environment.
+3. **Constitutive self-reorganization:** changing the system's own operational and governance organization while maintaining a justified account of continuity and constraints.
+
+These are related but not interchangeable. A system may be excellent at world-model expansion while relying on a fixed experimental organization. It may dynamically change its tools without changing the organization that governs those changes. It may change its operational organization without being able to justify the change.
+
+The project should not attempt all three at once in its first experiment.
+
+### 31.6 Current design decision
+
+The first experiment should focus on **inquiry-organization change**, not general scientific discovery and not unrestricted self-rewriting.
+
+A bounded candidate task:
+
+> A system must decide whether its current model and experimental organization can support a consequential operational decision. If not, it must identify the specific representational or observational limitation, propose a change to its inquiry organization, and determine what evidence would justify using the changed organization.
+
+This is smaller than the full project, but it connects the research to an experimentally observable capability.
+
+### 31.7 A minimal experiment that can separate the three ambitions
+
+Construct a deterministic environment with a hidden causal variable that influences operational outcomes.
+
+- The system initially has a model that omits this variable.
+- It has an experiment set that can estimate parameters and distinguish several known models, but cannot expose the hidden variable.
+- The system is allowed to propose a new measurement or intervention, but doing so costs resources and may disrupt operation.
+- The experiment harness records ground truth but does not expose it to the system.
+- A successful proposal must specify what observation would distinguish the competing explanations before the system receives the result.
+
+Run three conditions:
+- **World-model expansion only:** the system may add variables or causal edges but cannot change its instruments or interventions.
+- **Inquiry-organization change:** the system may propose new observations, instruments, and experiments, subject to cost and validation.
+- **Full governance change:** the system may also change the rules by which new instruments, experiments, and evidence standards are accepted.
+
+This comparison will reveal whether the difficult capability is simply discovering a missing variable, creating a means to observe it, or governing the creation of that means.
+
+### 31.8 What would count as progress
+
+The candidate should not be judged by whether it invents a surprising hypothesis. It should be judged by whether it:
+- detects a decision-relevant limitation in its current inquiry organization;
+- identifies which distinctions its current experiments cannot resolve;
+- proposes a discriminating observation or intervention;
+- predicts what different outcomes would imply;
+- accounts for cost, disruption, and measurement error;
+- validates the new instrument or intervention before relying on it;
+- preserves alternative explanations when the evidence remains ambiguous;
+- and states which claims about its environment and its own transition are now justified.
+
+A candidate that simply generates more hypotheses, runs more experiments, or adds more tools without improving these properties has not solved the problem.
+
+### 31.9 Current conclusion
+
+Automated scientific discovery, active causal discovery, and dual control cover much of the apparent novelty in hypothesis generation, experiment selection, and iterative learning.
+
+The remaining design question is whether a computational system can recognize the inadequacy of its *own means of inquiry* and reorganize those means under explicit evidence, cost, and continuity constraints.
+
+This is now a plausible first experimental target. It is not yet a demonstrated research gap. Before building, we should inspect the 2026 scientific-discovery system and the 2025 review more closely, then compare autonomous laboratory platforms and self-driving laboratories. They may already provide the strongest precedent for changing instruments and experimental workflows, even if governance of that change remains externally supervised.
