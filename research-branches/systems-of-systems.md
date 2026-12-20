@@ -95,3 +95,73 @@ The branch should be abandoned, narrowed, or merged into the main line if existi
 ## Research discipline
 
 This is an exploratory branch, not a new project doctrine. Do not treat the user's suggestion or the assistant's proposed direction as evidence. Keep the main research sequence unchanged until independent examination justifies a change.
+
+
+## Further examination: can a collective revise its own rules?
+
+The first examination of multi-agent and self-adaptive systems changes the shape of the question. Several capabilities that might initially look novel are already established research topics.
+
+### 1. Norms can emerge from agent interactions
+
+Morris-Martin, De Vos, and Padget (2019) survey norm emergence in multi-agent systems. They distinguish top-down norms established by an authority from bottom-up conventions that arise through agent behaviour and interaction. They describe a norm life cycle that can include generation, spreading, stability, and evolution.
+
+This is genuine precedent for collective behaviour producing shared conventions. But the paper also identifies open problems: online norm synthesis, stable emergence, generic adaptive frameworks, and the study of more cognitively capable agents. Its design discussion still treats interaction topology, propagation mechanisms, and learning choices as decisions for a system designer. Emergence is therefore not equivalent to unrestricted self-constitution.
+
+Source: Morris-Martin, De Vos & Padget (2019), [Norm emergence in multiagent systems: a viewpoint paper](https://doi.org/10.1007/s10458-019-09422-0).
+
+### 2. Norms and enforcement can be revised at runtime
+
+Dell'Anna, Dastani, and Dalpiaz (2020) propose a mechanism that revises sanctions associated with norms in a normative multi-agent system. It uses execution observations, Bayesian networks, and estimates of agent preferences to adjust sanctions in pursuit of system-level objectives.
+
+This is more than static rule enforcement: parts of the governance regime can change during operation. But the studied mechanism has a defined scope. It revises sanctions for specified norms; its objectives and model assumptions are supplied to the framework. The authors discuss assumptions and limitations, including the treatment of agent preferences as not changing over time.
+
+Source: Dell'Anna, Dastani & Dalpiaz (2020), [Runtime revision of sanctions in normative multi-agent systems](https://doi.org/10.1007/s10458-020-09465-8).
+
+### 3. Adaptation mechanisms can themselves be adapted
+
+Andersson et al. describe a layered architecture for self-adaptive software. A managing subsystem adapts a managed subsystem; the architecture can also include additional managing subsystems that adapt the adaptation logic of other managing subsystems.
+
+This directly challenges any claim that meta-level adaptation is absent from existing software research. However, the existence of multiple adaptation layers does not by itself show that every layer can revise its own goals, authority, evaluation criteria, and means of revision without relying on assumptions fixed elsewhere.
+
+Source: Andersson et al., [Software Engineering Processes for Self-Adaptive Systems](https://software.imdea.org/~alessandra.gorla/papers/Andersson-Processes-SEfSAS213.pdf).
+
+### 4. Distributed membership change is not the same as constitutional change
+
+Raft provides a concrete example of safe cluster membership change. Its joint-consensus approach coordinates transitions between old and new configurations so the cluster can continue serving requests during reconfiguration.
+
+This is a substantial capability, but it is a protocol for changing cluster membership under an already specified consensus mechanism. It does not, by itself, revise the meaning of agreement, the assumptions of the protocol, or the authority by which the protocol is replaced.
+
+Source: Ongaro (2014), [Consensus: Bridging Theory and Practice](https://web.stanford.edu/~ouster/cgi-bin/papers/OngaroPhD.pdf).
+
+## Revised assessment
+
+The branch cannot credibly claim that existing systems lack:
+- dynamic membership and reconfiguration;
+- bottom-up emergence of conventions;
+- runtime revision of rules or sanctions;
+- adaptation of adaptation mechanisms;
+- multi-layer management and control.
+
+Those are documented research areas.
+
+A possible remaining intersection is the joint treatment of **membership, objectives, governance rules, adaptation mechanisms, and assurance criteria as mutually revisable** in a continuing computational collective. The sources examined so far do not establish that this intersection is unsolved, nor that it forms a coherent problem distinct from existing work.
+
+The distinction is therefore a research lead, not a novelty claim.
+
+## A more discriminating question
+
+Instead of asking whether a collective can change its own rules, ask:
+
+> Which parts of a collective's constitution can be changed by processes inside the collective, which assumptions must remain external or stable for the change to be meaningful, and what happens when those assumptions are also challenged?
+
+This formulation forces the investigation to identify actual dependencies and limits. It does not assume that a system can or should revise everything.
+
+## Next tests
+
+1. Examine formal models of normative multi-agent systems, especially the distinction between regulative norms (rules governing existing actions) and constitutive norms (rules defining roles, powers, and institutional facts).
+2. Examine constitutional or institutional change in computational societies: who can propose, authorize, reject, and enforce changes to the rules that define those powers?
+3. Compare these models with distributed consensus reconfiguration: identify precisely what is reconfigurable and what is held fixed.
+4. Search for work on recursive governance, meta-norms, and revision of norm-creation or norm-enforcement procedures.
+5. Look for impossibility results, instability, strategic manipulation, and failure modes—not only successful adaptation demonstrations.
+
+Do not promote this branch to the main research sequence unless these comparisons reveal a well-defined unresolved problem.
