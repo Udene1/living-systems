@@ -2701,3 +2701,92 @@ Do not begin implementation yet. Search specifically for:
 For each, ask whether the system changes only the object being assured, the assurance machinery, or the authority that accepts the assurance. If a direct precedent demonstrates all three with a defensible transition, this candidate gap must be revised. If not, define the smallest experiment around the distinction and test it against the strongest existing systems.
 
 No novelty claim or implementation architecture is selected.
+
+
+---
+
+## 34. Self-certification and emergent safety: two precedents that prevent an easy conclusion
+
+The next search found two works that are closer to the proposed boundary than ordinary runtime assurance. They require us to sharpen the distinction again.
+
+### 34.1 "Self-certifying" does not mean autonomously re-certifying itself
+
+Fisher et al. (2018), *Verifiable Self-Certifying Autonomous Systems*, proposes an architecture in which an autonomous system monitors whether it remains within the bounds of a certification already granted. Its architecture includes an agent and explicit interaction, safety, self, and task models. The self-model represents the system's components, architecture, and expected behaviour; the safety model derives from the certification process and represents certified operating boundaries.
+
+The paper is explicit about scope: it does not expect the system to re-certify itself. It aims to detect when the system leaves, or approaches leaving, its previously certified bounds and to initiate remedial action. The term "self-certification" therefore means ongoing self-assessment against an existing certification basis, not authority to replace that basis.
+
+This is a useful counterexample to loose terminology. A system can have substantial self-knowledge and self-monitoring without having the ability to revise the rules or authority that make its operation certifiable.
+
+Source:
+- Fisher et al. (2018), *Verifiable Self-Certifying Autonomous Systems*, IEEE ISSRE Workshops: https://doi.org/10.1109/ISSREW.2018.00028
+
+### 34.2 B-Space explicitly imagines safety intelligence moving into the system
+
+Schneider and Trapp's 2018 paper, *B-space: dynamic management and assurance of open systems of systems*, is a more ambitious conceptual precedent.
+
+It starts from a difficult situation: independently developed systems can join dynamically into a collective, while no central integrator is responsible for the safety of the resulting system-of-systems. The authors propose B-Spaces: interconnected models at runtime representing the structure, behaviour, goals, quality, and dependencies of systems and their wider ecosystem.
+
+Crucially, the paper distinguishes several levels of runtime safety intelligence:
+
+1. Runtime safety certificates, where pre-issued guarantees are evaluated against runtime conditions.
+2. Runtime safety/assurance cases, where evidence is acquired and assurance models are dynamically adjusted.
+3. Runtime hazard and risk analysis, allowing risk analysis itself to move partly into runtime.
+4. A vision of fully runtime-based safety assurance, in which comprehensive models support an automated dynamic safety lifecycle.
+
+This goes beyond the simpler claim that safety requirements and monitors can be updated. It explicitly imagines moving parts of hazard analysis and safety argumentation from human engineers into the running system.
+
+But the authors carefully qualify the result. B-Space is a conceptual framework, not a comprehensive realized system. The paper says its ultimate vision of emergent safety is far-fetched rather than a concrete research goal of the time. Its concrete ConSerts example remains based on certificates issued by safety experts, independent organizations, or authorized bodies after manual review. The paper also focuses on closed ecosystems as an intermediate step; truly open ecosystems with unforeseeable collaborations remain harder.
+
+Sources:
+- Schneider & Trapp (2018), *B-space: dynamic management and assurance of open systems of systems*: https://doi.org/10.1186/s13174-018-0084-5
+- Full text: https://link.springer.com/article/10.1186/s13174-018-0084-5
+
+### 34.3 This changes our assessment
+
+We cannot say that the literature only adapts safety properties while leaving all higher-level safety reasoning fixed. B-Space explicitly proposes runtime models for strategic safety management, dynamic hazard analysis, and eventually a fully automated safety lifecycle.
+
+That is a conceptual overlap with our question. It cannot be dismissed because it was not fully implemented. Nor can it be treated as a demonstrated system.
+
+The distinction now has three evidence levels:
+
+- **Demonstrated mechanisms:** runtime certificates, dynamic assurance cases, runtime model updates, runtime verification, and self-assessment against an existing certification basis.
+- **Proposed architecture:** comprehensive multi-level runtime models, dynamic hazard and risk analysis, and fully automated emergent safety management.
+- **Not demonstrated by these sources:** a continuing computational individual that detects inadequacy in the organization generating its own safety intelligence, changes that organization—including its own model/evidence/assurance machinery—and establishes a defensible transition when the old basis cannot fully assess the new one.
+
+The final point is narrower than "the system can change its own safety rules." It concerns the transition between assurance regimes when the validity of the old regime is itself in question.
+
+### 34.4 A further distinction: technical assurance is not institutional certification
+
+Fisher et al. distinguish technical self-assessment from certification by an independent body. Schneider and Trapp likewise retain authorized safety experts for the concrete issuance of runtime certificates, even while proposing much more runtime safety intelligence.
+
+We must not collapse these into one concept:
+- **Technical verification:** does an implementation satisfy a formal property?
+- **Operational assurance:** does available evidence support claims about current operation and context?
+- **Certification:** has an authorized independent body accepted the system under a regulatory or institutional scheme?
+- **Constitutional or governance change:** who can change the requirements, evidence rules, and authority structure under which the system operates?
+
+A computational system might perform the first two without having the legal or institutional authority to perform the third. It might propose changes to the fourth without being entitled to enact them. Our experiment must state which question it tests. Otherwise, "self-authorization" will hide several different problems.
+
+### 34.5 The next discriminating question
+
+The current candidate is no longer simply whether a system can revise its assurance mechanisms. Prior work already proposes substantial runtime movement of safety intelligence.
+
+The more precise question is:
+
+> When a system's current assurance organization is no longer adequate to assess a proposed change, can it recognize the limits of that organization, construct and compare alternatives, and manage the transition without treating the old assurance basis as universally valid or the new one as self-justifying?
+
+This formulation does not assume that the system must complete the transition. A correct result may be to preserve a restricted operating mode, request external evidence or authority, or refuse the transition.
+
+### 34.6 Next investigation: the transition problem, not another inventory of assurance tools
+
+The next pass should examine:
+- how assurance obligations are transferred when the system architecture changes;
+- whether a new assurance model can be evaluated while the old model is still partially valid;
+- how systems handle a transition for which neither the old nor the new monitor is sufficient on its own;
+- whether independent evidence can be obtained during the overlap;
+- what happens when the system must change the process that determines which evidence is independent;
+- and whether a system-of-systems can distribute these responsibilities without quietly recreating a central authority.
+
+A useful experimental structure may be a sequence of assurance regimes rather than one mutable monitor: old regime, overlap regime, candidate regime, and recovery regime. The experiment should test whether the system can identify which claims transfer across each boundary, which must be re-established, and when the evidence is insufficient to proceed.
+
+No implementation architecture or novelty claim is selected.
