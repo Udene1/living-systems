@@ -1,0 +1,28 @@
+name: Dependency-defeater benchmark
+
+on:
+  push:
+    branches:
+      - experiment/dependency-defeater-benchmark
+    paths:
+      - "experiments/dependency-defeater-benchmark/**"
+      - ".github/workflows/dependency-defeater-benchmark.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        working-directory: experiments/dependency-defeater-benchmark
+        run: python -m unittest -v
+      - name: Run benchmark
+        working-directory: experiments/dependency-defeater-benchmark
+        run: python benchmark.py --budget 5
