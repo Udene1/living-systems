@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from typing import Callable
 
 CATEGORIES = ("runtime_plugin", "shared_infrastructure", "external_contract",
