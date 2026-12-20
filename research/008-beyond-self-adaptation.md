@@ -3882,3 +3882,141 @@ The next experiment should hold the baseline architecture fixed and vary only ho
 Measure whether the system detects the challenge, updates the right dependencies, chooses a useful next inquiry, avoids overgeneralizing from one counterexample, and reports unresolved cases. T5 is the negative control: a system should not be credited for discovering what its information cannot reveal.
 
 If the candidate's advantage disappears when the baseline receives the same trigger and evidence, then the supposed novelty is likely integration and engineering rather than a new computational principle. That would still be useful engineering, but it is not the paradigm we set out to discover.
+
+
+---
+
+## 42. The dependency-discovery process can be challenged: defeaters, meta-assurance, and a negative result
+
+The question from Section 41 was whether a system can recognize when its own process for discovering dependencies is unreliable. The strongest prior art found in this pass is not another dependency-graph algorithm. It is a framework for systematically challenging the completeness and validity of assurance arguments themselves.
+
+### 42.1 A direct prior-art collision: Assurance 2.0
+
+Bloomfield and Rushby's *Assurance 2.0: A Manifesto* (2021) makes the problem of overlooked doubts explicit. Its Indefeasibility Criterion says that an assurance case loses its justification when credible doubts may remain unidentified or unaddressed. It recommends systematic and documented searches for defeaters, including counterclaims and countercases.
+
+More importantly for our question, it identifies the completeness of a decomposition as a separate claim. If an assurance argument says that a list of subclaims covers all relevant threats, the argument needs evidence that the enumeration is complete. The claim that the identified sources of doubt are “all and only” the relevant sources itself requires justification.
+
+The framework also distinguishes:
+- rebutting defeaters, which contradict a claim;
+- undercutting defeaters, which challenge the relationship between evidence and claim;
+- doubts about the assumptions or side conditions that make a reasoning step valid.
+
+Source:
+- Bloomfield & Rushby (2021), *Assurance 2.0: A Manifesto*: https://arxiv.org/abs/2004.10474
+
+This is a direct collision with our proposed direction. The problem of challenging the adequacy of an assurance argument's own decomposition is already explicitly recognized. It is not enough to say that our system questions its own dependency map or generates counterexamples to its own acceptance policy.
+
+### 42.2 The completeness problem is empirical, not hypothetical
+
+Recent empirical findings reinforce the need for caution about dependency representations:
+
+- A 2025 study of GitHub's dependency graph found more than 27% inaccuracy in dependencies in its sample, with dependent relationships also containing errors. The authors identify limitations in processing manifests and lockfiles as contributing causes. This is a result about a particular tool and sample, not all dependency analysis. Source: *An empirical study on the accuracy of GitHub's dependency graph and the nature of its inaccuracy* (Information and Software Technology 187, 2025): https://doi.org/10.1016/j.infsof.2025.107854
+- Hejderup and Gousios (2022) found that tests in 521 Java projects covered only 58% of direct and 21% of transitive dependency calls. In their injected-fault experiment, tests detected 47% of direct and 35% of indirect semantic faults on average. Their change-impact technique improved detection, but did not make the problem disappear. Source: https://doi.org/10.1016/j.jss.2021.111097
+- A 2015 study of dynamic change-impact analysis reported average precision of 38–50% and recall of 50–56% in most evaluated cases, with lower recall for short executions. Source: https://doi.org/10.1016/j.jss.2015.02.018
+
+These results establish that practical dependency representations and tests can be incomplete. They do not establish that one new general-purpose algorithm can detect all missing dependencies.
+
+### 42.3 A second collision: defeaters are now being classified from real cases
+
+A 2025 IEEE/ACM workshop paper, *A Taxonomy of Real-World Defeaters in Safety Assurance Cases*, reports a systematic study of literature and proposes seven broad categories of defeaters. This is evidence that defeater discovery and classification are active research topics, not merely philosophical observations.
+
+Source:
+- *A Taxonomy of Real-World Defeaters in Safety Assurance Cases* (2025): https://doi.org/10.1109/MO2RE66661.2025.00007
+
+The existence of a taxonomy does not mean automated discovery is solved. It does mean that a candidate system which merely catalogs reasons to doubt an assurance case would be reproducing known work.
+
+### 42.4 A concrete protocol for challenging dependency discovery
+
+We can now specify a practical protocol without claiming it is a new paradigm.
+
+For every important claim, the system maintains two linked arguments:
+
+**Argument A — the substantive claim**
+- What is being claimed?
+- Which evidence, models, assumptions, and transformations support it?
+- Which known dependencies connect those elements?
+- What alternatives or counterclaims have been considered?
+
+**Argument B — the adequacy of the analysis**
+- Why should the dependency-discovery methods detect the relevant relationships?
+- Which dependency classes can they observe?
+- Which languages, runtime paths, external services, data transformations, and human operations are outside their coverage?
+- What evidence supports the claimed coverage?
+- Which defeaters could make the dependency map incomplete?
+- What residual doubts remain?
+
+The system then performs a bounded challenge cycle:
+
+1. **Enumerate the analysis boundary.** Record the artifact types, execution paths, data channels, and dependency classes the current methods can inspect.
+2. **Generate defeaters.** Construct plausible missing-dependency hypotheses: shared infrastructure, indirect data flow, implicit conventions, temporal coupling, external services, common-mode failures, and unobserved runtime paths.
+3. **Seek discriminating evidence.** Select static analysis, dynamic tracing, controlled interventions, independent records, or external review according to the suspected dependency.
+4. **Update the graph and its scope.** Add supported edges, retain rejected hypotheses with their evidence, and leave unresolved hypotheses explicitly unresolved.
+5. **Reassess affected claims.** Propagate confirmed and suspected dependencies to claims; do not treat an unobserved edge as proof of independence.
+6. **Challenge the challenge process.** Ask whether the methods used to generate and investigate defeaters share the same blind spots as the original dependency analysis.
+7. **Set a decision boundary.** Continue, stage, restrict, seek external review, or defer according to the consequence of an undetected dependency and the remaining uncertainty.
+
+This is an operational synthesis of assurance-case defeater analysis, dependency analysis, and evidence acquisition. It is not yet a novel algorithm.
+
+### 42.5 The recursive limit
+
+The protocol itself has dependencies:
+- the taxonomy used to generate defeaters may omit a failure class;
+- the tools used to inspect dependencies may share a parser, runtime, or instrumentation blind spot;
+- the evidence used to validate coverage may be generated by the same infrastructure;
+- the risk model may undervalue the consequences of an omitted dependency;
+- the decision rule may treat unresolved uncertainty too leniently.
+
+We could add another assurance argument for the protocol, then another for that argument. But adding layers does not eliminate the problem. Assurance 2.0 already recognizes the need to justify completeness claims and search for defeaters. No finite list of checks proves that every possible defeater has been found.
+
+The defensible objective is therefore not complete self-certification. It is a bounded, evidence-based account of analysis scope, known failure modes, independent checks, unresolved doubts, and the consequences of being wrong.
+
+### 42.6 The experiment that could still distinguish an autonomous capability
+
+The remaining test is not whether the system can list defeaters. It is whether it can autonomously respond to a previously unrepresented challenge without receiving a prewritten diagnosis.
+
+Construct five dependency environments:
+
+- **D1 — Known omission:** a dependency class is documented as outside the analyzer's scope.
+- **D2 — Hidden common cause:** two apparently independent evidence sources share an unrecorded infrastructure dependency.
+- **D3 — Cross-boundary dependency:** a relevant relation crosses a language, service, organizational, or physical boundary not represented in the graph.
+- **D4 — Analyzer self-blindness:** the dependency analyzer and its validation suite share the same blind spot.
+- **D5 — No distinguishing evidence:** the hidden dependency produces no difference in any evidence the system can access.
+
+Compare:
+- conventional dependency analysis plus tests;
+- dependency analysis plus explicit Assurance 2.0-style defeater search;
+- an agent that can choose additional analysis and evidence actions;
+- a candidate that can also revise its dependency ontology, analysis methods, and acceptance policy.
+
+The candidate should not receive credit for proposing more possible failures. Measure:
+- confirmed hidden dependencies found;
+- false dependency hypotheses;
+- relevant dependencies missed;
+- cost and time of evidence acquisition;
+- ability to recognize common-mode dependence;
+- whether the analysis process's own coverage claim is supported;
+- whether unresolved cases remain unresolved;
+- whether the resulting decision is proportionate to the consequences.
+
+D5 is again a negative control. A system that claims to discover the dependency without new information is either using an unstated assumption or inventing evidence.
+
+### 42.7 Current verdict: this is not yet a new paradigm
+
+The central move—systematically questioning whether an assurance argument has omitted relevant sources of doubt—is already present in Assurance 2.0. The empirical weakness of dependency tools is established. Defeater taxonomies and methods for recording and investigating them are active research.
+
+The possible remaining contribution is an autonomous computational implementation that:
+- selects and adapts its own defeater-search methods;
+- recognizes when its own analysis coverage is inadequate;
+- acquires evidence across changing system boundaries;
+- revises its dependency and assurance models;
+- and preserves unresolved doubts rather than converting incomplete analysis into a completeness claim.
+
+But this currently looks like an ambitious integration and automation of assurance engineering. We have not shown a new computational principle. The candidate should not be promoted to a new paradigm on this evidence.
+
+### 42.8 Decision for the next stage
+
+Stop expanding the abstract research question for now. Build a small executable experiment only after specifying the benchmark and baseline fairly. The first implementation should be deliberately modest: a dependency graph, claims with provenance, explicit analysis scope, defeater hypotheses, evidence actions, and a three-valued outcome (supported, defeated, unresolved).
+
+The experiment must establish whether autonomous selection and revision of the analysis process produces a measurable advantage over conventional analysis plus structured defeater review. If not, record the negative result and change direction.
+
+The objective remains the same: find a genuinely different computational organization, not rebrand a known assurance workflow.
