@@ -2,6 +2,11 @@ import unittest
 import benchmark
 
 class BenchmarkTests(unittest.TestCase):
+    def test_policy_input_does_not_expose_ground_truth(self):
+        for scenario in benchmark.SCENARIOS:
+            self.assertFalse(hasattr(scenario, 'hidden_dependency'))
+            self.assertFalse(hasattr(scenario, 'evidence'))
+
     def test_no_policy_discovers_unobservable_dependency(self):
         for policy in benchmark.POLICIES:
             result = benchmark.evaluate(policy, 10)
