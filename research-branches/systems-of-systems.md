@@ -773,3 +773,168 @@ This is a derived analytical checklist, not a schema prescribed by the cited wor
 The underlying temporal problem is not novel in isolation. Normative temporal logic, legal dynamics, and temporal databases each supply established pieces. The legal-dynamics formalism is especially close to the problem of evaluating past actions under changing rules.
 
 The remaining question is whether these pieces can be composed into a useful and formally sound account for computational organizations whose agents, decision procedures, norms, and assurance mechanisms all evolve. No novelty claim is justified until that composition is compared with further work on provenance, accountability, and computational governance.
+
+
+---
+
+## Provenance, authorization, and accountability
+
+### Research question
+
+What can an organization establish about the origin and authorization of a rule change or action, and what remains unproven even when its history is recorded, signed, and tamper-evident?
+
+This continues the investigation of norm evolution and historical evaluation. It does not introduce a new project thesis.
+
+### W3C PROV: a common model for provenance
+
+The W3C PROV family provides a domain-agnostic data model for describing the entities, activities, and agents involved in producing or influencing something.
+
+Its core concepts include:
+- **Entities:** documents, data, plans, software artifacts, rules, or other things with identifiable aspects.
+- **Activities:** processes that use or generate entities over time.
+- **Agents:** people, software, or organizations that bear some responsibility for activities or generated entities.
+- **Relations:** usage, generation, derivation, association, attribution, communication, and delegation.
+
+PROV can represent an agent acting on behalf of another agent, and can represent the provenance of plans and agents themselves. It also supports bundles: provenance descriptions can themselves have provenance.
+
+Sources:
+- https://www.w3.org/TR/prov-dm/
+- https://www.w3.org/TR/prov-o/
+- https://www.w3.org/TR/prov-primer/
+
+The PROV model is deliberately generic. Its primer explicitly leaves roles application-specific. The model can describe that an agent was associated with an activity and that another agent delegated to it, but it does not define the legitimate authority of that delegation in a particular organization.
+
+An important limitation appears in the PROV data model's treatment of derivation: the existence of a usage/generation chain alone is not sufficient to establish that one entity was genuinely derived from another. The relevant influence must also hold, and the means of determining it are outside the generic model.
+
+**Finding:** provenance provides a shared vocabulary for describing where things came from and which agents participated. It does not, on its own, establish the truth of every provenance assertion, the completeness of the record, or the legitimacy of the authority represented.
+
+### in-toto: authorization and evidence for a process
+
+The in-toto framework applies provenance and cryptographic verification to software supply chains.
+
+A project owner defines a signed layout that specifies:
+- the steps expected in the supply chain;
+- which functionaries are authorized to perform each step;
+- the commands and artifact rules expected for steps;
+- thresholds requiring evidence from multiple distinct functionaries.
+
+Functionaries produce signed link metadata recording materials, products, commands, and other execution details. A client verifies the layout, signatures, authorized functionaries, thresholds, and whether reported materials and products satisfy the declared rules.
+
+Sources:
+- https://in-toto.io/docs/getting-started/
+- https://in-toto.readthedocs.io/en/stable/model.html
+- https://github.com/in-toto/specification/blob/master/in-toto-spec.md
+
+This is more than a history of events: it binds a declared process and its authorization structure to signed evidence of execution.
+
+But the framework has a defined trust model. The project owner defines the layout. The signatures establish that the layout and link metadata were signed by corresponding keys; they do not prove that the project owner's choice of process or authorized actors was substantively legitimate. Nor does a signature alone prove that a key was not compromised or that the recorded execution captures every relevant fact.
+
+**Finding:** process provenance can be checked against an authorization policy. The authority and correctness of that policy remain separate questions.
+
+### Certificate Transparency: tamper evidence and shared observation
+
+RFC 9162 specifies Certificate Transparency version 2.0. A log stores entries in an append-only Merkle tree. Signed tree heads, inclusion proofs, and consistency proofs allow monitors and clients to check whether entries were included and whether a later tree is consistent with a previously observed tree.
+
+Auditing includes checking:
+- promised entries were incorporated within the required merge delay;
+- the append-only property;
+- consistency of the log view presented to different query sources.
+
+Source: https://www.rfc-editor.org/rfc/rfc9162.html
+
+However, append-only structure alone does not guarantee that all observers see the same history. A log can attempt to present different views to different observers (a split-world or equivocation attack). Gossip protocols and cross-observer comparison have therefore been studied as ways to detect inconsistent views.
+
+Sources:
+- https://datatracker.ietf.org/doc/html/rfc9162
+- https://doi.org/10.1109/CNS48642.2020.9162197
+
+**Finding:** cryptographic append-only logs can make alteration of an observed history detectable. They do not automatically guarantee complete submission, universal visibility, or agreement among observers. Those require additional assumptions and monitoring arrangements.
+
+### SLSA: provenance quality has separate dimensions
+
+The SLSA framework makes a particularly useful distinction between three dimensions of build provenance integrity:
+
+- **Completeness:** what information is included?
+- **Authenticity:** how strongly is the statement tied to the claimed builder?
+- **Accuracy:** how resistant is provenance generation to tampering within the build process?
+
+Higher build levels impose stronger requirements on the provenance generation process and its isolation from untrusted build steps. The specification also makes clear that the consumer must identify which build platform and related components it is trusting.
+
+Sources:
+- https://slsa.dev/spec/v1.1/requirements
+- https://slsa.dev/spec/v1.1/provenance
+
+SLSA is specific to software artifact production, so it should not be treated as a general accountability standard for every organizational decision. Its separation of completeness, authenticity, and accuracy is nevertheless useful.
+
+A record can be:
+- authentic but incomplete;
+- complete as a statement but generated inaccurately;
+- accurately generated but based on an untrusted source;
+- cryptographically intact but insufficient to establish whether the action was justified.
+
+**Finding:** provenance quality is not a single property. Authenticity, completeness, accuracy, and policy compliance must not be collapsed into a generic "verified" status.
+
+### Five distinct questions an accountability claim may conceal
+
+The examined standards suggest separating:
+
+1. **Occurrence:** did the action or change actually happen?
+2. **Attribution:** which person, software agent, organization, or delegated agent participated?
+3. **Authorization:** was that actor authorized under the applicable policy at that time?
+4. **Integrity and completeness:** has the evidence been altered, omitted, or shown inconsistently to different observers?
+5. **Justification:** were there sufficient reasons to accept the action, given the evidence, applicable norms, and consequences?
+
+These questions are related but no one answer entails all the others.
+
+For example, a valid signature can establish that a key signed a statement. To attribute that signature to a particular actor requires a trustworthy key-identity binding. To establish authorization requires a policy and evidence that the authorization applied at the relevant time. To establish justification requires a further assessment of the action and its reasons.
+
+### What happens when the authorization policy changes?
+
+The previous research on temporal normative systems becomes relevant here.
+
+A record that says "actor A was authorized" is incomplete unless the relevant authorization policy can be identified. If the policy changes later, an evaluator needs to know:
+- which policy version applied at the time;
+- when that version became effective;
+- which authority or process approved it;
+- whether the actor's authority was direct or delegated;
+- whether the delegation itself was valid under the applicable policy;
+- whether a later revision is prospective, retroactive, or a correction of the historical record.
+
+This is not solved merely by signing the event. The authorization policy and its own provenance also need to be examined.
+
+A possible recursive chain appears: the actor is authorized by a policy; the policy is approved by an authority; that authority is established by another policy or constitutional arrangement. This resembles the earlier question about changing assurance mechanisms. It should be investigated rather than assumed to require an ultimate permanent authority.
+
+### What is established, and what is not
+
+Established:
+- W3C PROV supplies a generic model for entities, activities, agents, derivation, attribution, association, and delegation.
+- in-toto binds an explicitly declared process and authorized functionaries to signed execution evidence and consumer-side verification.
+- Certificate Transparency supplies cryptographic inclusion and consistency mechanisms for append-only logs.
+- Split-view attacks show why independent observation and gossip can matter beyond a log's internal consistency proofs.
+- SLSA separates provenance completeness, authenticity, and accuracy.
+
+Not established:
+- That any one provenance model provides a complete theory of accountability.
+- That signed evidence proves the signer acted legitimately or that the action was justified.
+- That an append-only log contains every relevant event.
+- That a record's cryptographic integrity establishes the truth of the recorded claim.
+- That a policy's signature proves the policy itself was legitimately adopted.
+- That multiple observers, witnesses, or signers are independent merely because they have distinct identities.
+
+### Revised analytical question
+
+> What evidence is sufficient to establish not only that a computational action or rule change was recorded and attributed, but also that the actor was authorized under the historically applicable policy—and how can that authorization itself be traced and evaluated as policies evolve?
+
+This is a synthesis question across provenance, secure logging, authorization, normative systems, and temporal evaluation. The individual components are established; whether their composition exposes a distinct research problem remains open.
+
+### Next examination
+
+The next step should investigate the recursive authorization problem directly:
+- formal models of delegation and authority chains;
+- revocation and expiration of delegated authority;
+- capability security and object-capability systems;
+- threshold authorization and quorum governance;
+- policy versioning and historical authorization checks;
+- accountability models that distinguish traceability from responsibility.
+
+Do not assume that a chain ending in a root key or administrator is automatically legitimate. Equally, do not assume that distributed authorization eliminates the need for a trust basis. Examine the models and their limits.
