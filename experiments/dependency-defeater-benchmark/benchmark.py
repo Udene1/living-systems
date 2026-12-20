@@ -57,7 +57,7 @@ def generate(seed: int, cases: int) -> tuple[list[Scenario], dict[str, HiddenWor
                 hit = hidden in probe.covers
                 # Imperfect tests: 82% sensitivity and 8% false-positive rate.
                 outcomes[probe.id] = (rng.random() < (0.82 if hit else 0.08))
-        scenario_id = f"case-{i:03d}"
+        scenario_id = f"case-{rng.getrandbits(32):08x}"
         scenarios.append(Scenario(scenario_id, candidates, tuple(probes), unavailable))
         worlds[scenario_id] = HiddenWorld(hidden, outcomes)
     return scenarios, worlds
