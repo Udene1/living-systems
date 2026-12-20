@@ -515,3 +515,106 @@ The next useful step is not to invent a new architecture. It is to look for exis
 
 Do not call this a novel gap until those bodies of work have been examined.
 
+
+
+---
+
+## Reasons, causes, and justification in autonomous agents
+
+### Why examine this distinction?
+
+A recent discussion raised a distinction between acting for a reason, being prompted or caused to act, and being justified in acting. This is not a new distinction invented for this project. It is a long-standing problem in the philosophy of action, and it has already begun to enter work on explainable AI and normative autonomous agents.
+
+The relevance to this research is specific: a computational organization may need to explain why an agent acted without treating that explanation as proof that the action was acceptable.
+
+### Established distinctions in philosophy of action
+
+The Stanford Encyclopedia of Philosophy's 2024 revision of *Reasons for Action: Justification, Motivation, Explanation* distinguishes:
+
+- **Normative reasons:** considerations that count in favour of an action.
+- **Motivating reasons:** considerations in light of which the agent acts.
+- **Explanatory reasons:** facts that explain why the action occurred, which need not be either motivating or justifying reasons.
+
+The same consideration can occupy more than one role, but the roles are not interchangeable. An agent can act for a reason that does not actually favour the action. Conversely, a good reason can exist without motivating the agent.
+
+Source: https://plato.stanford.edu/entries/reasons-just-vs-expl/
+
+The distinction is contested in its details. It should not be treated as a settled psychological model or transferred directly to software agents as though software had human intentions.
+
+### Existing computational work
+
+This is not absent from AI research.
+
+1. **Normative practical reasoning for software agents.**  
+   Work on practical reasoning with norms formalizes the tension between an agent's goals and the norms that constrain or guide its actions. One model compares plans using goal utility and the costs of norm violations. This shows that autonomous-agent research already distinguishes goal pursuit from normative constraint, although the formalization is not equivalent to a complete theory of human motivation or moral justification.
+
+   Source: https://doi.org/10.1016/j.engappai.2017.07.021
+
+2. **Norm adoption and compliance.**  
+   Morris-Martin, De Vos, and Padget's review of norm emergence discusses why agents comply with or adopt norms, including expected benefit, punishment avoidance, and cooperative motivations. It also distinguishes regimented systems, where prohibited actions are unavailable, from systems in which agents retain freedom to violate norms.
+
+   Source: https://doi.org/10.1007/s10458-019-09422-0
+
+3. **Reason-giving explainable AI.**  
+   Recent work explicitly imports the distinction between motivating and normative reasons into decision-support systems. It argues that explanations should not simply present reasons that would justify a recommendation; they should also identify the considerations that actually motivated the system's recommendation, because the system may have made a mistake.
+
+   Source: https://doi.org/10.1007/s13347-022-00510-w
+
+4. **Justificatory explanations in machine learning.**  
+   Research on justificatory explanations argues that a description of how an output was produced is not enough. An adequate justification must also supply reasons that count in favour of the decision, rather than merely a plausible causal account.
+
+   Source: https://doi.org/10.1007/s00146-022-01389-z
+
+5. **The limits of feature-based explanation.**  
+   Counterfactual explanation research distinguishes inputs that causally change a model's decision from feature-importance scores that merely correlate with or influence a prediction. Even a faithful causal explanation of a decision does not by itself establish that the decision was justified.
+
+   Source: https://arxiv.org/abs/2001.07417
+
+### A useful analytical separation
+
+For a computational action, at least four questions may need separate answers:
+
+1. **What happened?** What action was executed, by which component, and with what effects?
+2. **What produced it?** Which inputs, state, rules, model outputs, or environmental events causally contributed?
+3. **What did the decision process treat as a reason?** Which goals, beliefs, preferences, constraints, or retrieved considerations actually guided the choice?
+4. **What justified the action?** Which applicable obligations, permissions, evidence, interests, or other normative considerations count in favour of it?
+
+The fourth question may require information not present in the agent's own decision trace. A system's self-report of its reasons is evidence about its account of the decision, not conclusive proof of the causal process or the action's justification.
+
+### Important caution: intention and justification
+
+An action's lack of malicious intent does not establish that it was justified. Nor does an undesirable outcome establish that the original decision was malicious or irrational. Intention, available evidence, foreseeable consequences, authority, and applicable obligations are distinct dimensions of assessment.
+
+This does not settle questions of moral responsibility. It prevents one dimension from silently standing in for the others.
+
+### Relevance to the broader research
+
+The distinction may matter when an evolving computational organization:
+- reconstructs why a previous action was taken;
+- audits whether an action followed its operative goals or instructions;
+- evaluates whether an agent's reasons were supported by available evidence;
+- distinguishes an explanation from a defence;
+- revises a decision policy after discovering that its former reasoning was inadequate.
+
+There is a potential connection to the earlier assurance problem: a system may preserve a complete causal trace and still lack a justification for the action. Conversely, a decision may be justified by reasons that were not the actual causes of the agent's choice.
+
+This is an analytical connection, not yet a demonstrated unified theory.
+
+### What remains open
+
+- Can software agents meaningfully possess motivating reasons, or should the term be reserved for human/mental agency while software is described in terms of operative representations and decision variables?
+- How can a system distinguish a faithful account of its actual decision process from a post-hoc rationalization?
+- Can normative justification be evaluated independently of the agent that produced the action?
+- How should conflicts among goals, permissions, obligations, and consequences be represented without collapsing them into one utility score?
+- What evidence is needed to attribute a decision to a particular agent, model, policy, or organizational process?
+- When an agent's decision process changes, how can its historical reasons be reconstructed without projecting the new policy backwards?
+
+### Current assessment
+
+The basic distinction is established in philosophy and already has computational counterparts in normative agent reasoning and explainable AI. It is not a novel discovery for this project.
+
+The potentially useful research question is narrower:
+
+> How can a computational organization preserve and assess the distinction between the causes of an agent's action, the considerations that guided its decision, and the reasons that justify accepting the action—especially when the agent's decision process and governing norms can change?
+
+No claim is made that software agents have human-like intentions, that a decision trace reveals all causes, or that a formal normative model settles moral justification.
