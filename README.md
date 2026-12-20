@@ -18,12 +18,14 @@ This is a research question, not an established result. The project does not ass
 - Look for counterexamples and failure conditions.
 - Do not select a technology stack or build a prototype before the conceptual model warrants it.
 - Treat biological theories as sources of questions and distinctions, not as proof that software can be alive.
+- Do not promote a question raised in discussion into a research direction until independent examination supports it.
 
-## Current research
+## Research
 
 - [Milestone 003 — The mechanics of self-organization](research/003-mechanics-of-self-organization.md)
+- [Milestone 004 — The problem of self-reference](research/004-problem-of-self-reference.md)
 
-Earlier milestones have been explored in conversation and will be documented as their arguments are consolidated.
+Earlier milestones have been explored in conversation and will be documented only when their arguments are consolidated.
 
 ## What this project is not
 
@@ -31,4 +33,4 @@ At this stage, Living Systems is not a product specification, an agent framework
 
 ## Research status
 
-The central proposition remains unproven. The project is currently mapping relevant theories, clarifying terminology, and identifying the conditions any proposed system would have to satisfy.
+The central proposition remains unproven. Current work examines whether a system can change the mechanisms that constitute and regulate it without losing the conditions required for coherent operation. No implementation direction has been selected.
