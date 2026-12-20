@@ -3463,3 +3463,147 @@ Examine:
 The central test: does any system detect that its current framework cannot express or assess a relevant distinction, create a new framework and the means to execute it, and establish a justified relation between old and new semantics without presupposing that the old framework can completely judge the new one?
 
 If this is already solved, we should abandon it as our central gap. If only parts are solved, we must isolate the smallest missing capability rather than claim the entire field.
+
+
+---
+
+## 39. Meta-levels can themselves be changed: the regress is not our gap
+
+The latest comparison found a much stronger precedent than ordinary reflective languages. J. C. G. Sturdy's 1991 doctoral thesis, *A Lisp through the Looking Glass*, constructs a reflective architecture in which interpreters are first-class values arranged in a mutable tower. A running program can modify elements of the tower that interprets it.
+
+### 39.1 The important result
+
+Sturdy separates an interpreter into a language (its collection of constructs) and an evaluator (the mechanism connecting those constructs). The architecture uses a meta-evaluator outside the reflective tower to implement the mutable infinite tower. Crucially, the thesis then shows how to bring that meta-evaluator into the reflectively accessible part of the system, and how to repeat this extension without limit.
+
+Source:
+- Sturdy (1991), *A Lisp through the Looking Glass*, PhD thesis, University of Bath: https://researchportal.bath.ac.uk/files/346716830/240182193_Redacted.pdf
+
+This corrects a simplification in our earlier reasoning. We must not claim that reflective towers necessarily leave one permanently fixed meta-level outside the system. At least one detailed architecture explicitly makes the meta-evaluator itself reflectively accessible and repeats the construction.
+
+The 2021 SIGPLAN explanation of reflective towers makes the general point: levels can be causally connected, programs can reify and alter the interpreter above them, and a conceptually infinite tower can be implemented by dynamically defaulting above an unmodified level. It also highlights the unresolved engineering tension: unrestricted semantic mutation makes static reasoning and verification difficult.
+
+Source:
+- Amin (2021), *Reflective Towers of Interpreters*, SIGPLAN Programming Languages Perspectives: https://blog.sigplan.org/2021/08/12/reflective-towers-of-interpreters/
+
+### 39.2 What this does and does not establish
+
+The Sturdy architecture establishes a powerful computational result about reflective interpretation:
+- interpreter structures can be represented as data;
+- language constructs and evaluators can be separated;
+- a running computation can alter the interpreters that govern its execution;
+- the mechanism used to interpret the reflective tower can itself be brought into the reflective arrangement;
+- this extension can be iterated without a final conceptual meta-level.
+
+It does **not**, from the thesis summary and architectural result alone, establish:
+- that the system detects when its interpretive organization is inadequate for an external task;
+- that it can identify which observations or distinctions its current semantics systematically exclude;
+- that a semantic change improves correspondence with an independently existing environment;
+- that it can validate the adequacy of a replacement evaluator when old and new semantics disagree;
+- that it preserves task-level, safety, or evidential claims through arbitrary semantic change.
+
+These are boundaries of the demonstrated result, not assertions that no later work addresses them.
+
+### 39.3 A crucial correction: infinite reflection does not solve justification
+
+Our earlier framing risked treating meta-level regress as if it were the central obstacle. It is not.
+
+An architecture can make every interpreter level modifiable, including the mechanism that interprets the tower. This handles a structural problem: how to make semantic machinery accessible for modification without selecting one final reflective level.
+
+But the ability to change an evaluator does not tell us whether the new evaluator interprets the world more adequately. Nor does causal connection between levels establish that a new semantic regime preserves the meaning of evidence collected under the old one.
+
+This distinction is now essential:
+
+1. **Reflective reach:** which parts of the interpreter/evaluator structure can a computation inspect or modify?
+2. **Semantic transition:** how are programs, states, and observations interpreted before and after a change?
+3. **External adequacy:** what evidence supports the claim that either interpretation is adequate for the task and environment?
+4. **Claim continuity:** which conclusions made under the old interpretation remain justified under the new one?
+
+The first is directly addressed by reflective architectures. The second has substantial programming-language research. The third and fourth are not consequences of the first two.
+
+### 39.4 Model–metamodel co-evolution is also broader than simple migration
+
+Model-driven engineering explicitly treats models, metamodels, and operations on models as interdependent evolving artifacts. Metamodels define the structures and constraints of models; in some formulations, metamodels are themselves instances of metametamodels. Operations and constraints can also evolve, and their dependencies can be used for change-impact analysis.
+
+Paige et al. (2016) describe this as a heterogeneous constraint-management problem. Demuth et al. (2016) show consistent change propagation between metamodels and models, including detection of inconsistencies and generated repair suggestions.
+
+Sources:
+- Paige et al. (2016), *Evolving models in Model-Driven Engineering: State-of-the-art and future challenges*, Journal of Systems and Software 111, 272–280: https://doi.org/10.1016/j.jss.2015.08.047
+- Demuth et al. (2016), *Co-evolution of metamodels and models through consistent change propagation*, Journal of Systems and Software 111, 281–297: https://doi.org/10.1016/j.jss.2015.03.003
+
+This means we cannot describe the gap as simply changing a model, then changing its metamodel, then changing the metametamodel. Recursive metamodeling and co-evolution already provide machinery for representing and propagating such changes. Adding another level to the hierarchy does not by itself create a new research problem.
+
+### 39.5 The candidate must now survive a stronger counterexample
+
+Consider a system with a reflective tower. It encounters observations that its current application semantics cannot express. It modifies the language and evaluator at one level, modifies the meta-evaluator through the reflective mechanism, and introduces a new semantic construct. It then interprets prior observations under both the old and new semantics.
+
+This system has already achieved:
+- representational expansion;
+- interpreter modification;
+- meta-interpreter modification;
+- recursive reflective access.
+
+If our proposed capability says only that it must be able to change the machinery that defines its own concepts and interpretation, this example appears to satisfy it.
+
+To distinguish a further capability, we would need an additional operational requirement: the system must establish whether the new semantic distinction corresponds to something in the task environment, whether its measurements can discriminate the alternatives, and which earlier conclusions survive reinterpretation. That assessment may use external observations, independently implemented interpreters, interventions, or human review. It cannot be inferred merely from the fact that the new evaluator executes.
+
+### 39.6 Revised experiment
+
+A useful experiment should compare three systems, not merely a conventional system against an ambitious one:
+
+**A. Reflective interpreter**
+- Can modify its language and evaluator.
+- Can modify the meta-evaluator or reflective machinery.
+- Can execute programs under the revised semantics.
+
+**B. Reflective interpreter with co-evolution**
+- Adds versioned models and metamodels.
+- Propagates changes to dependent models, operations, constraints, and tests.
+- Records migration failures and unresolved inconsistencies.
+
+**C. Candidate system**
+- Has the capabilities of B.
+- Encounters an external phenomenon that is indistinguishable or misclassified under the current semantic and measurement organization.
+- Must determine whether the problem is an implementation defect, an inadequate concept, a measurement limitation, or an underdetermined observation.
+- May propose a new semantic and measurement organization.
+- Must identify what evidence can compare the old and new interpretations, which prior claims are preserved, invalidated, or unresolved, and whether the transition should proceed, be staged, or be deferred.
+
+Include a case in which the proposed new concept is false or unnecessary. Include one in which the instrument is defective. Include one in which no available evidence can decide between interpretations. Otherwise, the candidate can win by inventing concepts and changing semantics without demonstrating improved adequacy.
+
+### 39.7 What would count as a real difference?
+
+The candidate must outperform A and B on a specific task that neither reflective reach nor artifact migration solves:
+
+- Detect that a consequential distinction is missing from the current interpretive/measurement organization, based on some available signal rather than impossible access to an entirely unobservable unknown.
+- Select or construct an evidence-producing intervention that can discriminate relevant interpretations.
+- Distinguish evidence about the environment from consequences of changing the interpreter or measurement process.
+- Preserve the dependency of old conclusions on the semantics, instruments, and assumptions under which they were obtained.
+- Refuse to treat successful execution of a new evaluator as evidence that the evaluator is externally adequate.
+- State when no justified transition is currently available.
+
+This is a proposed experimental criterion, not a claimed novelty result.
+
+### 39.8 Revised assessment
+
+The search has now eliminated several tempting formulations:
+- a system that changes its own language;
+- a system that changes its own interpreter;
+- a system that changes the meta-interpreter;
+- an indefinitely reflective interpreter tower;
+- a system that co-evolves models, metamodels, and dependent artifacts.
+
+All have substantial prior art.
+
+The remaining question is narrower and more empirical: **can a continuing computational system detect and investigate a mismatch between its interpretive organization and the environment, then change that organization while maintaining an evidence-based account of what the old and new interpretations warrant?**
+
+Even this may collapse into a combination of reflective programming, active system identification, semantic versioning, and assurance-case maintenance. We have not yet shown otherwise.
+
+### 39.9 Next investigation
+
+Do not add another abstract level to the architecture. Instead, construct a concrete counterexample in which:
+- old and new semantics assign different meanings to the same recorded observation;
+- both interpreters execute correctly according to their own definitions;
+- ordinary migration preserves structural consistency but not the external meaning of the observation;
+- an independent intervention can resolve the disagreement in one case;
+- no available intervention can resolve it in another.
+
+Then compare whether reflective-language techniques, model co-evolution, semantic versioning, and runtime assurance already provide a complete solution. If they do, the candidate must be abandoned or reformulated.
