@@ -948,3 +948,104 @@ Not established by these results:
 - A general method that preserves all four dimensions—coverage, state, semantics, and trust—through arbitrary self-reorganization.
 
 The next step should not be to design a universal observer. It should be to examine the limits of these four dimensions separately, including cases where preserving continuity is impossible or where the correct result is an explicit uncertainty rather than a positive verdict.
+
+
+## 19. Counterexamples: when continuity cannot be inferred
+
+The four dimensions from Section 18—coverage, state, semantics, and trust—are useful only if they help identify concrete failure cases. The literature on incomplete runtime traces and evolving data semantics supplies several. These cases show why continuity cannot be inferred merely because a new monitor starts, a log remains available, or an attestation succeeds.
+
+### 19.1 An event that never reaches the observer
+
+Runtime-verification monitors commonly depend on event traces supplied by instrumentation, sensors, or communication channels. Taleb, Hallé, and Khoury survey causes of incomplete or imprecise traces, including incorrect instrumentation, imprecise measurements, sampling, access-control misconfiguration, event loss, and load shedding.
+
+Sources:
+- Taleb, Hallé & Khoury (2023), *Uncertainty in runtime verification: A survey*. Computer Science Review, 50, 100594. https://doi.org/10.1016/j.cosrev.2023.100594
+- Basin, Klaedtke & Zalinescu (2019), *Runtime Verification over Out-of-order Streams*. https://arxiv.org/abs/1909.11593
+
+A monitor can be perfectly correct relative to the events it receives and still reach an incorrect conclusion about the complete system if relevant events never arrive. For example, suppose a system changes a permission and the event is dropped before reaching the monitor. The monitor's record may show no permission change. That is not evidence that no change occurred.
+
+This is not solved simply by signing the events that do arrive. A signature can support the integrity and origin of a received record; it cannot establish that no unobserved event existed.
+
+### 19.2 The same observed trace can represent multiple possible histories
+
+When events are missing, delayed, reordered, or ambiguous, more than one complete execution may be consistent with the observed trace. The 2023 survey describes approaches that reason over possible completions and produce a third, non-conclusive verdict when some consistent traces satisfy a property and others violate it. Basin et al. similarly use three-valued semantics for distributed streams with delayed, reordered, or lost messages.
+
+The important distinction is:
+- **True:** all complete traces consistent with the observations satisfy the property.
+- **False:** all such traces violate it.
+- **Unknown:** some consistent traces satisfy it and others violate it.
+
+The third outcome is not a weak form of success. It is a precise statement that the available observations do not determine the answer.
+
+This has direct consequences for organizational change. If the old observer and new observer disagree, or if a transition contains a period of missing events, the system may be unable to establish whether a required property held continuously. A responsible account must preserve that uncertainty rather than silently treating the gap as compliant.
+
+### 19.3 A monitor can be correct and still be unable to verify the property of interest
+
+Runtime verification evaluates observed executions against specified properties. It does not automatically prove all possible future behaviour or every property of the system. The survey distinguishes runtime monitoring from model checking and theorem proving, noting that a monitor's conclusions are confined to the observed execution.
+
+This creates a scope problem. A monitor may faithfully establish that a particular sequence of recorded operations occurred, while lacking access to the external consequence that matters. A record that a command was issued is not necessarily evidence that a remote system committed the requested change. A record that a component accepted a new configuration is not necessarily evidence that the entire organization now operates under that configuration.
+
+The property being claimed must therefore be matched to the level of observation. Evidence about a local event cannot automatically support a claim about a distributed or external outcome.
+
+### 19.4 Structural compatibility does not guarantee semantic continuity
+
+Schema evolution can preserve the shape of data while changing what the data means. A field can retain its name and type while its unit, category definition, or interpretation changes. A consumer may continue parsing the record successfully while drawing a different conclusion from it.
+
+Recent work on semantic evolution in databases explicitly distinguishes changes in data structure from changes in what data represents. It studies long-term datasets in which categories and groupings change over time and proposes methods to retain semantic-version information for historical querying.
+
+Source:
+- Nepomuceno & Braghetto (2026), *Managing semantic evolution in databases: From theory to implementation*. Future Generation Computer Systems, 177, 108257. https://doi.org/10.1016/j.future.2025.108257
+
+For a changing observer, this means a successful schema migration is insufficient evidence that old and new records remain semantically comparable. If a metric changes from measuring attempted operations to measuring completed operations, the same numeric value no longer supports the same claim. If an event category is split into more precise categories, old records may not contain enough information to reconstruct the new distinctions.
+
+A translation may be possible, but it may also be lossy. The system should record which transformations are exact, which rely on assumptions, and which cannot be performed.
+
+### 19.5 Attestation can be fresh and authentic without proving the desired semantic claim
+
+The RATS architecture distinguishes evidence, appraisal, and the relying party's decision. It also treats freshness as an explicit concern: evidence may become stale as the attester's state or appraisal policies change, and there can be a race between producing evidence and using it.
+
+Source:
+- Birkholz et al. (2023), RFC 9334, *Remote ATtestation procedureS (RATS) Architecture*. https://www.rfc-editor.org/rfc/rfc9334.html
+
+Attestation can support claims about a measured configuration or environment. But the meaning of a claim depends on what was measured, how it was measured, which reference values and appraisal policies were used, and whether the evidence is fresh enough for the decision. An authentic measurement of the wrong component, or a correctly measured configuration that does not cover the relevant operation, does not establish the desired property.
+
+This reveals a distinction between **measurement integrity** and **claim adequacy**. The first concerns whether the evidence was protected and came from the expected measurement path. The second concerns whether that evidence actually supports the conclusion being drawn.
+
+### 19.6 Four counterexamples against easy continuity claims
+
+The following cases are deliberately simple. Each defeats a different shortcut:
+
+| Shortcut claim | Counterexample | What remains unknown |
+|---|---|---|
+| “The logs are intact, so the history is complete.” | An event was never captured or was dropped before storage. | Whether the missing event occurred. |
+| “The new monitor passed the old tests.” | The tests do not cover a newly introduced event class or organizational behaviour. | Whether the new monitor covers the changed system. |
+| “The new schema is backward compatible.” | A field retains its type but changes its meaning or unit. | Whether old and new values support the same inference. |
+| “The observer is attested.” | Its identity and integrity are measured, but its configuration omits the relevant event source. | Whether the observation scope is adequate. |
+
+These are not exotic edge cases. They arise from known limitations in runtime verification, distributed event collection, semantic data evolution, and attestation architecture.
+
+### 19.7 What can be claimed after a transition?
+
+The evidence suggests that a transition should not receive one undifferentiated label such as “verified.” Different claims require different evidence:
+
+- **Transition executed:** the new mechanism was installed or activated.
+- **State transferred:** identified monitor state and obligations were carried forward.
+- **Schema translated:** a defined mapping was applied to prior records.
+- **Coverage compared:** the old and new observation scopes were related over a specified interval.
+- **Integrity appraised:** the relevant components and evidence paths met a stated appraisal policy.
+- **Property preserved:** a specified property was established over the relevant execution, subject to stated assumptions.
+- **Continuity unknown:** the available evidence cannot establish whether the property held across some interval or semantic change.
+
+A system may establish some of these and not others. It should not turn evidence for one into an unsupported claim about all.
+
+### 19.8 Revised finding
+
+The main difficulty is no longer simply how to preserve a record across observer replacement. It is how to preserve the *scope and meaning of claims* made from that record.
+
+A record can survive while its coverage is incomplete. A monitor can preserve state while the property being monitored changes. A schema can remain compatible while semantics drift. An attestation can be authentic while the measured claim is inadequate.
+
+The more precise research question becomes:
+
+> When a computational system changes the mechanisms through which it observes and evaluates itself, how can it preserve not just historical records, but the validity, scope, and limits of the claims that can be made from those records?
+
+This question may ultimately require different mechanisms for different claims. The research should not assume that one universal continuity proof exists.
