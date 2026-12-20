@@ -1166,3 +1166,133 @@ A more defensible question is:
 This question is narrower than universal self-knowledge. It concerns the limits of justified claims under changing computational organization.
 
 The next investigation should examine whether a system can maintain explicit uncertainty and provenance of assumptions across model replacement, and whether it can decide when to acquire new independent evidence before making an irreversible organizational change.
+
+
+---
+
+## 21. Uncertainty across model change: what survives when the framework changes?
+
+The previous section established that some historical distinctions cannot be recovered from surviving evidence. The next question is whether a system can preserve the *status and grounds* of its uncertain claims when the model used to interpret them is replaced.
+
+This is not merely a question of storing confidence scores. A confidence value without its model, assumptions, evidence boundary, and interpretation may not retain the same meaning after a transition.
+
+### 21.1 Formal knowledge is relative to distinguishable possibilities
+
+Epistemic logic provides a precise, non-anthropomorphic way to express one relevant idea. In possible-world semantics, a proposition counts as known by an agent when it is true in every world that remains compatible with that agent's information. The set of compatible worlds—and the relation that says which worlds the agent can distinguish—are part of the model.
+
+This has a direct consequence for self-reorganization: changing the model of possible states or changing the observation relation can change what the system formally counts as known, even when no new external evidence has arrived.
+
+For example, imagine a monitor that previously treated two execution histories as possible: a remote operation completed, or it did not. A replacement monitor silently assumes that a missing acknowledgement means failure. Its model now excludes the completion history. It may report a definite conclusion, but the certainty came from changing the model, not from learning what happened.
+
+This is not necessarily wrong: models must sometimes be refined. The problem is failing to distinguish evidence that eliminated an alternative from a revised assumption that simply excluded it.
+
+Sources:
+- Stanford Encyclopedia of Philosophy, “Epistemic Logic” (2019; revised 2023), especially the possible-world and indistinguishability semantics: https://plato.stanford.edu/entries/logic-epistemic/
+- Fagin, Halpern, Moses & Vardi (1995), *Reasoning About Knowledge*.
+
+### 21.2 Belief revision formalizes change, but does not by itself preserve justification
+
+AGM belief revision (Alchourrón, Gärdenfors & Makinson, 1985) studies how a belief set can be changed when new information conflicts with existing commitments. Its formal postulates address matters such as consistency, incorporation of new information, and retaining as much of the previous set as the revision rules permit.
+
+This is useful precedent: changing an internal model need not be an ad hoc operation. But the basic belief-set representation is not, by itself, a complete account of why each proposition was accepted, what evidence supported it, or whether that evidence remains valid after a change in observation architecture.
+
+A critique by Pollock and Gillies argues that belief revision cannot be adequately understood from belief sets and logical relations alone; the arguments supporting beliefs and their defeasibility also matter. This is a relevant warning, not a settled refutation of all AGM-based approaches.
+
+Sources:
+- Alchourrón, Gärdenfors & Makinson (1985), “On the Logic of Theory Change,” *Journal of Symbolic Logic*, 50(2), 510–530.
+- Rott (2008), “Belief Revision,” Cambridge University Press: https://doi.org/10.1017/CBO9780511814273.027
+- Pollock & Gillies, “Belief Revision and Epistemology”: https://johnpollock.us/ftp/PAPERS/Belief-Revision.pdf
+
+The relevant distinction for this project is between:
+- changing a conclusion because new evidence arrived;
+- changing a conclusion because an assumption was withdrawn or replaced;
+- changing the model so that a previously possible explanation is no longer represented;
+- changing the inference procedure that determines what follows from the same evidence.
+
+These are different transitions. A system that records only the final revised conclusion loses the reason for the revision.
+
+### 21.3 Probability is not a universal cure for underdetermination
+
+A probability distribution can represent uncertainty over alternatives, but the distribution itself depends on a model and assumptions. It can make uncertainty explicit without making those assumptions true.
+
+There is also a technical warning: in standard Bayesian probability revision, full belief—assigning probability one to a proposition—can be irreversible under ordinary conditionalization. Hansson (2023) discusses this mismatch between standard Bayesian revision and belief-change theories that allow full beliefs to be retracted. This does not invalidate Bayesian methods; it shows that the treatment of certainty and revision depends on the formalism.
+
+A system that replaces one probability model with another therefore faces at least three separate questions:
+1. Which observations changed?
+2. Which assumptions or model structure changed?
+3. Which probability assignments changed, and why?
+
+A new model may be better, but a higher confidence value is not evidence of that by itself.
+
+Source:
+- Hansson (2023), “A Basis for AGM Revision in Bayesian Probability Revision,” *Journal of Philosophical Logic*: https://doi.org/10.1007/s10992-023-09716-5
+
+### 21.4 The value of additional evidence depends on the decision model
+
+Value-of-information analysis offers a formal way to ask whether acquiring information is worth its cost. It compares decisions made with current information against decisions that could be made after additional information arrives. The value depends on whether the information could change the decision, the consequences of the alternatives, and the cost—including delay—of acquiring it.
+
+This is relevant before irreversible organizational changes. A system might postpone replacing a critical evaluator, acquire an independent measurement, or test a proposed architecture in parallel.
+
+But standard value-of-information calculations assume a sufficiently specified decision problem: possible states, actions, consequences or utilities, and a probability model. If the system is also changing its objectives, available actions, or probability model, the calculation's own foundations may be unstable.
+
+Robust decision methods can reason across sets of possible states or models rather than one probability distribution. They still require a defined set of models and a criterion for comparing outcomes. They do not remove the need to justify those choices.
+
+Sources:
+- Institute of Medicine (2013), *Environmental Decisions in the Face of Uncertainty*, Chapter 5: https://www.nationalacademies.org/read/12568/chapter/7
+- “Relatively robust decisions” (2022), *Theory and Decision*: https://doi.org/10.1007/s11238-022-09866-z
+
+### 21.5 Counterexamples and failure modes
+
+Several cases prevent a simplistic solution:
+
+- **Confidence without provenance:** a replacement model imports a confidence score but not the evidence, assumptions, or calibration context that gave it meaning.
+- **Assumption disguised as observation:** a new model rules out an inconvenient history by construction, then reports greater certainty without acquiring evidence.
+- **Correlated independent channels:** two observers agree because they share the same upstream sensor, parser, clock, or omitted event class. Agreement is not necessarily independent confirmation.
+- **Model-class blindness:** a system tracks uncertainty among models it represents but cannot account for an explanation outside that model class.
+- **Stale probability assignments:** a previously calibrated distribution is carried into an environment whose data-generating process has changed.
+- **Decision criteria drift:** the system calculates the value of information using a utility or objective function that is itself about to be replaced.
+- **Delay has consequences:** waiting for more evidence can itself cause loss, so “always gather more evidence before irreversible change” is not a viable general rule.
+
+These are not edge cases that a single confidence field can resolve. They concern the relation between evidence, assumptions, model scope, decision criteria, and the costs of acting or waiting.
+
+### 21.6 A more exact set of distinctions
+
+The investigation suggests that uncertainty should not be treated as one undifferentiated quantity. At minimum, the following sources should be kept analytically separate:
+
+- **Observation uncertainty:** the event or state was not fully observed.
+- **Historical underdetermination:** multiple histories remain compatible with surviving records.
+- **Model uncertainty:** multiple explanatory models remain plausible.
+- **Assumption dependence:** a conclusion follows only if specified assumptions hold.
+- **Inference uncertainty:** the available method cannot determine a result from the inputs it has.
+- **Decision uncertainty:** the consequences or ranking of available actions remain unsettled.
+- **Scope uncertainty:** the system does not know whether its model includes the relevant possibilities.
+
+This is a research distinction, not a proposed data schema. The categories may overlap, and the list may be incomplete.
+
+### 21.7 What is established and what remains open
+
+Established in the literature examined:
+- Epistemic logic models knowledge relative to information and distinguishability among possible states.
+- Formal belief-revision theories provide structured ways to revise commitments when information changes.
+- Basic belief-set representations do not automatically preserve the evidential arguments behind each commitment.
+- Probability and value-of-information methods are conditional on modelling choices, assumptions, and decision criteria.
+- Robust decision methods can consider multiple possible models, but still require a defined model set and comparison criterion.
+
+Not established:
+- That a computational system can preserve the meaning of uncertainty across arbitrary model or monitor replacement.
+- That it can reliably distinguish newly acquired evidence from a change in its assumptions.
+- That it can identify relevant possibilities omitted by its current model.
+- That it can determine when more evidence is worth the cost of delay while its own decision criteria are changing.
+- That a general uncertainty representation can remain semantically stable through organizational reconstruction.
+
+### 21.8 Revised research question
+
+The earlier question asked whether a system can preserve the distinction between supported, assumption-dependent, and unrecoverable claims.
+
+The investigation now sharpens it:
+
+> Can a computational system preserve the evidential and assumptive grounds of its claims across changes to the models and mechanisms that produce those claims—and can it recognize when a proposed organizational change would invalidate the basis on which that change is being evaluated?
+
+This is not a proposal to make systems “believe” in the human sense. The formal literature uses knowledge and belief as technical terms with explicit semantics. The project need not attribute human mental states to computational systems.
+
+The next investigation should test a harder boundary: whether an evaluator can be meaningfully independent of the system whose changes it judges, especially when both share infrastructure, data, assumptions, or an evolving environment. It should also examine whether external evaluation merely relocates the trust problem rather than solving it.
