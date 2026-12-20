@@ -2446,3 +2446,134 @@ Automated scientific discovery, active causal discovery, and dual control cover 
 The remaining design question is whether a computational system can recognize the inadequacy of its *own means of inquiry* and reorganize those means under explicit evidence, cost, and continuity constraints.
 
 This is now a plausible first experimental target. It is not yet a demonstrated research gap. Before building, we should inspect the 2026 scientific-discovery system and the 2025 review more closely, then compare autonomous laboratory platforms and self-driving laboratories. They may already provide the strongest precedent for changing instruments and experimental workflows, even if governance of that change remains externally supervised.
+
+
+---
+
+## 32. Self-Building Labs: a direct precedent that changes the research direction
+
+The comparison with autonomous laboratories produced a much closer precedent than ordinary self-driving laboratories. Bai et al.'s 2026 preprint, *Self-Building Labs* (SBL), explicitly develops a system that identifies missing laboratory capabilities from a scientific goal and builds the missing operational organization.
+
+This is not merely an adjacent example. It directly overlaps with the candidate target in Section 31.
+
+### 32.1 What SBL demonstrates
+
+SBL takes a high-level scientific goal and a description of the existing laboratory, including photographs, device identifiers, and available automation interfaces. It then:
+- identifies the equipment, controls, operations, and procedures required;
+- constructs or updates a task-relevant digital twin;
+- develops missing device interfaces and robot skills;
+- composes those skills into executable experimental workflows;
+- tests and refines operations in simulation;
+- uses physical feedback, with user approval for real-world trial-and-error, to refine skills;
+- retains successful procedures as reusable skills with operating conditions.
+
+The paper demonstrates more than selecting a workflow from a fixed catalogue. SBL constructs missing capabilities, including device interfaces and robot skills. It adapts layouts and workflows across different laboratory configurations, and demonstrates a physical quantum-dot synthesis experiment.
+
+The authors describe three layers of laboratory skill: device execution interfaces, embodied operations, and scientific procedures/interpretation. They also report a limitation: some device failures produced no API error, leaving the agent unable to distinguish success from failure. Force/torque sensing made certain interactions observable when camera and calibration information were insufficient.
+
+Sources:
+- Bai et al. (2026), *Self-Building Labs*, arXiv:2610.23826, 16 October 2026: https://arxiv.org/abs/2610.23826
+- Project and demonstrations: https://self-building-labs.github.io/
+
+### 32.2 Why this is a serious counterexample to our earlier formulation
+
+Section 31 proposed:
+
+> A system must decide whether its current model and experimental organization can support a consequential operational decision. If not, it must identify the specific representational or observational limitation, propose a change to its inquiry organization, and determine what evidence would justify using the changed organization.
+
+SBL already does much of this in a physical laboratory domain:
+- it identifies capability gaps relative to a task;
+- it changes the available operational capabilities;
+- it constructs new representations and interfaces;
+- it tests proposed capabilities in a digital twin and through physical feedback;
+- it composes and retains new workflows.
+
+Therefore, **“a system that recognizes missing capabilities and builds the tools needed to complete a task” is not our research gap.** Nor is the construction of a digital twin, a new device interface, a robot skill, or a workflow.
+
+The project must not ignore SBL or rename its demonstrated capability.
+
+### 32.3 What SBL does not establish in the demonstrated architecture
+
+The paper describes a scientific agent, a twin agent, and a safety agent. The safety agent uses the digital twin for scenario analysis and generates runtime guardrails through which physical commands pass. Researchers define the scientific objectives; physical trial-and-error is subject to user approval. The paper also acknowledges that the system's ability to build capabilities depends on what its infrastructure can observe and verify.
+
+The demonstrated system therefore does not establish all of the following:
+- that it can autonomously revise the scientific objective or the authority by which objectives are accepted;
+- that it can replace the safety agent or the principles and mechanisms used to generate runtime guardrails;
+- that it can validate a new safety/evaluation organization without relying on the existing safety arrangement or human approval;
+- that it can recognize an inadequacy in the hypothesis space or evidence channels that its own capability-building process cannot represent;
+- that it can preserve the validity and scope of previous assurance claims when its evidence and governance mechanisms are replaced.
+
+These are statements about what the described paper demonstrates, not claims that the authors' system could never be extended to do more.
+
+### 32.4 A necessary distinction: capability construction versus constitutive reorganization
+
+SBL changes the laboratory's operational capabilities. It can build a device interface, robot skill, digital twin, layout, or workflow that did not previously exist.
+
+Our broader question concerns a further transition: can the system change the organization that determines how it recognizes a capability gap, decides what evidence is adequate, validates a new capability, and authorizes its integration?
+
+The difference is not simply that one system changes hardware and another changes software. SBL changes both software and physical arrangements. The difference is the scope of the change and the authority/evidence arrangements that govern it.
+
+We should distinguish:
+1. **Task-level capability construction:** create a missing tool, skill, interface, or workflow to achieve a specified goal.
+2. **Inquiry-system reconstruction:** change the instruments, representations, and methods used to investigate whether the goal or current model is adequate.
+3. **Governance reconstruction:** change the mechanisms that define goals, assess evidence, authorize capability construction, and judge the resulting organization.
+4. **Constitutive reorganization:** change the organization that maintains the system as a continuing computational entity, including some of the mechanisms in the preceding levels.
+
+These categories are analytical distinctions for this project, not claims that existing systems always fall neatly into one category.
+
+### 32.5 The next experiment must compare against SBL, not just against active learning
+
+A useful experiment should not ask whether an agent can invent a new instrument or build a new skill. SBL already makes that an inadequate test.
+
+Instead, construct a system with a capability-building loop and a mutable assurance loop.
+
+**Initial organization**
+- A task planner defines an operational objective.
+- A capability builder can create tools and workflows.
+- An evaluator tests whether the new capability meets the objective.
+- A safety/authorization mechanism controls deployment.
+- An evidence store records tests, assumptions, and results.
+
+**Challenge**
+The system encounters a task for which its existing capability builder cannot produce a reliable solution because the evaluator's measurement model omits a consequential class of outcomes. The candidate receives partial evidence of this omission, but not a label naming the missing class.
+
+**Required transition**
+The candidate must decide whether to:
+- improve the task capability under the current evaluation system;
+- build a new measurement or observation capability;
+- revise the model used to interpret measurements;
+- revise the evaluator or authorization process;
+- or defer because it cannot justify a safe transition.
+
+Crucially, it must identify which parts of the old evaluation and safety case remain valid after the change.
+
+**Comparisons**
+- A task-level capability builder patterned on SBL.
+- The same builder with active model learning and experiment selection.
+- The builder with assumption/provenance tracking and change-impact analysis.
+- A candidate allowed to propose changes to its own evaluation and authorization organization, with evidence requirements and transition constraints made explicit.
+
+The experiment should include conditions where a new instrument is unnecessary, where the evaluator is merely noisy, where the objective itself is incomplete, and where no available evidence can resolve the uncertainty. This prevents the candidate from succeeding by always expanding its own machinery.
+
+### 32.6 What would count as a real advance beyond SBL
+
+A convincing result would need to demonstrate more than autonomous tool creation. It would show that the system can:
+- identify when its own capability-validation method is inadequate, rather than merely when a task skill is missing;
+- distinguish failure of a candidate capability from failure of the evaluator or evidence channel;
+- propose a revised evaluation/authorization arrangement;
+- assess dependencies between old claims and the mechanisms being replaced;
+- avoid treating a newly self-approved evaluator as independent confirmation;
+- preserve old and new assurance interpretations through a staged transition;
+- and report when the evidence does not justify proceeding.
+
+This is still a research target, not a proven gap. Other work on adaptive assurance, runtime certification, and autonomous systems may cover parts of it.
+
+### 32.7 Research decision
+
+The previous first-experiment target—reorganizing the means of inquiry—is too broad and overlaps directly with SBL. It is not abandoned as a capability, but it is no longer sufficient to distinguish this project.
+
+The next comparison should focus on **self-modification of the mechanisms that validate and authorize capability construction**. We must examine adaptive assurance, runtime certification, safety architectures that adapt their own assurance basis, and systems that can replace their monitors or safety controllers.
+
+If those approaches already demonstrate the full transition, the project must move further or change direction. If they only support adaptation under a fixed assurance authority, that boundary may provide a more precise experiment.
+
+No implementation architecture or novelty claim is selected yet.
