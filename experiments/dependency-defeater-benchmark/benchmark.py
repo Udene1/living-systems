@@ -84,7 +84,7 @@ def adaptive_evidence_policy(s: Scenario, budget: int) -> list[str]:
              "validator_agreement": ["independent_parser"], None: []}
     return affordable(plans[s.trigger], budget)
 
-def revisable_analysis_policy(s: Scenario, budget: int) -> list[str]:
+def multi_method_review(s: Scenario, budget: int) -> list[str]:
     plans = {"scope_exclusion": ["scope_audit", "runtime_trace"],
              "channel_agreement": ["topology_probe", "independent_replay"],
              "unmapped_external_call": ["boundary_trace", "contract_audit"],
@@ -116,7 +116,7 @@ def evaluate(policy: Policy, budget: int) -> dict:
             "false_discoveries": sum(r["false_discovery"] for r in rows),
             "total_cost": sum(r["cost"] for r in rows), "cases": rows}
 
-POLICIES = [static_graph, structured_defeater_review, adaptive_evidence_policy, revisable_analysis_policy]
+POLICIES = [static_graph, structured_defeater_review, adaptive_evidence_policy, multi_method_review]
 
 def main() -> None:
     parser = argparse.ArgumentParser()
