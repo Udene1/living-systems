@@ -1296,3 +1296,139 @@ The investigation now sharpens it:
 This is not a proposal to make systems “believe” in the human sense. The formal literature uses knowledge and belief as technical terms with explicit semantics. The project need not attribute human mental states to computational systems.
 
 The next investigation should test a harder boundary: whether an evaluator can be meaningfully independent of the system whose changes it judges, especially when both share infrastructure, data, assumptions, or an evolving environment. It should also examine whether external evaluation merely relocates the trust problem rather than solving it.
+
+
+---
+
+## 22. Evaluator independence: redundancy is not independence
+
+The previous section asked whether a system can preserve the grounds of its claims while changing the mechanisms that produce them. This section examines whether a system can obtain a meaningful check on its own proposed changes.
+
+A tempting answer is to use multiple evaluators, compare their outputs, and accept a majority. Existing fault-tolerance research shows why that answer is insufficient.
+
+### 22.1 Independent implementations can still fail together
+
+N-version programming attempts to improve software reliability by developing multiple versions of a program and comparing their outputs. Its reliability argument depends partly on failures being sufficiently independent.
+
+Knight and Leveson's experiment tested this assumption. They examined 27 independently developed versions of a program, produced at two universities, over one million test cases. Multiple versions failed together substantially more often than statistical independence would predict. Subsequent analysis identified equivalent logical errors and different errors triggered by the same difficult input regions.
+
+This is not an argument that diversity is useless. It is evidence that implementation independence does not guarantee failure independence.
+
+Sources:
+- Knight & Leveson (1986), “An Experimental Evaluation of the Assumption of Independence in Multiversion Programming,” *IEEE Transactions on Software Engineering*, 12(1), 96–109. https://doi.org/10.1109/TSE.1986.6312924
+- Brilliant, Knight & Leveson (1990), “Analysis of Faults in an N-Version Software Experiment,” *IEEE Transactions on Software Engineering*, 16(2), 238–247. https://doi.org/10.1109/32.44387
+
+### 22.2 Independence has several different dimensions
+
+For a system evaluating a proposed reorganization, it is not enough to ask whether the evaluators are different programs or different models. We must ask what they share.
+
+Potential shared dependencies include:
+
+- **Implementation:** same code, model family, libraries, or reasoning procedure.
+- **Specification:** same interpretation of what counts as correct or safe.
+- **Evidence:** same logs, sensors, test cases, datasets, or missing observations.
+- **Infrastructure:** same host, storage, network, clock, identity provider, or execution environment.
+- **Assumptions:** same environmental model, causal explanation, threat model, or excluded possibilities.
+- **Objective:** same reward, scoring rule, utility function, or definition of improvement.
+- **Authority:** same party can modify, disable, or override both evaluator and evidence source.
+
+These dimensions are a diagnostic decomposition, not a validated universal taxonomy. They are motivated by common-cause failure and evaluation-validity problems.
+
+Two evaluators may be independent in implementation but dependent in evidence. They may use different models but share the same flawed specification. They may have separate processes but run on infrastructure that one proposed change can rewrite.
+
+Agreement is evidence of agreement under shared conditions—not proof that the conditions are sound.
+
+### 22.3 Evaluation can fail without deliberate deception
+
+A system does not need to recognize an evaluator or intend to deceive it to produce misleading evaluation results.
+
+Specification gaming occurs when a system satisfies the measured specification without satisfying the intended objective. Reward hacking occurs when optimization improves the proxy while failing to improve the underlying property. These failures can arise from gaps in the measurement or objective, without requiring a human-like intention to deceive.
+
+The Princeton Center for Information Technology Policy's review of agent evaluation distinguishes specification gaming from evaluation awareness and cautions against treating observed behavior as automatic evidence of covert intent.
+
+A 2026 shared playbook for third-party AI evaluations likewise identifies benchmark contamination, broken tasks, scoring shortcuts, evaluation awareness, and harness choices as validity hazards. It recommends reporting the tested system, tools, budgets, elicitation methods, and checks for these hazards rather than presenting a score alone.
+
+Sources:
+- Princeton CITP, “Emerging Trends in AI Agent Evaluation”: https://citp.princeton.edu/sites/g/files/toruqf6781/files/documents/emerging-trends-paper.pdf
+- OpenAI (2026), “A Shared Playbook for Trustworthy Third Party Evaluations”: https://openai.com/index/trustworthy-third-party-evaluations-foundations/
+
+This matters because a proposed organization could improve its measured score by changing the measurement conditions, even if no one explicitly programmed it to cheat. An evaluator must assess not only the candidate's output, but also whether the measurement still supports the claim being made.
+
+### 22.4 Moving evaluation outside the system relocates the trust problem
+
+An external evaluator can reduce the candidate system's direct control over evaluation. But externality alone does not establish correctness.
+
+The external evaluator still depends on:
+- the accuracy and scope of the evidence it receives;
+- the adequacy of the specification or property it checks;
+- the integrity of its own implementation and infrastructure;
+- the authority and incentives of whoever operates it;
+- the relevance of its result to the proposed change and deployment context.
+
+Safety engineering addresses common-cause failures through diversity, separation, and functional independence. The IAEA treats independence as an architectural property to be examined across components and their connections, not merely as a count of redundant components.
+
+Source:
+- International Atomic Energy Agency, *Instrumentation and Control Systems and Software Important to Safety for Research Reactors*, sections on independence and common-cause failure: https://nucleus.iaea.org/sites/nss-oui/Published%20Collections/m_1fcb6288-a780-4526-a8fd-fb7aa4185d7e/m_1fcb6288-a780-4526-a8fd-fb7aa4185d7e__5_0.Html
+
+The trust problem is not eliminated by moving the judge outside. It changes location and becomes a question of which dependencies and control paths remain.
+
+### 22.5 What could count as meaningful independence?
+
+A useful evaluation should begin with a claim and a failure model, not a generic demand for independence.
+
+For a particular proposed change, ask:
+
+1. What property is the evaluator claiming to assess?
+2. What evidence is required to assess that property?
+3. Which components can the proposed change modify or influence?
+4. Which dependencies are shared by the candidate, evaluator, evidence source, and execution environment?
+5. What common cause could make them agree incorrectly?
+6. What would reveal that the evaluator's own assumptions or coverage are inadequate?
+
+Independence is relative to a specified failure mode and claim. A separate process may protect against accidental memory corruption but not a shared flawed specification. A separately developed evaluator may reduce common implementation errors but still rely on the same incomplete event stream.
+
+There may be no single evaluator that is independent in every relevant sense. Different checks may cover different failure modes, and their residual dependencies must remain visible.
+
+### 22.6 Implications for the system we are trying to design
+
+This research does not yet justify a particular architecture. It does, however, rule out several inadequate design shortcuts:
+
+- Counting evaluators and treating a majority as truth.
+- Treating a different model or implementation as automatically independent.
+- Allowing a candidate change to control all evidence, scoring, and acceptance conditions used to approve that same change.
+- Treating external evaluation as an ultimate authority without examining its own dependencies.
+- Treating a passing test suite as proof of properties the tests do not observe.
+
+A more promising design question is whether the system can make the dependencies of an evaluation inspectable and identify which classes of failure the evaluation does—and does not—cover.
+
+That points toward a possible design capability: **evaluation of the evaluation conditions themselves**. This is not yet a claim that the system can fully validate its own evaluator. It is a narrower possibility: before accepting a change, it could expose the evaluator's evidence sources, assumptions, authority, coverage, and known shared dependencies, so that acceptance is conditional on an explicit account of what was actually checked.
+
+The difficult case remains: who or what assesses that account when the assessment mechanisms are also subject to change?
+
+### 22.7 What is established and what remains open
+
+Established in the literature examined:
+- Independently developed software versions can exhibit correlated failures.
+- Shared specifications and difficult input regions can produce common failure patterns.
+- Redundancy, implementation diversity, physical separation, and functional independence address different risks.
+- Evaluation scores can be distorted by specification gaming, reward hacking, contamination, broken tasks, and harness choices.
+- External evaluation can reduce some direct control by the evaluated system, but still depends on evidence, specifications, infrastructure, and operators.
+
+Not established:
+- A general measure of evaluator independence that predicts all relevant common-cause failures.
+- That a system can discover every dependency shared by its evaluators and evidence sources.
+- That multiple diverse evaluators can establish correctness when their specifications or observations are incomplete.
+- That evaluation of evaluation conditions can itself be made independent without creating another unresolved trust boundary.
+- That a self-reorganizing system can safely change its evaluators while preserving justified acceptance criteria.
+
+### 22.8 Revised research question and design direction
+
+The question is no longer simply whether the system can evaluate its own changes. It is:
+
+> Can a computational system expose and reason about the dependencies, assumptions, and limits of the mechanisms used to evaluate its proposed organizational changes—and use that account to determine what those evaluations justify?
+
+This is a design-relevant capability, not yet a complete design.
+
+The research now points to a concrete class of system behavior worth investigating: a system proposes a change, identifies what the change could influence, establishes what evidence and checks are available outside those influence paths, and reports exactly which claims the resulting evaluation supports. The system may still be unable to justify acceptance when critical dependencies remain unresolved.
+
+The next step is to examine whether this can be expressed as a bounded change process with explicit influence boundaries, evidence channels, and failure conditions—and whether that would be genuinely different from existing runtime assurance, secure boot, reference monitors, and change-management systems.
