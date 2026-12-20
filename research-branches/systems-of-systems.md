@@ -618,3 +618,54 @@ The potentially useful research question is narrower:
 > How can a computational organization preserve and assess the distinction between the causes of an agent's action, the considerations that guided its decision, and the reasons that justify accepting the action—especially when the agent's decision process and governing norms can change?
 
 No claim is made that software agents have human-like intentions, that a decision trace reveals all causes, or that a formal normative model settles moral justification.
+
+
+### Temporal evaluation: when later rules judge earlier actions
+
+A further complication must be accounted for within the existing question about reasons, justification, and changing norms. It is not a new research direction.
+
+An agent may have acted under the rules then in force. After the organization changes its rules, it may assess the same action differently. This requires separating at least three temporal questions:
+
+1. **What norm governed the action when it occurred?**
+2. **What does the organization currently think about the action, using its present norms and knowledge?**
+3. **Does the later assessment claim that the old norm was changed, or that the old norm was misunderstood and the action was already impermissible?**
+
+These are not equivalent. A later rule can make an action unacceptable going forward without necessarily making the earlier action a violation at the time. But new evidence or a changed interpretation may also lead an organization to conclude that an earlier action violated a rule that was already applicable.
+
+#### Existing computational precedent
+
+Huang et al. (IJCAI 2016), *Normative Multiagent Systems: The Dynamic Generalization*, explicitly model normative systems whose applicable norms can vary with system state and circumstances. The paper identifies static normative systems as too restrictive for settings in which norms differ across conditions, and studies norm synthesis and norm recognition in a dynamic model.
+
+Source: https://ijcai.org/proceedings/2016/163
+
+Dell'Anna et al. (IJCAI 2023), *Data-Driven Revision of Conditional Norms in Multi-Agent Systems*, use execution traces to synthesize and revise conditional prohibitions when objectives and operating contexts change. Their evaluation uses an urban-traffic simulator. This demonstrates that execution history can be used to revise norms; it does not by itself settle how historical actions should be judged under old versus new norms.
+
+Source: https://www.ijcai.org/proceedings/2023/773
+
+The legal doctrine of intertemporal law offers a useful comparison, but not a ready-made computational solution. Wheatley (2021), *Revisiting the Doctrine of Intertemporal Law*, examines the tension between assessing an act under the law contemporary with it and accounting for changes in law over time. The doctrine distinguishes the temporal applicability of norms from the question of how later evidence may affect what can be known about the law that applied at an earlier date. The doctrine is contested in its details and must not be imported wholesale into software governance.
+
+Source: https://doi.org/10.1093/ojls/gqaa058
+
+#### Consequence for a computational record
+
+A system that wants to make reliable historical assessments may need to preserve:
+- the action and its timestamp;
+- the norm set and version that the system treated as applicable at that time;
+- the relevant facts and evidence available to the decision process;
+- the agent's recorded decision rationale;
+- later norm revisions and their effective dates;
+- any later reinterpretation of the earlier norm, with its supporting evidence and provenance.
+
+The record should not silently overwrite the old norm or the old assessment. It should be possible to say both: "this action complied with the rule as then represented and applied" and "under the current standard, we now regard this action as unacceptable." If the later conclusion is that the old rule was already different from what the system believed, that is a separate retrospective finding and should be recorded as such.
+
+This is a candidate audit requirement inferred from the temporal problem, not a claim that the cited papers prescribe this exact data model.
+
+#### What remains unresolved
+
+- When should a norm change apply only prospectively, and when may it legitimately affect ongoing processes or past cases?
+- How should a system distinguish a genuinely new norm from a corrected interpretation of an older norm?
+- Can an agent's historical decision be fairly assessed when it lacked information that became available only later?
+- How should the organization record disagreement between the historical decision-maker and a later evaluator?
+- Which aspects of a historical judgment should be immutable (the record of what was known and applied), and which may be revised (the organization's present interpretation)?
+
+This temporal distinction belongs inside the current investigation of norm evolution and justification. It does not establish a separate project thesis.
