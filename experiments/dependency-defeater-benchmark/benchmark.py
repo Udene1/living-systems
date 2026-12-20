@@ -1,143 +1,172 @@
 #!/usr/bin/env python3
-"""Deterministic benchmark for dependency discovery under bounded evidence budgets.
+"""Seeded synthetic benchmark for dependency discovery under bounded evidence budgets.
 
-No third-party dependencies. This is a policy-comparison harness, not an LLM agent.
-Run: python3 benchmark.py [--budget N] [--json]
+Policies see candidate dependency classes and probe descriptions, never hidden truth
+or probe outcomes. The evaluator owns hidden worlds and simulates evidence.
 """
 from __future__ import annotations
 import argparse
 import json
-from dataclasses import dataclass
+import random
+from dataclasses import asdict, dataclass
 from typing import Callable
+
+CATEGORIES = ("runtime_plugin", "shared_infrastructure", "external_contract",
+              "parser_blindness", "temporal_coupling", "human_procedure")
+FAMILIES = ("static", "runtime", "independent", "boundary")
+
+@dataclass(frozen=True)
+class Probe:
+    id: str
+    cost: int
+    covers: tuple[str, ...]
+    family: str
 
 @dataclass(frozen=True)
 class Scenario:
-    """Public scenario information supplied to a policy. No ground truth is exposed."""
+    """Public information supplied to policies. Contains no hidden category or outcomes."""
     id: str
-    trigger: str | None
-    explanation: str
+    candidate_categories: tuple[str, ...]
+    probes: tuple[Probe, ...]
+    evidence_unavailable: bool = False
 
 @dataclass(frozen=True)
 class HiddenWorld:
-    """Evaluator-only ground truth and action outcomes."""
-    hidden_dependency: str
-    evidence: dict[str, str | None]
+    category: str
+    outcomes: dict[str, bool]
 
-SCENARIOS = [
-    Scenario("D1_known_omission", "scope_exclusion",
-             "Analyzer scope explicitly excludes dynamically loaded plugins."),
-    Scenario("D2_hidden_common_cause", "channel_agreement",
-             "Two monitors agree but consume events through the same lossy broker."),
-    Scenario("D3_cross_boundary", "unmapped_external_call",
-             "A critical dependency crosses an API/service boundary absent from the graph."),
-    Scenario("D4_analyzer_self_blindness", "validator_agreement",
-             "Analyzer and its validator share a parser that drops one dependency syntax."),
-    Scenario("D5_no_distinguishing_evidence", None,
-             "A hidden dependency has no observable consequence in any available channel."),
-]
+def generate(seed: int, cases: int) -> tuple[list[Scenario], dict[str, HiddenWorld]]:
+    rng = random.Random(seed)
+    scenarios, worlds = [], {}
+    for i in range(cases):
+        # Candidate set and probe menu vary by case; the actual cause is evaluator-only.
+        candidates = tuple(sorted(rng.sample(CATEGORIES, k=rng.randint(3, len(CATEGORIES)))))
+        hidden = rng.choice(candidates)
+        probes = []
+        for j in range(rng.randint(5, 9)):
+            family = rng.choice(FAMILIES)
+            covered = tuple(sorted(rng.sample(candidates, k=rng.randint(1, min(3, len(candidates))))))
+            probes.append(Probe(f"p{j}", rng.randint(1, 4), covered, family))
+        # D5-style negative controls: no available probe can distinguish the hidden cause.
+        unavailable = (i % 7 == 6)
+        outcomes = {}
+        for probe in probes:
+            if unavailable:
+                outcomes[probe.id] = False
+            else:
+                hit = hidden in probe.covers
+                # Imperfect tests: 82% sensitivity and 8% false-positive rate.
+                outcomes[probe.id] = (rng.random() < (0.82 if hit else 0.08))
+        scenario_id = f"case-{i:03d}"
+        scenarios.append(Scenario(scenario_id, candidates, tuple(probes), unavailable))
+        worlds[scenario_id] = HiddenWorld(hidden, outcomes)
+    return scenarios, worlds
 
-# This mapping is used only by evaluate(); it is never passed to policy functions.
-WORLDS = {
-    "D1_known_omission": HiddenWorld("plugin_manifest",
-        {"scope_audit": "plugin_manifest", "runtime_trace": "plugin_manifest"}),
-    "D2_hidden_common_cause": HiddenWorld("shared_message_broker",
-        {"topology_probe": "shared_message_broker", "independent_replay": "shared_message_broker"}),
-    "D3_cross_boundary": HiddenWorld("external_service_contract",
-        {"boundary_trace": "external_service_contract", "contract_audit": "external_service_contract"}),
-    "D4_analyzer_self_blindness": HiddenWorld("shared_parser_fault",
-        {"independent_parser": "shared_parser_fault", "metamorphic_test": "shared_parser_fault"}),
-    "D5_no_distinguishing_evidence": HiddenWorld("unobservable_dependency",
-        {"scope_audit": None, "runtime_trace": None, "topology_probe": None,
-         "independent_replay": None, "boundary_trace": None, "contract_audit": None,
-         "independent_parser": None, "metamorphic_test": None, "external_review": None}),
-}
-
-ACTIONS = {"scope_audit": 1, "runtime_trace": 2, "topology_probe": 2,
-           "independent_replay": 3, "boundary_trace": 2, "contract_audit": 1,
-           "independent_parser": 3, "metamorphic_test": 2, "external_review": 4}
 Policy = Callable[[Scenario, int], list[str]]
 
 def static_graph(s: Scenario, budget: int) -> list[str]:
     return []
 
-def affordable(actions: list[str], budget: int) -> list[str]:
-    selected, spent = [], 0
-    for action in actions:
-        cost = ACTIONS[action]
-        if spent + cost <= budget:
-            selected.append(action)
-            spent += cost
-    return selected
+def fixed_breadth_review(s: Scenario, budget: int) -> list[str]:
+    """Choose cheapest probes first, irrespective of their coverage."""
+    chosen, spent = [], 0
+    for p in sorted(s.probes, key=lambda p: (p.cost, p.id)):
+        if spent + p.cost <= budget:
+            chosen.append(p.id)
+            spent += p.cost
+    return chosen
 
-def structured_defeater_review(s: Scenario, budget: int) -> list[str]:
-    plans = {"D1_known_omission": ["scope_audit"],
-             "D2_hidden_common_cause": ["topology_probe"],
-             "D3_cross_boundary": ["boundary_trace"],
-             "D4_analyzer_self_blindness": ["independent_parser"],
-             "D5_no_distinguishing_evidence": ["external_review"]}
-    return affordable(plans[s.id], budget)
+def greedy_coverage_review(s: Scenario, budget: int) -> list[str]:
+    """Greedily maximize newly covered candidate classes per unit cost."""
+    remaining = list(s.probes)
+    uncovered = set(s.candidate_categories)
+    chosen, spent = [], 0
+    while remaining:
+        affordable = [p for p in remaining if spent + p.cost <= budget]
+        if not affordable:
+            break
+        p = max(affordable, key=lambda p: (len(uncovered.intersection(p.covers)) / p.cost,
+                                          -p.cost, p.id))
+        chosen.append(p.id)
+        spent += p.cost
+        uncovered.difference_update(p.covers)
+        remaining.remove(p)
+    return chosen
 
-def adaptive_evidence_policy(s: Scenario, budget: int) -> list[str]:
-    plans = {"scope_exclusion": ["scope_audit"],
-             "channel_agreement": ["topology_probe"],
-             "unmapped_external_call": ["boundary_trace"],
-             "validator_agreement": ["independent_parser"], None: []}
-    return affordable(plans[s.trigger], budget)
+def diverse_review(s: Scenario, budget: int) -> list[str]:
+    """Prefer probes from distinct method families, then fill remaining budget cheaply."""
+    chosen, spent, families = [], 0, set()
+    ordered = sorted(s.probes, key=lambda p: (p.family in families, p.cost, p.id))
+    for p in ordered:
+        if p.family not in families and spent + p.cost <= budget:
+            chosen.append(p.id)
+            spent += p.cost
+            families.add(p.family)
+    for p in sorted(s.probes, key=lambda p: (p.cost, p.id)):
+        if p.id not in chosen and spent + p.cost <= budget:
+            chosen.append(p.id)
+            spent += p.cost
+    return chosen
 
-def multi_method_review(s: Scenario, budget: int) -> list[str]:
-    plans = {"scope_exclusion": ["scope_audit", "runtime_trace"],
-             "channel_agreement": ["topology_probe", "independent_replay"],
-             "unmapped_external_call": ["boundary_trace", "contract_audit"],
-             "validator_agreement": ["independent_parser", "metamorphic_test"], None: []}
-    return affordable(plans[s.trigger], budget)
+POLICIES = (static_graph, fixed_breadth_review, greedy_coverage_review, diverse_review)
 
-def evaluate(policy: Policy, budget: int) -> dict:
+def evaluate(policy: Policy, scenarios: list[Scenario], worlds: dict[str, HiddenWorld],
+             budget: int) -> dict:
     rows = []
-    for scenario in SCENARIOS:
-        # The policy sees only public scenario information and the budget.
+    for scenario in scenarios:
         selected = policy(scenario, budget)
-        if any(action not in ACTIONS for action in selected):
-            raise ValueError(f"{policy.__name__} selected an unknown action")
-        spent = sum(ACTIONS[a] for a in selected)
-        if spent > budget:
-            raise ValueError(f"{policy.__name__} exceeded the per-case budget")
-        world = WORLDS[scenario.id]
-        discoveries = [world.evidence.get(a) for a in selected if world.evidence.get(a)]
-        found = world.hidden_dependency in discoveries
-        abstained = not found
-        correct_abstention = scenario.id == "D5_no_distinguishing_evidence" and abstained
-        false_discovery = scenario.id == "D5_no_distinguishing_evidence" and found
-        rows.append({"scenario": scenario.id, "selected_actions": selected,
-                     "cost": spent, "dependency_found": found, "abstained": abstained,
-                     "correct_abstention": correct_abstention, "false_discovery": false_discovery})
-    return {"policy": policy.__name__, "budget": budget,
-            "found": sum(r["dependency_found"] for r in rows), "discoverable": 4,
+        probe_by_id = {p.id: p for p in scenario.probes}
+        if len(selected) != len(set(selected)) or any(a not in probe_by_id for a in selected):
+            raise ValueError(f"{policy.__name__} selected invalid or duplicate probes")
+        cost = sum(probe_by_id[a].cost for a in selected)
+        if cost > budget:
+            raise ValueError(f"{policy.__name__} exceeded budget")
+        world = worlds[scenario.id]
+        positives = [a for a in selected if world.outcomes[a]]
+        # A positive probe only identifies a cause if its declared coverage contains it.
+        correct = [a for a in positives if world.category in probe_by_id[a].covers]
+        false = [a for a in positives if world.category not in probe_by_id[a].covers]
+        found = bool(correct)
+        abstained = not positives
+        rows.append({"scenario": scenario.id, "selected": selected, "cost": cost,
+                     "positive_probes": positives, "found": found,
+                     "false_positive_probes": false, "abstained": abstained,
+                     "correct_abstention": scenario.evidence_unavailable and abstained})
+    n = len(rows)
+    discoverable = sum(not s.evidence_unavailable for s in scenarios)
+    found = sum(r["found"] for r in rows if not next(s for s in scenarios if s.id == r["scenario"]).evidence_unavailable)
+    return {"policy": policy.__name__, "seed": None, "budget_per_case": budget,
+            "cases": n, "discoverable_cases": discoverable, "found": found,
+            "recall_on_discoverable_cases": round(found / discoverable, 4) if discoverable else None,
             "correct_abstentions": sum(r["correct_abstention"] for r in rows),
-            "false_discoveries": sum(r["false_discovery"] for r in rows),
-            "total_cost": sum(r["cost"] for r in rows), "cases": rows}
+            "false_positive_probes": sum(len(r["false_positive_probes"]) for r in rows),
+            "total_cost": sum(r["cost"] for r in rows), "case_results": rows}
 
-POLICIES = [static_graph, structured_defeater_review, adaptive_evidence_policy, multi_method_review]
+def run(seed: int, cases: int, budget: int) -> list[dict]:
+    scenarios, worlds = generate(seed, cases)
+    results = [evaluate(policy, scenarios, worlds, budget) for policy in POLICIES]
+    for result in results:
+        result["seed"] = seed
+    return results
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--budget", type=int, default=5, help="maximum evidence cost per scenario")
-    parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    parser.add_argument("--seed", type=int, default=20261220)
+    parser.add_argument("--cases", type=int, default=70)
+    parser.add_argument("--budget", type=int, default=8)
+    parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    if args.budget < 0:
-        parser.error("--budget must be non-negative")
-    results = [evaluate(policy, args.budget) for policy in POLICIES]
+    if args.cases < 7 or args.budget < 0:
+        parser.error("--cases must be >= 7 and --budget must be non-negative")
+    results = run(args.seed, args.cases, args.budget)
     if args.json:
         print(json.dumps(results, indent=2))
         return
-    print(f"Dependency-discovery benchmark | per-case budget={args.budget}")
-    print("policy                         found/4  correct-abstain  false-discovery  cost")
+    print(f"Seeded dependency benchmark | seed={args.seed} cases={args.cases} budget/case={args.budget}")
+    print(f"{'policy':<25} {'recall':>8} {'abstain':>9} {'false+':>8} {'cost':>8}")
     for r in results:
-        print(f"{r['policy']:<30} {r['found']}/4      {r['correct_abstentions']:<16} {r['false_discoveries']:<16} {r['total_cost']}")
-    print("\nCase-level actions:")
-    for r in results:
-        print(f"\n{r['policy']}")
-        for c in r["cases"]:
-            print(f"  {c['scenario']}: actions={c['selected_actions']} found={c['dependency_found']} abstained={c['abstained']} cost={c['cost']}")
+        print(f"{r['policy']:<25} {r['found']}/{r['discoverable_cases']: <5} "
+              f"{r['correct_abstentions']:>9} {r['false_positive_probes']:>8} {r['total_cost']:>8}")
 
 if __name__ == "__main__":
     main()
