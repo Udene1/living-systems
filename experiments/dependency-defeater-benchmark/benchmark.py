@@ -47,8 +47,11 @@ def generate(seed: int, cases: int) -> tuple[list[Scenario], dict[str, HiddenWor
             family = rng.choice(FAMILIES)
             covered = tuple(sorted(rng.sample(candidates, k=rng.randint(1, min(3, len(candidates))))))
             probes.append(Probe(f"p{j}", rng.randint(1, 4), covered, family))
-        # D5-style negative controls: no available probe can distinguish the hidden cause.
+        # D5-style negative controls have no discriminating probe. Other cases
+        # are guaranteed at least one probe whose declared coverage includes truth.
         unavailable = (i % 7 == 6)
+        if not unavailable and not any(hidden in p.covers for p in probes):
+            probes.append(Probe(f"p{len(probes)}", 2, (hidden,), "independent"))
         outcomes = {}
         for probe in probes:
             if unavailable:
@@ -58,7 +61,7 @@ def generate(seed: int, cases: int) -> tuple[list[Scenario], dict[str, HiddenWor
                 # Imperfect tests: 82% sensitivity and 8% false-positive rate.
                 outcomes[probe.id] = (rng.random() < (0.82 if hit else 0.08))
         scenario_id = f"case-{rng.getrandbits(32):08x}"
-        scenarios.append(Scenario(scenario_id, candidates, tuple(probes), unavailable))
+        scenarios.append(Scenario(scenario_id, candidates, tuple(probes)))
         worlds[scenario_id] = HiddenWorld(hidden, outcomes, unavailable)
     return scenarios, worlds
 
