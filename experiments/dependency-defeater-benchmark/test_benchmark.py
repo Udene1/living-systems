@@ -53,6 +53,12 @@ class BenchmarkTests(unittest.TestCase):
                 self.assertEqual(len(selected), len(set(selected)))
                 self.assertTrue(set(selected).issubset(valid))
 
+    def test_repeated_seed_summary_is_reproducible(self):
+        runs_a = [benchmark.run(40 + i, 70, 8) for i in range(3)]
+        runs_b = [benchmark.run(40 + i, 70, 8) for i in range(3)]
+        self.assertEqual(benchmark.summarize(runs_a), benchmark.summarize(runs_b))
+        self.assertEqual(len(benchmark.summarize(runs_a)), len(benchmark.POLICIES))
+
     def test_results_report_discoverable_cases_separately(self):
         result = benchmark.run(20261220, 70, 8)
         for row in result:
