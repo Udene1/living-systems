@@ -61,3 +61,27 @@ The benchmark also does not yet model sequential adaptation: policies choose the
 Do not compare policies using recall alone. A strategy that runs many probes can improve recall while also increasing false positives and cost. The meaningful comparison is the trade-off among discovery, false positives, abstention, and evidence expenditure.
 
 A reproducible run is identified by its starting seed, repeat count, case count, and budget. The summary reports mean recall, population standard deviation across seeds, mean false-positive probes per case, mean cost per case, and mean correct abstentions per run. These are descriptive summaries, not confidence intervals. For claims about policy performance, use many seeds and report uncertainty with an appropriate statistical analysis.
+
+
+## Initial ten-seed result
+
+GitHub Actions run: https://github.com/Udene1/living-systems/actions/runs/50683310802
+
+Configuration: seeds 20261220–20261229; 70 cases per seed; 5 evidence-cost units per case; 10 negative controls per seed.
+
+| Policy | Mean recall | Recall SD | False-positive probes / case | Mean cost / case |
+|---|---:|---:|---:|---:|
+| Static graph | 0.000 | 0.000 | 0.000 | 0.000 |
+| Fixed breadth review | 0.737 | 0.046 | 0.114 | 4.300 |
+| Greedy coverage review | 0.828 | 0.032 | 0.100 | 4.477 |
+| Diverse review | 0.735 | 0.060 | 0.109 | 4.450 |
+
+All policies correctly abstained on all 10 negative controls per seed.
+
+### Interpretation
+
+In this generated environment, greedy coverage review found more discoverable dependencies than fixed breadth review and diverse review. It also spent slightly more evidence budget than either. Its false-positive probe rate was slightly lower in this run. This is a preliminary result about these specific synthetic distributions and heuristics—not evidence that greedy evidence selection is generally superior.
+
+The benchmark makes probe coverage visible and trustworthy, which is a strong simplifying assumption. It also uses a closed set of six candidate dependency classes. A policy that invents an unlisted class cannot currently express that hypothesis. The current result therefore tests selection among known candidate categories, not autonomous discovery of a new dependency ontology.
+
+CI completed successfully: eight unit tests passed, followed by the ten-seed benchmark. The run is reproducible from the recorded starting seed, case count, and budget.
