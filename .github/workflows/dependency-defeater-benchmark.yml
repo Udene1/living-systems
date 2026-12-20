@@ -25,6 +25,6 @@ jobs:
         run: python -m unittest -v
       - name: Run benchmark
         working-directory: experiments/dependency-defeater-benchmark
-        run: python benchmark.py --budget 5
+        run: python benchmark.py --seed 20261220 --cases 70 --budget 5 --repeats 10
 
 # v0.2 seeded benchmark validation (opaque scenario identifiers; test source and evaluator boundary corrected)
