@@ -259,14 +259,29 @@ Measure task correctness, sustained operation, recovery after component loss, am
 
 The crucial negative result would be that implementation (3) offers no meaningful advantage over (2), or that the coupling makes both computation and maintenance less robust. If so, the proposed coupling may be an unnecessary complication rather than a new design principle.
 
-## 11. Current verdict
+## 11. Revised verdict after examining chemical computing
 
-The candidate survives the first prior-art comparison, but only in a restricted form.
+The proposed coupling of self-maintenance and task computation is not a defensible novelty claim.
 
-- Self-reproduction plus universal computation is established.
-- Computational autopoiesis and artificial self-maintenance are established research areas.
-- A recent Boid-based model demonstrates a concrete self-maintaining unity, but not a separately specified task-computation process integrated into its production network.
-- Formal autopoietic automata demonstrate computationally powerful offspring-producing lineages, but this is not equivalent to an ongoing individual unity that maintains the computational organization doing the work.
-- No novelty claim is warranted yet. We have not exhausted work on chemical computation, reaction networks, artificial chemistry, and self-maintaining computational substrates.
+Direct prior art includes:
 
-**Next task:** examine artificial chemistry and reaction-network computation, especially whether computation can be performed by the same reaction network that maintains an autopoietic boundary. This is the most direct prior-art test of the sharpened candidate. If it already exists, we should not build a duplicate.
+- Dittrich and Matsumaru (2007): chemical computation as movement between closed, self-maintaining organizations, including Boolean logic.
+- Heylighen and Busseniers (2023): explicit reaction-network models of autopoiesis and cognition.
+- Kriukov, Huskens, and Wong (2024): programmable autocatalytic chemical reaction networks with Boolean and mathematical-function outputs.
+- Chemical Organization Theory: formal analysis of closed, self-maintaining reaction networks and transitions among organizations.
+
+These works do not all demonstrate the same thing, and their meanings of "organization" differ. But together they defeat the broad claim that coupling computation with self-maintaining reaction networks is a new direction.
+
+Sources:
+- https://users.fmi.uni-jena.de/~dittrich/p/DM2007his.pdf
+- https://doi.org/10.1016/j.biosystems.2023.104937
+- https://doi.org/10.1038/s41467-024-52649-z
+- https://doi.org/10.3390/systems12040111
+
+The model-level examination remains useful: it established what the 2024 Boid model does and does not demonstrate, and exposed the need to distinguish autopoietic organization from Chemical Organization Theory's closed subsets of species.
+
+**Decision:** do not build the proposed coupled processor as the project's central invention. Preserve this milestone as a prior-art investigation.
+
+The next candidate is recorded separately in [Milestone 010 — Continuity across organizational regimes](010-continuity-across-organizational-regimes.md). Its question is whether one continuing computational individual can change the generative organization that maintains it, rather than merely change its structure or produce a successor.
+
+No novelty claim is made. The next task is to compare existing models' actual transition semantics and determine whether this problem has already been solved.
