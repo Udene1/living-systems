@@ -669,3 +669,107 @@ This is a candidate audit requirement inferred from the temporal problem, not a 
 - Which aspects of a historical judgment should be immutable (the record of what was known and applied), and which may be revised (the organization's present interpretation)?
 
 This temporal distinction belongs inside the current investigation of norm evolution and justification. It does not establish a separate project thesis.
+
+
+---
+
+## Temporal evaluation of evolving normative systems
+
+### Research question
+
+How can an organization evaluate a past action under the rules that applied at the time, under its current rules, and under a later-corrected account of what the earlier rules actually meant—without conflating these evaluations?
+
+This is a continuation of the existing examination of norm evolution and justification.
+
+### Normative Temporal Logic: obligations indexed by normative system
+
+Ågotnes, van der Hoek, Rodríguez-Aguilar, Sierra, and Wooldridge (IJCAI 2007), *On the Logic of Normative Systems*, introduce Normative Temporal Logic (NTL). It generalizes branching-time temporal logic CTL by indexing deontic operators to a normative system. An obligation or permission is therefore evaluated in the context of a particular normative system, with temporal operators describing how it holds over paths.
+
+The paper gives a sound and complete axiomatization and analyzes model-checking complexity. It establishes that formal temporal reasoning can be explicitly contextualized to normative systems rather than treating norms as timeless, context-free propositions.
+
+Source: https://ijcai.org/proceedings/2007/190
+
+Scope caution: NTL provides a logic for reasoning about temporal obligations in a normative-system context. It does not, by itself, provide a full account of historical recordkeeping, later reinterpretation, or the provenance of changes to the normative system.
+
+### Legal dynamics: two temporal dimensions for a norm
+
+Tamargo, Martinez, Rotolo, and Governatori (2021), *Time, Defeasible Logic and Belief Revision: Pathways to Legal Dynamics*, develop a temporalized defeasible logic for changing legal systems.
+
+A central distinction is between:
+
+1. **Time of force:** when a norm is in force in the normative system.
+2. **Viewpoint/version time:** the version of the normative system from which the norm is being considered.
+
+Their formalism introduces temporalized rules with a viewpoint and meta-rules that can describe conditions for modifying other rules. A legal system is represented as a sequence of versions, each containing a repository of norms. This makes it possible to ask about a rule's content at a time within a particular version of the system.
+
+The authors explicitly describe using a current version of a legal system to reason as if it had been revised in the past, and model retroactive legal modifications. They distinguish transient and persistent effects of rules across later versions.
+
+Source: https://openportal.isti.cnr.it/data/2021/460460/2021_460460.published.pdf
+
+This is a particularly close formal precedent for the problem under examination. It demonstrates that the distinction between when a rule applies and which version of the normative system is used to evaluate it is not merely an informal audit convention; it can be represented in a formal logic.
+
+Scope caution: the paper addresses legal normative theories using defeasible logic. It does not establish that its exact semantics should be adopted by autonomous computational organizations, nor that all real-world reasons for retrospective evaluation can be reduced to its formal model.
+
+### Temporal databases: two times may still be insufficient
+
+Bitemporal databases distinguish:
+
+- **Valid time:** when a fact is considered true in the modeled domain.
+- **Transaction/system time:** when the database recorded or believed that fact.
+
+This supports two different historical questions: what is now believed to have been true at a past time, and what the database believed at that past time.
+
+XTDB documents both timelines and supports queries that include or exclude subsequent corrections. Its example shows how an organization can preserve the original recorded view while also representing a corrected effective timeline.
+
+Source: https://docs.xtdb.com/about/time-in-xtdb.html
+
+However, temporal-database research has identified cases where valid time and transaction time alone do not fully preserve historical states. J. F. Roddick and colleagues' 1994 paper, *Resolution of Time Concepts in Temporal Databases*, argues that event time is also needed to model retroactive and proactive updates, error corrections, and delayed updates without loss of information.
+
+Source: https://doi.org/10.1016/0020-0255(94)90059-0
+
+This is a warning against prematurely assuming that a two-column or two-axis temporal model captures all relevant history. For normative systems, a further version/viewpoint dimension may also be needed, as the legal-dynamics work demonstrates.
+
+### A three-question evaluation, not one mutable verdict
+
+The combined literature suggests that an action record may need to support distinct queries:
+
+1. **Contemporaneous evaluation:** Given the normative-system version and evidence available to the decision-maker at the time, was the action permitted, required, or prohibited?
+2. **Current retrospective evaluation:** Under the organization's current normative-system version, how is that past action now classified?
+3. **Corrected historical evaluation:** Given what the organization now believes about the earlier rule's content or applicability, what should the historical evaluation have been?
+
+The third question must not be silently substituted for the first. A later rule may change the standard prospectively; a later correction may instead claim that the earlier record or interpretation was wrong; and a later normative revision may explicitly have retroactive effect. Those are different kinds of change.
+
+A minimally adequate history for this purpose may need to retain:
+- action/event time;
+- time the action and its evidence entered the record;
+- the norm's effective interval;
+- the normative-system version from which the norm was evaluated;
+- the rule's provenance and the authority/process that introduced or revised it;
+- the evidence and interpretation available to the original decision process;
+- later corrections, reinterpretations, and their effective scope.
+
+This is a derived analytical checklist, not a schema prescribed by the cited works.
+
+### What this examination establishes
+
+- Temporal logic already supports obligations and permissions indexed to normative systems.
+- Formal work on legal dynamics distinguishes a norm's time of force from the version/viewpoint of the normative system in which it is evaluated.
+- That formalism can represent retroactive legal modifications and reasoning from a current version about earlier legal states.
+- Bitemporal databases preserve both when a fact is valid and when it was recorded/known.
+- Temporal-database research shows that event time may be a further necessary dimension for preserving histories involving retroactive changes, delayed updates, and corrections.
+
+### What remains unresolved for computational organizations
+
+- How should the organization distinguish a new rule from a corrected account of an old rule?
+- What authorizes a rule revision to apply retroactively, and how is that scope represented?
+- How should a past action be assessed when its actor lacked evidence that became available later?
+- Can the action record preserve the original decision process without treating the agent's self-reported rationale as conclusive?
+- How can a current normative system disagree with a historical assessment without rewriting the historical facts?
+- How should incompatible evaluations from different normative versions be represented and communicated?
+- What temporal model is sufficient when action time, knowledge time, norm effective time, and normative-version time all differ?
+
+### Current assessment
+
+The underlying temporal problem is not novel in isolation. Normative temporal logic, legal dynamics, and temporal databases each supply established pieces. The legal-dynamics formalism is especially close to the problem of evaluating past actions under changing rules.
+
+The remaining question is whether these pieces can be composed into a useful and formally sound account for computational organizations whose agents, decision procedures, norms, and assurance mechanisms all evolve. No novelty claim is justified until that composition is compared with further work on provenance, accountability, and computational governance.
