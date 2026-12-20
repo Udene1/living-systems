@@ -360,3 +360,158 @@ This is more precise than the earlier formulations, but it may still decompose i
 The next investigation should compare those fields directly. In particular, examine whether a new protocol can be introduced and justified by the old protocol, whether assurance can survive changes to its own assumptions, and what happens when no common evaluator or transition authority is trusted by both old and new arrangements.
 
 No novelty claim is justified yet.
+
+
+---
+
+## Protocol evolution, refinement, and the trust boundary
+
+### Question
+
+What justifies replacing a protocol or assurance mechanism while claiming that the resulting organization remains safe and continuous?
+
+This examination separates three problems that are often collapsed:
+
+1. **Artifact correctness:** does the new implementation satisfy its specification?
+2. **Transition correctness:** can old and new versions coexist, exchange state, and move between operating modes without violating required properties?
+3. **Specification and assurance continuity:** does the specification still express the properties that matter, and is the mechanism accepting the new proof still trustworthy?
+
+A proof for the first problem does not automatically solve the second or third.
+
+### Refinement is a real, established tool—not a general permission to change
+
+Protocol refinement gives a formal relation between a more concrete protocol and an abstract one. The relation can support substitutability: the refined protocol may be used without losing properties established at the abstract level. The exact guarantees depend on the refinement definition and semantic model.
+
+Christie, Chopra, and Singh (AAMAS 2020), *Refinement for Multiagent Protocols*, explicitly seek a refinement notion that preserves both safety and liveness while avoiding unnecessary restrictions on protocols and infrastructures. This is useful precedent for decentralized organizations, but it does not establish that arbitrary changes to a protocol's specification or proof system can be justified by refinement.
+
+Source: https://www.ifaamas.org/Proceedings/aamas2020/pdfs/p258.pdf
+
+Hoang et al. (2016), *Foundations for using linear temporal logic in Event-B refinement*, develop conditions for mapping temporal properties through refinement chains, including liveness under stated conditions. This matters because preserving state invariants alone is not equivalent to preserving temporal guarantees such as eventual progress.
+
+Source: https://doi.org/10.1007/s00165-016-0376-0
+
+Qiu et al. (2024), *LiDO: Linearizable Byzantine Distributed Objects with Refinement-Based Liveness Proofs*, show how a model that includes a pacemaker state can express liveness requirements for Byzantine consensus protocols as safety properties amenable to refinement proofs. They mechanize proofs for Jolteon in Coq. This is a specific technical construction, not a universal conversion of liveness into safety.
+
+Source: https://doi.org/10.1145/3656423
+
+**Finding:** refinement can justify implementation and protocol changes relative to a defined abstract model. It does not, by itself, decide whether that abstract model remains the right one, whether its property definitions should change, or who has authority to change them.
+
+### The transition can be less safe than either endpoint
+
+Online rolling upgrades create mixed-version states. Dumitraș, Narasimhan, and Tilevich (Onward! 2010), *To Upgrade or Not to Upgrade: Impact of Online Upgrades across Multiple Administrative Domains*, show that interactions between versions can create races and runtime states that conform to neither version's specification. Their analysis is particularly relevant when participants span administrative domains and cannot all be upgraded or coordinated by one operator.
+
+Source: https://people.cs.vt.edu/tilevich/papers/UpgradeOrNot.pdf
+
+Ajmani, Liskov, and Shrira's work on automatic distributed-system upgrades studies interoperability across versions, preservation of system state, and scheduling upgrades to limit disruption.
+
+Source: https://dspace.mit.edu/entities/publication/d45c7ff6-1c56-4dee-9d59-3fb56d82a939
+
+Kubernetes provides a deployed example of explicit transition constraints:
+- supported version skew between control-plane and worker components;
+- a specified component upgrade order;
+- versioned APIs and deprecation periods;
+- round-trip conversion requirements intended to avoid loss of persisted information;
+- rollback constraints around storage-version changes.
+
+Sources:
+- https://kubernetes.io/releases/version-skew-policy/
+- https://kubernetes.io/docs/reference/deprecation-policy/
+- https://kubernetes.io/docs/concepts/overview/kubernetes-api/
+
+**Finding:** a safe upgrade is not simply “verify new version, then install it.” It requires a model of the transition states, compatibility relations, state migration, and rollback or recovery conditions. Endpoint correctness does not imply transition correctness.
+
+### Proof-carrying code moves trust; it does not abolish it
+
+Proof-carrying code (PCC) lets a producer supply code together with a machine-checkable proof that it satisfies a consumer's stated safety policy. The consumer checks the proof before execution. Foundational PCC work sought to reduce the trusted computing base by grounding proofs in a small, carefully specified logic and checker.
+
+Andrew Appel's Princeton FPCC project documents the central recursive question: if a checker accepts a proof, why trust the checker? The project addressed this by building a small proof checker and machine-checking the soundness argument for the larger system.
+
+Source: https://www.cs.princeton.edu/~appel/fpcc.html
+
+Wu, Appel, and Stump, *Foundational Proof Checkers with Small Witnesses*, discuss the twin challenges of proof size and trustworthy proof rules.
+
+Source: https://www.cs.princeton.edu/~appel/papers/checker.pdf
+
+Lean's current documentation makes the architecture explicit: tactics and elaboration produce proof objects, while a small kernel or independent checker validates them. The theorem-proving interface need not itself be trusted in the same way as the checker. Lean also notes that when verified code is compiled and executed, the trusted base expands to include the compiler, runtime, backend, and linked external code.
+
+Source: https://lean-lang.org/faq/
+
+This yields an important distinction:
+
+- **Proof producer:** can be large, complex, extensible, and potentially untrusted.
+- **Proof object:** evidence presented for checking.
+- **Proof checker/kernel:** the mechanism whose soundness is relied upon.
+- **Specification and assumptions:** the formal statement that the proof actually establishes.
+- **Connection to deployed artifact:** the argument that the checked object corresponds to the code/protocol that will run.
+
+A proof can be valid relative to a formal specification while the specification omits an important real-world condition. A checker can correctly validate a proof about the wrong artifact. A sound checker cannot make a false specification true.
+
+**Finding:** proof-carrying code is a way to make acceptance depend on checkable evidence rather than trust in the producer. It does not eliminate the need to justify the checker, specification, assumptions, and artifact correspondence.
+
+### Does the checker have to be immutable?
+
+The examined sources support small trusted kernels and independent checking as practical trust-reduction strategies. They do not establish a theorem that every evolving system must retain one permanently immutable checker.
+
+Several possibilities need to be distinguished:
+
+1. **Stable checker, changing producers:** proof-generation tools and protocol implementations evolve while the checker remains fixed.
+2. **Overlapping checkers:** old and new checkers both validate a transition artifact or proof during a migration.
+3. **Cross-checking:** independently implemented checkers evaluate the same proof object.
+4. **Checker replacement with a refinement argument:** a new checker is justified against a formal specification of the old checker's accepted judgments.
+5. **External anchoring:** an evaluator outside the changing organization validates the transition.
+6. **Re-bootstrap:** a new trust base is established through a separately justified process.
+
+These are candidate patterns, not interchangeable guarantees. Independent implementations reduce some common-mode risks but do not prove independence. An overlap period can preserve continuity only if the overlap itself is correctly specified and the old checker remains trustworthy for the relevant claims. A refinement proof for a new checker still depends on the logic and checker used to validate that proof.
+
+CakeML offers a concrete example of extensive verification and bootstrapping: its project reports a bootstrapped compiler and verified applications. This demonstrates that substantial parts of a toolchain can be verified and bootstrapped; it does not mean the entire physical and software trust chain has no assumptions.
+
+Source: https://cakeml.org/
+
+### A distinction that now appears necessary
+
+The research should keep these claims separate:
+
+- **Property preservation:** the same formally stated property remains true after a change.
+- **Specification preservation:** the meaning and interpretation of that property remain stable.
+- **Assurance preservation:** the evidence and checking process still justify the claim.
+- **Authority continuity:** there is a justified account of who or what may accept a changed specification, checker, or proof standard.
+
+These are analytically distinct. For example, a new protocol may preserve linearizability relative to an unchanged model, while a simultaneous change to the model's definition of an operation changes what the claim means. A mathematically valid proof can remain valid even if an institution changes which proofs it accepts; conversely, institutional acceptance cannot make an invalid proof valid.
+
+The last distinction is an analytical separation, not yet a complete formal theory.
+
+### What is established, and what is not
+
+Established by the examined literature and systems:
+
+- Formal refinement can preserve specified safety and, under suitable frameworks and assumptions, liveness properties.
+- Online upgrades can create unsafe mixed-version states even where each endpoint version is considered correct.
+- Version skew, compatibility, migration, and upgrade order can be explicitly constrained in deployed systems.
+- Proof-carrying code can shift trust from a code producer to a machine-checkable proof and a comparatively small checker.
+- Small kernels and independent proof checkers are practical techniques for reducing the trusted computing base.
+
+Not established:
+
+- A general method for changing a protocol, its specification, and its assurance mechanism together while preserving a justified continuity claim.
+- That one immutable checker is logically necessary in every such system.
+- That multiple checkers are genuinely independent merely because they are separately implemented.
+- That formal proof of a model guarantees that the deployed system satisfies the model's assumptions.
+- That an internally governed organization can revise the criteria by which its own revisions are accepted without relying on some further trust relation.
+
+### Revised research question
+
+> Under what conditions can a computational organization replace its protocols and assurance mechanisms while preserving not only specified properties, but also a justified relationship between those properties, the evidence for them, and the mechanisms authorized to accept that evidence?
+
+This is narrower than asking whether a system can change everything about itself. It exposes several potentially independent research problems: protocol refinement, transition verification, specification evolution, checker replacement, and legitimacy of assurance acceptance.
+
+### Next examination
+
+The next useful step is not to invent a new architecture. It is to look for existing formal work on:
+- refinement of specifications themselves, not only implementations;
+- verified replacement or evolution of proof checkers and kernels;
+- proof-carrying upgrades and state migration;
+- assume-guarantee reasoning when old and new components are developed under different assumptions;
+- formal treatment of who may revise a specification or assurance policy.
+
+Do not call this a novel gap until those bodies of work have been examined.
+
