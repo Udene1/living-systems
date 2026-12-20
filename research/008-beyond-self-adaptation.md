@@ -3340,3 +3340,126 @@ Compare this boundary against:
 The decisive test is whether any existing computational system changes not only its hypotheses and methods, but also the constitutive organization that determines how new hypotheses, methods, evidence, and evaluators can be created and accepted.
 
 If a prior system does this, we must study it directly. If the proposed distinction collapses into a known combination of ontology evolution, active learning, and meta-level adaptation, we should say so and change direction.
+
+
+---
+
+## 38. Ontology evolution and reflective language systems: the boundary moves again
+
+This investigation found two important bodies of prior work. One changes the conceptual models used by information systems. The other changes programming-language structure and semantics while programs are running. Both overlap with parts of the candidate, but they solve different problems.
+
+### 38.1 Ontology evolution is more than renaming concepts
+
+An ontology is a formal representation of concepts and relations in a domain. Knowledge-based systems evolve their ontologies as the represented domain changes, as understanding improves, or as system requirements change.
+
+Ontology evolution research addresses more than adding a term. It includes:
+- identifying simple and complex changes between ontology versions;
+- determining whether a change is a refinement, merge, split, deletion, or other structural transformation;
+- propagating changes to dependent ontologies, mappings, queries, and application artifacts;
+- recovering or reconciling inconsistent knowledge structures;
+- preserving or restoring consistency after evolution.
+
+Zablith et al.'s process-centric survey examines ontology evolution as a multi-stage process rather than a single edit. da Silva et al. (2022) provide a unified classification of complex OWL ontology changes and explain how change identification supports adaptation of dependent artifacts.
+
+Sources:
+- Zablith et al. (2015), *Ontology evolution: a process-centric survey*, The Knowledge Engineering Review, 30(1), 45–75: https://doi.org/10.1017/S0269888913000349
+- da Silva et al. (2022), *OWL ontology evolution: understanding and unifying the complex changes*, The Knowledge Engineering Review, 37, e10: https://doi.org/10.1017/S0269888922000066
+
+This is direct prior art for changing a system's conceptual vocabulary and propagating the consequences of those changes. Therefore, the candidate cannot claim novelty for a system that creates new concepts, revises classifications, or updates dependent representations.
+
+But ontology evolution generally begins with an ontology and a change process. The system may identify or apply complex changes, yet that alone does not show that it can revise the process that determines what counts as an ontology change, how new concepts are admitted, or what evidence justifies a new conceptualization.
+
+### 38.2 Ontological emergence explicitly addresses new conceptualizations in self-organizing systems
+
+Mendonça, Perozo, and Aguilar (2020), *Ontological emergence scheme in self-organized and emerging systems*, propose adapting an ontology as new components and behaviours arise in a self-organized system. Their scheme uses rules to allow new concepts to emerge and builds conceptual models intended to represent new behaviour.
+
+Source:
+- Mendonça, Perozo & Aguilar (2020), *Ontological emergence scheme in self-organized and emerging systems*, Advanced Engineering Informatics, 44, 101045: https://doi.org/10.1016/j.aei.2020.101045
+
+This is closer to the project than ordinary ontology maintenance because it explicitly connects conceptual emergence with self-organizing systems.
+
+However, the abstract and accessible description establish an ontology-adaptation scheme, not a continuing computational individual that revises and validates the complete organization responsible for generating, observing, and accepting new conceptualizations. We should not infer that broader capability from the title or abstract.
+
+### 38.3 Reflective language systems can change the language in which they execute
+
+The nitrO reflective platform is a more serious counterexample to any claim that programming languages or computational semantics must remain fixed at runtime.
+
+Its architecture separates a generic interpreter from language specifications. Applications can access their own runtime representation and language specification through a reflective operation. The platform's documentation describes changes to symbol tables and language semantics during execution, including changing assignment semantics. It also describes cross-language access: one application can inspect and modify another application's representation even when they use different languages.
+
+The platform was used to implement a language-neutral persistence framework. Its persistence configuration can dynamically change storage, indexing, and update policies. The implementation described includes a Java subset interpreter, a Python meta-language, and a generic reflective platform.
+
+Sources:
+- Ortín & Cueva, *Non-restrictive computational reflection*, Computer Standards & Interfaces, 25(3), 241–251 (2003): https://doi.org/10.1016/S0920-5489(02)00095-8
+- Computational Reflection Research Group, *The nitrO Reflective System and Persistence System*: https://reflection.uniovi.es/persistence/description.shtml
+
+This precedent is important for two reasons:
+
+1. Runtime language and semantic modification is not merely theoretical; nitrO describes an implemented platform and concrete examples.
+2. The phrase "non-restrictive" must not be misread as absence of every fixed foundation. The described system still uses a generic interpreter and Python as its meta-language. Its flexibility is achieved through a particular reflective architecture.
+
+The demonstrated result is broad runtime adaptability of application structures and language semantics. It is not evidence that a system can independently determine that its own reflective architecture, meta-language, or criteria for accepting semantic changes have become inadequate, then establish a replacement with justified continuity.
+
+### 38.4 What these precedents eliminate
+
+The following are no longer defensible as distinctive targets on their own:
+
+- creating and revising concepts or ontologies;
+- detecting complex changes between conceptual-model versions;
+- propagating ontology changes to dependent artifacts;
+- generating concepts in response to emergent system behaviour;
+- changing application structure and programming-language semantics at runtime;
+- allowing programs to inspect and modify other programs across language boundaries;
+- changing runtime storage, indexing, and update policies.
+
+These are established or explicitly proposed capabilities in the cited work.
+
+### 38.5 A more exact distinction: changing a representation versus changing the conditions of representability
+
+The comparison suggests four different operations:
+
+1. **Representation change:** add, remove, split, merge, or reinterpret concepts inside a representational framework.
+2. **Representation-system change:** alter the language, interpreter, ontology formalism, or mechanisms through which representations are expressed and executed.
+3. **Constitutive inquiry change:** alter the processes that determine which distinctions can be proposed, what observations can establish them, and how new representational systems are assessed.
+4. **Self-revision of constitutive inquiry:** recognize that those processes themselves are inadequate, construct alternatives, and establish a transition without assuming the old process can fully validate its successor.
+
+The first two have direct computational precedents. The third has partial precedents in ontology emergence, autonomous scientific discovery, and adaptive inquiry. The fourth is the remaining candidate, but the search is not exhaustive.
+
+This distinction must not be treated as a hierarchy of value. A system does not become more capable merely because it changes a deeper layer. A change to a language or evaluator can make a system less reliable, less expressive, or less able to recover.
+
+### 38.6 A counterexample to an easy claim of self-revision
+
+Suppose a reflective platform changes its language semantics at runtime. It then uses a program written in the new semantics to assess whether the change was correct.
+
+That is not automatically circular or invalid: the new semantics may be compared with test cases, a formal specification, an independent interpreter, or observed behaviour. But if every comparison mechanism is itself interpreted through the changed semantics, and no independent evidence or preserved relation is available, the system may be unable to distinguish a correct semantic change from a change that merely alters what counts as correct.
+
+The key problem is not that a system must never use its new machinery to evaluate itself. It is that the evidential dependencies and possible blind spots of that evaluation must be explicit. Some checks may be internal; others may require an independent implementation, external observation, or an unresolved verdict.
+
+This returns us to the transition problem, but with a more precise object: the system may be changing the machinery that defines the meaning of its own operations.
+
+### 38.7 Current assessment
+
+The project has now found direct precedents for:
+- runtime adaptation of programming-language semantics;
+- ontology evolution and complex conceptual change;
+- conceptual emergence in self-organizing systems;
+- autonomous scientific revision of hypotheses and experimental procedures;
+- dynamic assurance and changes to monitoring arrangements.
+
+The remaining candidate is not simply "a system that changes its own rules." That phrase is too broad and is already covered by reflective computing, dynamic languages, and self-adaptive systems.
+
+The candidate is whether one continuing computational organization can recognize inadequacy in the processes that determine what it can represent, observe, and accept as evidence; construct a different organization for those processes; and manage the transition while preserving an explicit account of what the old and new arrangements can justify.
+
+No claim of novelty is made. The next search must test whether meta-model evolution, co-evolution of languages and interpreters, and reflective systems already address this exact issue.
+
+### 38.8 Next investigation
+
+Examine:
+- coupled evolution of models and metamodels;
+- systems that evolve both programming languages and their interpreters;
+- reflective systems whose meta-level can itself be replaced;
+- the bootstrapping and trust assumptions of language implementation;
+- systems that compare incompatible conceptual frameworks rather than merely migrate data between versions.
+
+The central test: does any system detect that its current framework cannot express or assess a relevant distinction, create a new framework and the means to execute it, and establish a justified relation between old and new semantics without presupposing that the old framework can completely judge the new one?
+
+If this is already solved, we should abandon it as our central gap. If only parts are solved, we must isolate the smallest missing capability rather than claim the entire field.
