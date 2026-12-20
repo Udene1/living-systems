@@ -2790,3 +2790,119 @@ The next pass should examine:
 A useful experimental structure may be a sequence of assurance regimes rather than one mutable monitor: old regime, overlap regime, candidate regime, and recovery regime. The experiment should test whether the system can identify which claims transfer across each boundary, which must be re-established, and when the evidence is insufficient to proceed.
 
 No implementation architecture or novelty claim is selected.
+
+
+---
+
+## 35. The transition is not an empty interval: overlap, handover, and invariant preservation
+
+The latest comparison exposes a correction to our proposed four-regime experiment. "Old, overlap, candidate, recovery" is a useful timeline, but it is not yet a theory of transition. Existing work already studies overlapping old and new components, runtime assurance handover, and preservation of invariants during reconfiguration. We need to distinguish what those methods guarantee from what remains unaddressed.
+
+### 35.1 Overlap during adaptation is a known source of hazards
+
+Biyani and Kulkarni (2008), *Assurance of dynamic adaptation in distributed systems*, examine adaptations in which components are added or removed across multiple processes. During the adaptation interval, some processes may use the new components while others still use the old ones. The mixed configuration can create cross-component communication and behaviours that neither steady-state configuration exhibits.
+
+Their contribution is to model and verify the overlap adaptation itself rather than assume that correctness of the old and new configurations implies correctness of the transition.
+
+This is directly relevant. Two individually acceptable assurance regimes do not automatically compose into a safe overlap regime. A mixed configuration may introduce new interactions, inconsistent assumptions, or incompatible protocols.
+
+Source:
+- Biyani & Kulkarni (2008), *Assurance of dynamic adaptation in distributed systems*, Journal of Parallel and Distributed Computing, 68(8), 1097–1112: https://doi.org/10.1016/j.jpdc.2008.02.005
+
+### 35.2 Runtime assurance depends on the monitor and the switching mechanism
+
+NASA's 2022 guidance on Runtime Assurance for aeronautical products decomposes runtime assurance into more than a monitor. It discusses assurance of inputs, monitoring, switching decision logic, and alternative/backup functions. Its recommendations emphasize that the monitor's inputs, the alternative function, and the switching function all need assurance.
+
+This exposes a weakness in a simplistic "run old and new monitors in parallel" proposal. Parallel observation does not establish:
+- that both monitors receive the right inputs;
+- that they interpret events comparably;
+- that the switching logic behaves correctly;
+- that the fallback remains viable;
+- or that the new monitor covers hazards the old monitor cannot represent.
+
+Source:
+- NASA, *Runtime Assurance of Aeronautical Products: Preliminary Recommendations* (2022): https://ntrs.nasa.gov/api/citations/20220015734/downloads/tm-rta-guidance.pdf
+
+### 35.3 Assurance properties and monitoring properties are not identical
+
+A runtime assurance survey distinguishes the system-level properties we ultimately want to preserve from the lower-level properties that a monitor can actually observe and use to trigger intervention.
+
+For example, a system may need to preserve stability, but a monitor observes only past and present signals. The monitor may need a predictive property that triggers intervention before the system violates the actual assurance property. The survey notes that general techniques for deriving suitable monitoring properties from assurance properties remain unavailable.
+
+This matters to monitor replacement. A new monitor may observe more events without providing a better warning condition; it may also observe the same signals but rely on an inadequate predictive relation. Coverage is not merely the number of event types observed.
+
+Source:
+- *Challenges for runtime verification from advanced application domains* (Formal Methods in System Design): https://doi.org/10.1007/s10703-019-00337-w
+
+### 35.4 A monitor can itself be a critical component
+
+Baumeister et al. (2023), *Monitoring with verified guarantees*, begin from the observation that a runtime monitor may trigger emergency protocols, making its own correctness safety-critical. They extend the Lola monitoring language with annotations that support verification of monitor specifications.
+
+This establishes a useful layer of assurance: it is possible to verify important properties of a monitor implementation. But a verified monitor can still faithfully implement an inadequate property, receive incomplete inputs, or be deployed in the wrong context. Verification of implementation does not settle adequacy of specification or observation boundary.
+
+Source:
+- Baumeister et al. (2023), *Monitoring with verified guarantees*: https://doi.org/10.1007/s10009-023-00712-3
+
+### 35.5 What the overlap regime must actually establish
+
+The overlap phase should not be defined as "both monitors run at once." It should be a temporary organization with explicit obligations:
+
+1. **Input comparability:** establish which inputs each regime receives, their provenance, timing, loss characteristics, and transformations.
+2. **Semantic comparability:** establish whether old and new monitors are evaluating equivalent properties or intentionally different ones.
+3. **Coverage delta:** identify event classes newly observed, no longer observed, or observed only under assumptions.
+4. **Decision compatibility:** determine how disagreements are handled, including unknown, delayed, or contradictory verdicts.
+5. **Intervention integrity:** assure switching, fallback, and recovery behaviour, not only the monitors.
+6. **Claim migration:** identify which old assurance claims transfer, which require new evidence, and which become invalid.
+7. **Exit conditions:** define evidence that justifies completing the transition, retaining overlap, or reverting.
+
+Some of these obligations are already familiar in distributed adaptation and runtime assurance. The research question is whether a system can identify and manage these obligations when it is also changing the models and processes used to formulate them.
+
+### 35.6 A counterexample to "two monitors are safer than one"
+
+Suppose an old monitor and a new monitor run simultaneously. Both read from the same event broker. A broker configuration error drops a new class of events before either monitor receives them. The monitors agree that no violation occurred.
+
+The agreement is real, but it does not provide independent evidence: both monitors share the same blind spot upstream.
+
+Now suppose the new monitor reports a violation and the old monitor reports no violation. A majority or precedence rule cannot settle the disagreement unless the system knows which monitor's property, input path, and context apply to the event.
+
+Therefore:
+- agreement is not proof of completeness;
+- disagreement is not automatically proof that one monitor is defective;
+- parallel execution is not independence;
+- and the overlap itself requires assurance.
+
+### 35.7 Revised experiment: test transition obligations separately
+
+The experiment should distinguish four increasingly difficult conditions:
+
+**A. Implementation transition.** The new monitor is intended to preserve the same property. The task is to establish semantic equivalence or a justified refinement relation, input compatibility, and correct handover.
+
+**B. Coverage expansion.** The new monitor observes an additional event class. The task is to establish that the new observation is meaningful, that the old blind spot is addressed, and that the new input path is trustworthy.
+
+**C. Assurance-model revision.** The system changes the model linking observations to safety claims. The task is to identify claims dependent on the old model and test whether the new model explains evidence the old one could not.
+
+**D. Assurance-organization revision.** The system changes the process that selects properties, generates monitors, evaluates evidence, and authorizes operation. The task is to establish what validates this new process and what must remain external, independent, or explicitly unresolved.
+
+A candidate should not receive credit for solving D merely because it can perform A or B. Conversely, failure at D should not erase a genuine result at A or B.
+
+### 35.8 Current assessment
+
+The transition itself is already a recognized technical problem. Distributed adaptation research explicitly verifies mixed old/new configurations. Runtime assurance literature already treats input assurance, switching, and backup functions as parts of the safety argument. Monitor verification and dynamic assurance cases address other pieces.
+
+So the project cannot claim novelty for overlap, handover, parallel monitoring, or assurance-case update alone.
+
+The still-open candidate is narrower: whether a system can detect when its *assurance organization*—including the model that defines relevant properties, the evidence channels, and the process for accepting monitors—has become inadequate, and then manage a justified change to that organization while tracking the limits of both old and new regimes.
+
+That is not yet established as a gap. It is a testable boundary to compare against B-Space, dynamic assurance cases, runtime certification, and self-adaptive distributed systems.
+
+### 35.9 Next step
+
+Before coding, formalize a small transition model with:
+- two assurance regimes and a mixed regime;
+- explicit assumptions and evidence dependencies;
+- partial and lossy observations;
+- a candidate change that alters the observation boundary;
+- disagreement and unknown verdicts;
+- a recovery path whose own assumptions can fail.
+
+Then test whether the proposed capability is genuinely different from conventional overlap verification plus change-impact analysis. If it is not, discard the broader framing and retain only the experimentally demonstrated difference.
