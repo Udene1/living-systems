@@ -1611,3 +1611,115 @@ The project has not yet established a novel computational paradigm. It has estab
 The next step is to examine the closest systems and papers in depth, especially the exact boundary of what ENTRUST and dynamic safety-case methods permit to change. Then construct a small set of discriminating scenarios and compare what existing methods can and cannot justify.
 
 Only after that comparison should we decide whether a new design is warranted, what its minimum distinctive capability would be, and whether a prototype can test it.
+
+
+---
+
+## 25. Requirements can change at runtime; can the machinery for changing requirements change itself?
+
+A closer comparison reveals that the boundary identified in Section 24 needs further sharpening. Existing research does not only adapt architecture and update assurance cases. It also changes runtime requirements, goal models, and monitoring properties.
+
+### 25.1 Runtime requirements reflection already makes requirements modifiable objects
+
+Research on requirements reflection represents requirements as runtime objects that software can inspect, reason about, explain, and modify. A two-layer approach separates a base layer containing runtime requirements objects from a meta-layer that manipulates those objects and keeps requirements synchronized with architecture.
+
+A survey of autonomic computing methods describes this line of work and notes applications to runtime goal models and dynamically synthesized middleware.
+
+Source:
+- “A survey of autonomic computing methods in digital service ecosystems,” *Service Oriented Computing and Applications*: https://link.springer.com/article/10.1007/s11761-016-0203-8
+
+This is an important precedent. The ability to modify requirements at runtime is not itself the gap. But the described two-layer arrangement raises a sharper question: what governs changes to the meta-layer that manipulates the requirements? The existence of a meta-layer does not establish that it can revise its own semantics, authority, and constraints while retaining justified control over the revision.
+
+### 25.2 Runtime goal models can add, remove, and reprioritize goals
+
+A 2018 study of autonomous cyber-physical systems presents hierarchical goal models with context-dependent importance, dependencies, conflicts, and runtime changes. Goals can be added, removed, or changed without adjusting the goal-evaluation algorithm.
+
+However, the authors assume that goal-relevant system and environment parameters are known at design time or registered when runtime changes to the goal model occur. Their approach changes the goal model while retaining the machinery that evaluates it.
+
+Source:
+- “Runtime management and quantitative evaluation of changing system goals in complex autonomous systems,” *Journal of Systems and Software* (2018): https://doi.org/10.1016/j.jss.2018.06.076
+
+This separates two transitions:
+- changing the goals evaluated by a given goal-management mechanism;
+- changing the mechanism that represents, evaluates, prioritizes, or authorizes goals.
+
+The first is established in the literature. The second needs separate examination.
+
+### 25.3 Runtime monitors can change properties while preserving monitoring progress
+
+Carwehl et al. (2023) address self-adaptive systems whose requirements change during execution. They dynamically adapt observer automata to reflect changed temporal properties while preserving intermediate verification results. Their method uses predefined property specification patterns and property adaptation patterns; requirements are expressed in structured English and translated into formal properties.
+
+The approach avoids restarting verification and losing accumulated monitoring progress. But it does not establish that the system can invent or revise the semantics of the property language, the adaptation-pattern catalogue, or the higher-level mechanism that decides how a requirement should change.
+
+Source:
+- Carwehl et al. (2023), “Runtime Verification of Self-Adaptive Systems with Changing Requirements”: https://arxiv.org/abs/2303.16530
+
+Changing the monitored property is not the same as changing the machinery that determines what properties mean and how their revisions are governed.
+
+### 25.4 A discriminating scenario
+
+Consider a computational system operating a distributed service.
+
+Its current organization uses a particular architecture, a goal model, a monitoring language, an adaptation controller, and an assurance process. It discovers that the architecture cannot meet a new operating condition.
+
+It proposes a new architecture. During planning, it also discovers that the existing goal representation cannot express a newly relevant constraint. It therefore proposes to:
+1. add a new concept to the goal or requirement language;
+2. change the algorithm that prioritizes conflicting goals;
+3. replace the observer that checks compliance;
+4. change the adaptation controller that decides when such replacements are allowed;
+5. revise the assurance process used to accept the new controller and observer.
+
+This is stronger than adding a goal or changing a monitor property. The proposed transition changes the objects being evaluated and some of the machinery that defines and evaluates those objects.
+
+The test is not whether the system can write replacement code. It is whether it can establish, with evidence, that:
+- the new language preserves or explicitly revises the meaning of old requirements;
+- the new prioritization mechanism does not silently discard constraints;
+- the replacement observer covers the events relevant to its claims;
+- the new controller cannot authorize changes merely because its own revised criteria approve them;
+- the old assurance evidence is correctly classified as retained, invalidated, or unknown;
+- a recoverable transition remains possible if the new governance machinery cannot be justified.
+
+### 25.5 What existing work covers, and what it leaves open
+
+| Capability | Evidence in existing research | Remaining question |
+|---|---|---|
+| Runtime architecture adaptation | ENTRUST and broad self-adaptive systems literature | Not a novelty claim |
+| Dynamic assurance arguments | ENTRUST, ACCESS, dynamic safety cases | What if the assurance-generating machinery changes? |
+| Runtime goal changes | Hierarchical goal models | What if the goal representation and evaluator change? |
+| Runtime requirement reflection | Base/meta-level requirements models | What governs revision of the meta-level itself? |
+| Runtime property adaptation | Observer automata and adaptation patterns | What if the property language and adaptation rules change? |
+| Self-modification of governance machinery | Not established by the specific approaches examined here | Requires deeper prior-art search and formal counterexamples |
+
+The last row is intentionally cautious. It means the approaches reviewed so far do not establish this capability. It does not mean no other research does.
+
+### 25.6 The recursive-governance problem
+
+If a system changes the rules by which it changes itself, the old rules may no longer be sufficient to judge the new ones. But the new rules cannot simply be treated as authoritative because they approve themselves.
+
+Possible responses include:
+- retain a limited external or immutable constraint set;
+- require a transition argument checked by mechanisms not modifiable in that transition;
+- use overlapping old and new mechanisms during a staged migration;
+- preserve a rollback path whose validity is independently assessed;
+- permit the system to report that the transition cannot currently be justified.
+
+Each response has costs. A permanently fixed meta-level may limit the organizational freedom being investigated. A staged transition may fail if old and new mechanisms interpret state differently. An external authority relocates rather than eliminates the trust question. Rollback is not useful if the old organization has become incapable of operating.
+
+### 25.7 Revised candidate problem
+
+> Can a computational system change not only its operational organization but also the languages, models, evaluators, and governance mechanisms through which it defines and justifies those changes—while preserving a defensible account of continuity, constraint, and unresolved uncertainty across the transition?
+
+This is more precise than “a system that can redesign itself.” It creates a demanding prior-art test: requirements reflection, meta-level adaptation, dynamic assurance, reflective systems, and self-modifying systems must all be compared against it.
+
+### 25.8 Next investigation
+
+The next step is to examine **meta-level adaptation and reflective systems**:
+- systems with a base level and a meta-level that can modify the base;
+- systems that can modify the meta-level itself;
+- reflective towers and staged reflection;
+- systems that change their own specification or programming language;
+- architectures that use an external fixed evaluator or trusted kernel.
+
+The key question is whether any of these approaches handles recursive changes to the mechanisms of organizational change, or whether each ultimately relies on a fixed level, a trusted external authority, or a bounded set of pre-specified transformations.
+
+We should look for counterexamples as well as successful demonstrations. A system that can rewrite its own evaluator but cannot justify why the replacement is valid may satisfy a weak definition of self-modification while failing the design problem.
