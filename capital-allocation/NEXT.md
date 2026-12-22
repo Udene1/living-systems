@@ -220,3 +220,30 @@ The December 2025 Business and Financial Plan identifies project-preparation fra
 ## Revised decision gate
 
 The opportunity, if any, must be demonstrated by a recurring failure in the transition from approved financing or prepared project to executable transaction. It must be measurable, costly, and not already addressed by AFC, NSIA, InfraCredit, state PFFs, DFIs or project sponsors.
+
+## Workstream 12 — Verify Nasarawa PFF cash and operational status
+
+The PFF has a published business/financial plan, regulation and operational manual. Do not stop at document existence. Obtain:
+- FY2026 detailed budget line and approved PFF appropriation;
+- quarterly budget implementation report line items showing releases and actual expenditure;
+- evidence of the ₦3bn projected seed capital and ₦2.402bn projected state contribution actually being released;
+- donor/DFI grant agreements, not forecast amounts;
+- Fund Management Committee membership and appointment dates;
+- Officer Administering the Fund and Secretariat staffing;
+- fund bank/account balance or audited financial statement;
+- first approved project-development investments and disbursements;
+- recoveries, success fees or reflows, if any.
+
+NASIDA's documents page lists the FY2026 budget publication and Q1 2026 budget implementation report. Retrieve and inspect those primary documents. The older NASIDA report says the broader Nasarawa State Infrastructure Fund had not fully kicked off; keep that distinct from the PFF.
+
+## Workstream 13 — Verify NSUK project implementation, not just status labels
+
+NASIDA's project register labels the NSUK concession “Implementation,” but this does not independently prove financial close or construction. Seek:
+- lender and debt/equity commitments;
+- signed financing agreements and financial-close date;
+- notice to proceed and land/site handover;
+- contractor and EPC contract;
+- dated site photos, construction certificates or independent engineer reports;
+- first-phase delivery schedule, student tariffs and occupancy assumptions.
+
+Do not count the project as a financing or delivery success based only on concession signing or a generic “Implementation” status.
