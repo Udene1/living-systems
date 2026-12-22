@@ -85,3 +85,11 @@ A UKNIAF case study of Nasarawa State University student accommodation shows an 
 **Updated working question:** Which exact failure modes prevent otherwise sound projects from reaching financial close—project economics, sponsor quality, public/offtaker creditworthiness, sovereign guarantees, regulatory/grid infrastructure, project preparation, or transaction execution—and which of these failures are actually addressable by a financing mechanism?
 
 **Assessment:** We have found concrete failure cases and a dense ecosystem of existing support. We have not established that there is an unmet market opportunity. The next step is comparative causal diagnosis, not product ideation.
+
+## Additional finding — risk allocation is now the central diagnostic
+
+The current focus is not a generic project-preparation gap. The 14 solar IPPs provide a more precise case: financial close depended on a chain involving sponsor quality, tariff economics, a credible offtaker, foreign-currency-compatible sovereign support, DFI guarantees, and grid readiness. Azura-Edo demonstrates that layered guarantees and experienced sponsors can support a complex Nigerian IPP, but the cases are not directly comparable.
+
+The central question is now: **which risks can a project reasonably bear, which must be borne by its offtaker or government, and when does the required public backstop become too costly or politically/financially incredible to support the project?**
+
+Do not assume that providing the missing guarantee would be socially optimal. A guarantee is a contingent public liability, not free capital.
