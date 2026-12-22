@@ -181,3 +181,16 @@ The current NERC licensee register adds a warning about the cohort dataset. It c
 **Updated comparator hypothesis:** Kumbotso may have avoided some coordination problems by putting project development, funding management, EPC delivery and evacuation infrastructure under a single publicly accountable project-management arrangement. This is a testable explanation, not a conclusion. Alternative explanations include smaller scale, different offtake/revenue model, simpler project scope, public funding, and absence of the same NBET/PCOA/PRG contractual chain.
 
 **Critical next test:** Obtain Kumbotso's actual funding disbursement, offtake/PPA or supply arrangement, metered generation, payment/collection, operating costs and current availability. Without operating evidence, commissioning proves asset delivery but not durable productive performance.
+
+
+## 2026-12-22 — Kumbotso's commercial activation lag is now documented
+
+A July 2023 KEDCO rate-design filing lists the 10MW HASKE Solar Plant in its embedded-generation plan. The stated model was a premium-grid-franchising partnership involving Konexa and NSIA to supply medium and maximum-demand customers in the Challawa Premium Grid area; at the filing date the project was 75% complete and the franchising agreement was still “yet to be finalised.” The same filing projected completion in Q3 2023.
+
+KEDCO later announced that it had signed a PPA with Haske Solar Company Ltd and commenced 10MW offtake in August 2025. The plant had been commissioned in January 2023. This gives a documented interval of roughly 2.5 years between commissioning and the later announced PPA/offtake activation. It does not prove that absolutely no power was supplied under any interim arrangement, but it does show that the formal KEDCO offtake arrangement reported in 2025 came well after commissioning.
+
+The Kano Solar Fund 2024 financial statements add financial context. They report the Federal Government's contribution of ₦4.708bn, infrastructure assets of ₦7.353bn, cash of ₦3.638bn and payables of ₦1.018bn at 31 December 2024. Revenue for 2024 is classified as ₦348.5m investment income and ₦898.3m revaluation gains; the statements do not show electricity-sale revenue as a line item. The 2023 comparative likewise records investment income and revaluation gains, not power-sale revenue. These are reviewed financial statements (PwC review, not a full audit opinion), and fund-level presentation may not capture all operating-company flows.
+
+**Interpretation:** Kumbotso illustrates an additional failure/latency stage after construction: commercial activation and route-to-market. A plant can be commissioned while the distribution/franchising/PPA structure is still being completed. The project's financial statements show substantial capital tied up in infrastructure and cash while the formal offtake PPA was still future. Do not call the whole ₦7.353bn “idle” or calculate foregone revenue without generation and dispatch data.
+
+**Revised causal question:** Which institutional arrangements shorten the gap between (a) project approval and site readiness, (b) construction and commissioning, and (c) commissioning and revenue-generating operation? Does integrating the asset owner, project manager, EPC, grid/distribution interface and offtaker into one accountable sequence reduce that gap?
