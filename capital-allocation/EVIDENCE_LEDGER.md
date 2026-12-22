@@ -238,3 +238,21 @@ https://www.africafc.org/our-approach/project-development/unlocking-developmenta
 **Use:** Documents a Nigerian mining project-development partnership with origination, initial screening, evaluation/due diligence, committee review, term-sheet, negotiation, monitoring, and co-development through financial close. Applicants are expected to have pre-feasibility studies and relevant permits.
 
 **Limit:** Programme design and process documentation; application volumes, rejection rates, and completed-project conversion outcomes remain unverified.
+
+## E28 — MIGA case study: Azura-Edo IPP
+
+**Multilateral Investment Guarantee Agency, “Nigeria Azura-Edo IPP.”**  
+https://www.miga.org/case-study/nigeria-azura-edo-ipp
+
+**Use:** MIGA reports that the 459 MW project reached financial close in December 2015, required approximately US$900m, involved 20 equity providers and international banks, and began generating electricity ahead of schedule in December 2017. It identifies the World Bank Group guarantee package as a precedent-setting element in the transaction.
+
+**Limit:** MIGA is a transaction participant and institutional source. Project success cannot be attributed to guarantees alone; sponsor strength, site selection, gas and grid access, contract design, and lender structure also mattered.
+
+## E29 — World Bank Nigeria Power Sector Guarantees Project (P120207)
+
+**World Bank, “Nigeria Power Sector Guarantees Project” project document.**  
+https://documents1.worldbank.org/curated/en/193911617633470778/pdf/Nigeria-Power-Sector-Guarantees-Project.pdf
+
+**Use:** Describes the Azura financing structure at approval and financial close, including equity, mezzanine debt, senior debt, World Bank guarantee support, and the distinction between Azura and projects such as QIPP that did not reach close. Useful for reconstructing the public credit-enhancement layer and comparing project finance structures.
+
+**Limit:** Project appraisal/completion documentation is not an independent causal comparison of successful and unsuccessful IPPs. The guarantee amount and structure must be read in context of the wider financing package and government indemnity.
