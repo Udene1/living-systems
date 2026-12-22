@@ -261,3 +261,18 @@ Use the AFC letter reported by TheCable on 13 September 2019 as a lead. Seek the
 - Did the federal counterparties' negotiation delay cause or merely coincide with AFC's internal approval delay?
 
 The key distinction is between public-counterparty contracting, accredited-entity governance/authority, and project economics. Collect primary documents for each before asserting causality.
+
+
+## Workstream 15 — Turn the 14 solar IPPs into a project-level outcome table
+
+Two named projects now have GEM cancellation status: Onyi (Afrinergia, 50MW, inferred cancelled June 2024) and Kankia (Pan Africa Solar, 75MW, inferred cancelled February 2025; NERC licence expired December 2024 and NERC lists it non-operational). For each of the remaining 12, obtain current NERC licence status, GEM status, company/project-company status, site evidence, PPA status and any replacement/repurposing. Mark inferred tracker status separately from formal cancellation.
+
+Compare the cohort with NSIA's 10MW Kumbotso project (development 2019, construction 2022, commissioned 2023) and other Nigerian solar plants. Match as closely as possible on offtaker, capacity, tariff, grid connection, sponsor, financing, and procurement model. The 10MW plant is a counterexample, not a causal control.
+
+## Workstream 16 — Extract PFF-specific data from Nasarawa FY2026 budget execution
+
+NASIDA lists a Q1 2026 Budget Implementation Report published 28 April 2026, and 2025 Accountant-General financial statements published July 2026. The 2025 financial statements' Note 12 does not list a separately named PFF account, but the PFF regulation/manual were dated 30 December 2025. Obtain the actual FY2026 budget line, Q1 and subsequent releases/expenditure, and any PFF bank-account or financial statement disclosure. Determine if the PFF has cash, staff, committee approvals and project disbursements. Do not infer inactivity from the 2025 note alone.
+
+## Workstream 17 — Verify NSUK first-phase financial close and construction
+
+The NSUK PPP reached reported commercial close in May 2025. Find the financing agreements, lender, equity contribution, financial-close certificate, notice to proceed, contractor/EPC, site handover, construction reports and dated progress evidence. The 24-month phase-one delivery period reported by a NASIDA official makes 2026 progress evidence especially important. Distinguish this concession from a separately TETFund-funded hostel at the university's Shabu-Lafia campus.
