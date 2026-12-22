@@ -93,3 +93,25 @@ Investigate the project-preparation-to-financial-close funnel. Seek actual data 
 **Evidence limitation:** The often-repeated claim that only 10 of every 100 Nigerian public projects reach financial close is sourced by UKNIAF to a 2021 InfraCredit presentation. No cohort definition, sampling method, project register, observation period, or attrition audit was found in the materials examined. Treat as an indicative practitioner estimate, not a measured national rate.
 
 **Next:** Compare cases where public/offtaker guarantees enabled financial close (e.g. Azura-Edo) with cases where guarantees/tariff alignment failed (14 solar IPPs); establish whether the binding problem is risk allocation, fiscal credibility, project quality, grid constraints, or governance. Separately trace the Nasarawa accommodation case to determine whether it ultimately closed and reached construction.
+
+## 2026-12-22 — Solar IPPs versus Azura-Edo: risk allocation, not merely preparation
+
+A closer reading of the 2019 Oxford Institute for Energy Studies paper and the World Bank/MIGA records sharpened the comparison.
+
+**Solar IPP cohort:**
+- PPAs for 14 solar projects were signed in July 2016 at USD 0.115/kWh.
+- The developers then sought a PCOA that would protect them against specified government-related termination risks. The government proposed a naira-denominated PCOA, which developers rejected because their debt obligations were largely USD-denominated.
+- In 2018 the government was prepared to provide a PCOA subject to reducing the tariff to USD 0.075/kWh; only two developers reportedly accepted.
+- The projects also required a PRG to support NBET's payment obligations. Some DFIs paused or withdrew support pending satisfactory progress on power-sector reform.
+- The Oxford paper describes NBET as the only bankable wholesale bulk buyer at the time and traces the problem to wider electricity-market liquidity and tariff deficits.
+- The later NIRP adds that grid operability/transmission limitations constrained progress/integration and says none of the 14 had reached financial close.
+
+**Azura-Edo comparator:**
+- MIGA records that Azura reached financial close in December 2015, with a 459 MW gas-fired plant and a MIGA guarantee package covering up to USD 492m of equity, lender debt, and hedging exposure.
+- MIGA's case study reports approximately USD 900m total funding, 20 equity providers and international banks, financial close in December 2015, and generation beginning ahead of schedule in December 2017.
+- World Bank documentation records a multi-layer package: World Bank payment/partial-risk guarantees, MIGA political-risk insurance, IFC/DFI senior and mezzanine debt, and commercial lenders.
+- The Azura site was selected near the existing gas trunkline and transmission substation; project sponsor capability and the strength of its investor/lender consortium were also important.
+
+**Interpretation:** The contrast suggests bankability was created by an integrated package of sponsor capability, site readiness, bankable offtake, guarantees, and layered finance—not by one missing financing instrument. It does not prove the solar cohort was viable: the technologies, sponsors, tariffs, sites, scale, and market conditions differ. The key failure may be that government/offtaker liabilities were not credible or affordable at the solar PPA terms, compounded by grid readiness and sponsor questions.
+
+**Research consequence:** Do not ask “how do we finance the 14 solar projects?” Ask which risks were economically real, which were allocated to the wrong party, and whether the proposed government guarantees were affordable relative to the public value of the projects.
