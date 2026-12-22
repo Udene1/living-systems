@@ -307,3 +307,32 @@ Compare its project manager, ownership, EPC and grid-evacuation bundling with th
 ## Workstream 20 — Check licence and project status at source
 
 For each likely PPA cohort member, seek the underlying NERC licence/order and any renewal, variation, transfer or cancellation notice. Reconcile the register with NBET's PPA schedule and project company records. Separate regulator's current operating status, licence validity/expiry, PPA validity/termination, sponsor status, physical construction, and formal cancellation versus tracker-inferred cancellation.
+
+
+## Workstream 21 — Quantify the post-commissioning commercial activation gap at Kumbotso
+
+The KEDCO July 2023 filing says the HASKE premium-grid franchising agreement was not yet finalised while the project was 75% complete. KEDCO later announced a PPA and 10MW offtake commencement in August 2025, after the January 2023 commissioning. Obtain:
+- signed PPA and effective date;
+- any interim supply/franchise/commissioning arrangement from Jan 2023 to Aug 2025;
+- monthly plant generation, dispatch, curtailment and availability;
+- energy delivered to KEDCO and customer-level supply;
+- invoices, payment dates, arrears and settlement account;
+- tariff, minimum-take, payment-security and termination clauses;
+- evidence of productive use and customer savings in Challawa.
+
+The 2024 Kano Solar Fund statements show infrastructure assets and cash but no electricity-sales revenue line. Reconcile fund accounts with Haske operating-company accounts before drawing conclusions.
+
+## Workstream 22 — Compare activation time across projects, not only financial close
+
+For each project case, record distinct dates for:
+1. financial close;
+2. first disbursement;
+3. construction start;
+4. mechanical completion;
+5. commissioning;
+6. first grid synchronisation;
+7. PPA/franchise effective date;
+8. first commercial delivery;
+9. first invoice and first cash collection.
+
+Calculate time between milestones and the carrying cost of delayed activation where evidence permits. Do not count project commissioning as service delivery or cash-generating operation.
