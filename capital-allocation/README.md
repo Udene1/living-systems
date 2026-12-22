@@ -12,12 +12,15 @@ We do not assume that such a gap exists. Existing mechanisms must be examined be
 
 ## Current investigation
 
-The current line of inquiry concerns the divergence between:
-- a project's **economic/operational condition**;
-- its **financial condition and capital structure**; and
-- the **availability and suitability of replacement capital**.
+The current line of inquiry concerns the path from project concept to financial close. We are examining why projects fail to progress and separating:
+- weak project economics or demand;
+- sponsor capability and equity;
+- project preparation and transaction execution;
+- offtaker and sovereign-credit risk;
+- guarantees, tariff policy, and fiscal affordability;
+- land, permitting, grid, and supporting infrastructure.
 
-A productive asset can remain operational while its financing structure fails. That observation is not itself novel. The research question is whether existing institutions identify and resolve these situations reliably, quickly, and at reasonable cost—and where they fail.
+Project preparation and guarantees already exist. The research question is which specific failure mode remains material after accounting for those existing institutions—and whether a new mechanism would genuinely improve outcomes.
 
 ## Research files
 
