@@ -256,3 +256,60 @@ https://documents1.worldbank.org/curated/en/193911617633470778/pdf/Nigeria-Power
 **Use:** Describes the Azura financing structure at approval and financial close, including equity, mezzanine debt, senior debt, World Bank guarantee support, and the distinction between Azura and projects such as QIPP that did not reach close. Useful for reconstructing the public credit-enhancement layer and comparing project finance structures.
 
 **Limit:** Project appraisal/completion documentation is not an independent causal comparison of successful and unsuccessful IPPs. The guarantee amount and structure must be read in context of the wider financing package and government indemnity.
+
+## E30 — Green Climate Fund FP104: Nigeria Solar IPP Support Program
+
+**Green Climate Fund, project FP104.**  
+https://www.greenclimate.fund/portfolio/projects/fp104  
+Approved funding proposal: https://www.greenclimate.fund/document/nigeria-solar-ipp-support-programme
+
+**Use:** GCF records approval on 28 February 2019 and status Lapsed on 13 February 2021. The proposed facility was US$100m GCF finance plus US$367m co-financing, intended to support 3–5 selected utility-scale solar IPPs (approximately 400 MW). Current GCF record shows 0.0% financing. The 2019 funding proposal describes project selection, concessional debt and debt-replacement support, minimum sponsor equity, and guarantee arrangements.
+
+**Limit:** Approval is not disbursement. The public portfolio record does not fully explain the internal reasons for lapse. Do not attribute the lapse to project quality or one named institution's fault without additional evidence.
+
+## E31 — GCF Board deadline extensions for FP104
+
+**Green Climate Fund, Decisions B.24/10 (14 November 2019) and B.25/10 (12 March 2020).**  
+https://www.greenclimate.fund/decision/b24-10  
+https://www.greenclimate.fund/decision/b25-10
+
+**Use:** The Board extended the deadline for AFC to submit a certificate/legal opinion confirming final internal approvals and authority/capacity to implement FP104. In March 2020 it noted with concern the implementation delay and warned that it might not grant a further extension beyond 21 August 2020.
+
+**Limit:** These decisions establish the unmet implementation condition and delay, not the full internal cause or responsibility for the lapse.
+
+## E32 — AFC/GCF original FP104 funding proposal: affordability and concessionality
+
+**Africa Finance Corporation, “Nigeria Solar IPP Support Program,” GCF funding proposal FP104, approved 28 February 2019.**  
+https://www.greenclimate.fund/document/nigeria-solar-ipp-support-programme  
+Accessible proposal PDF: https://rise.esmap.org/data/files/library/nigeria/Renewable%20Energy/Nigeria_Solar%20Funding%20Proposal%20GCF_2019.pdf
+
+**Use:** The proposal says the US$0.115/kWh PPA tariff was considered unsustainable for NBET and increased federal contingent liabilities. It proposed a target tariff of US$0.075/kWh but said most projects would not be viable at that tariff without GCF concessional finance. It proposed selecting 3–5 of 14 projects, ranking by least need for concessionality, with at least 30% sponsor equity. It records all 14 as not having reached financial close at that stage.
+
+**Limit:** This is the accredited entity's proposal and its market assessment, not an independent project-by-project economic appraisal. Its claims about viability and concessionality should be tested against underlying models and actual project data.
+
+## E33 — NASIDA NSUK accommodation PPP milestone
+
+**Nasarawa Investment and Development Agency, “Nasarawa State University Keffi On-Campus Student Accommodation.”**  
+https://ppp.nasida.na.gov.ng/project/nasarawa-state-university-keffi-on-campus-student-accommodation
+
+**Use:** NASIDA's project page lists 7 May 2025 signing of the concession agreement as commercial close. It describes a 4,000-bed DBOT project with an indicative value of ₦14.5bn.
+
+**Limit:** Page's stated last update is 9 August 2024 despite displaying the 2025 milestone. Commercial close is not financial close, notice to proceed, construction, completion, or operational performance.
+
+## E34 — Advent Integrated Services NSUK accommodation concession
+
+**TheCable, 8 May 2025, “Nasarawa government signs deal with private firm to build 4,000-bed hostel for NSUK.”**  
+https://www.thecable.ng/nasarawa-government-signs-deal-with-private-firm-to-build-4000-bed-hostel-for-nsuk/
+
+**Use:** Reports that Advent Integrated Services signed a 25-year BOT PPP with Nasarawa State for the NSUK 4,000-bed accommodation project; the first phase is expected to deliver 1,152 bed spaces.
+
+**Limit:** News report on concession signing. Does not establish financial close or construction commencement.
+
+## E35 — Nasarawa State Project Facilitation Fund Business and Financial Plan
+
+**Government of Nasarawa State, “Project Facilitation Fund (PFF) Business and Financial Plan,” 29 December 2025.**  
+https://api.nasida.na.gov.ng/public/services/Nasarawa%20State%20Project%20Facilitation%20Fund%20%28PFF%29%20Business%20and%20Financial%20Plan.pdf
+
+**Use:** State plan explicitly identifies weak upstream preparation, fragmented feasibility/advisory funding, limited contracting-authority capacity and missing project-risk instruments. Proposes a state-owned PFF to fund feasibility, transaction advisory, safeguards, procurement documentation, viability-gap support and contingent-liability management. It includes a project pipeline and monitoring framework.
+
+**Limit:** Strategy/business plan, not evidence of actual fund capitalisation, disbursements, financial closes or outcomes. Several MEL baselines and targets remain placeholders in the published framework.
