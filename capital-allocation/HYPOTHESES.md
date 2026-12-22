@@ -91,3 +91,42 @@ Each hypothesis must have a plausible counterargument and a test that could reje
 - “Guarantee construction loans and refinance them after completion.”
 
 The last concept is already substantially addressed by contingent refinancing guarantees, including InfraCredit's product. A narrower unmet need must be proven before revisiting it.
+
+## H8 — Some apparent project-preparation failures are actually public/offtaker-risk and project-quality failures
+
+**Claim:** A portion of projects that fail to reach financial close may be blocked not by a shortage of preparation capital but by an inability to allocate or credibly backstop risks held by government, public offtakers, regulators, or project sponsors.
+
+**Counterarguments:**
+- Public guarantees can transfer excessive or opaque contingent liabilities to taxpayers.
+- Tariff renegotiation may reflect genuine affordability or macroeconomic changes, not arbitrary obstruction.
+- Some sponsors may lack the capital, competence, or track record to execute.
+- Grid or supporting infrastructure constraints may make a generation project unusable even if the plant itself is financeable.
+- The 14 solar IPPs may not be a representative cohort.
+
+**Test:**
+1. Reconstruct the 14 solar IPP cohort project by project.
+2. Identify each required PPA, PCOA, PRG, grid connection, land/permitting, sponsor equity and lender condition.
+3. Establish which conditions were met, disputed, withdrawn, or never credible.
+4. Compare with Azura-Edo's risk allocation and closing structure.
+5. Separate avoidable institutional friction from rational refusal to guarantee unbankable economics or weak sponsors.
+
+**Status:** Strong case-study lead; no general conclusion.
+
+## H9 — The missing institutional layer may be outcome accountability across project-preparation portfolios
+
+**Claim:** Project development support exists, but public evidence may be fragmented across facilities and institutions, making it difficult to compare application cohorts, costs, attrition reasons, financial close, construction completion, and realised service outcomes.
+
+**Counterarguments:**
+- Data may exist privately or within programme monitoring systems.
+- Disclosure may be constrained by commercial confidentiality.
+- A lack of public reporting does not itself prove an operational market failure or justify a new product.
+- Existing development banks may already coordinate internally.
+
+**Test:**
+1. Request or locate portfolio-level data from AFC, NSIA, InfraCredit, SMDF, BPE, ICRC, and UKNIAF legacy materials.
+2. Look for common stage definitions and cohort dates.
+3. Compare preparation cost, time, stage conversion, reasons for failure, and downstream performance.
+4. Determine whether data fragmentation itself changes investment decisions or causes repeated diligence.
+
+**Status:** Open research hypothesis; not a product proposal.
+
