@@ -115,3 +115,19 @@ A closer reading of the 2019 Oxford Institute for Energy Studies paper and the W
 **Interpretation:** The contrast suggests bankability was created by an integrated package of sponsor capability, site readiness, bankable offtake, guarantees, and layered finance—not by one missing financing instrument. It does not prove the solar cohort was viable: the technologies, sponsors, tariffs, sites, scale, and market conditions differ. The key failure may be that government/offtaker liabilities were not credible or affordable at the solar PPA terms, compounded by grid readiness and sponsor questions.
 
 **Research consequence:** Do not ask “how do we finance the 14 solar projects?” Ask which risks were economically real, which were allocated to the wrong party, and whether the proposed government guarantees were affordable relative to the public value of the projects.
+
+## 2026-12-22 — FP104 and Nasarawa PFF: implementation failure is part of the problem
+
+The Green Climate Fund approved FP104, the Nigeria Solar IPP Support Program, on 28 February 2019. It proposed US$100m of GCF finance and US$367m co-financing to help 3–5 selected projects (about 400 MW) reach financial close. The GCF project record now marks it Lapsed on 13 February 2021 and reports zero financing.
+
+The GCF Board repeatedly extended a deadline requiring AFC to provide evidence of its final internal approvals and legal capacity/authority to implement. In March 2020, the Board expressed concern about delay and warned that it might not extend again beyond 21 August 2020. Public evidence establishes the condition that was not satisfied on schedule, but not the complete internal cause. Do not speculate beyond the official record.
+
+The original proposal stated that the 14 solar PPAs' US$0.115/kWh tariff was unsustainable for NBET and would worsen liquidity and federal contingent liabilities. It proposed US$0.075/kWh, but said most projects would require GCF concessional finance to remain viable at that lower tariff. Thus the financing package was designed to close an affordability/return gap as well as a lender appetite gap.
+
+The proposal selected 3–5 projects from the 14, ranked by least need for concessionality, with minimum 30% sponsor equity. It did not propose funding all 14 indiscriminately.
+
+Separately, Nasarawa State University's 4,000-bed accommodation PPP moved from the February 2025 UKNIAF case study's pending negotiations to a concession-agreement signing on 7 May 2025. NASIDA records the milestone as commercial close; reporting names Advent Integrated Services as the private partner, with a 25-year BOT and 1,152 beds in the first phase. This is commercial close, not proof of financial close or construction.
+
+Nasarawa's 29 December 2025 PFF Business and Financial Plan identifies upstream preparation and transaction execution constraints and sets up a state-owned facilitation-fund model. Several core MEL baselines/targets in the published framework remain placeholders. It is a proposed/operationalising institutional design, not an evaluated success.
+
+**Interpretation:** We now have evidence of two distinct failures: projects can fail to reach financial close, and a programme intended to help them can itself fail its implementation conditions. These should be analysed separately.
