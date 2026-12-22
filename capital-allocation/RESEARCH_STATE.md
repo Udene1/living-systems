@@ -128,3 +128,16 @@ The state approved a 2026 budget of approximately ₦545.2bn. NASIDA's public do
 **NSUK update:** NASIDA's live PPP register now labels the student accommodation project “Implementation,” with an indicative ₦14.5bn value and 48-month timeline. NASIDA's own post says the 1,152-bed first phase reached concession signing after an 18-month transaction process supported by UKNIAF. This strengthens evidence of commercial transaction execution, but “Implementation” is not a substitute for evidence of financial close, notice to proceed, construction or physical progress. The 18-month comparison is a self-reported agency claim without a disclosed comparison cohort.
 
 **Research implication:** the next investigation must distinguish at least four states for a public project-development institution: (1) legally constituted, (2) governed/staffed, (3) funded with cash actually released, and (4) making and recovering project-development investments. Only the fourth demonstrates operating capital-allocation capability. For a supported project, distinguish (a) commercial close, (b) financial close, (c) notice to proceed, (d) construction progress, and (e) service delivery.
+
+
+## Additional FP104 evidence — the bottleneck was not only inside AFC
+
+A contemporaneous September 2019 report by TheCable, based on an AFC letter to NBET dated 10 September, adds a material stage to the FP104 chronology. AFC reportedly said the 14-project programme was stalled because it could not finalise agreements with the Federal Government. It warned that unresolved Power Purchase Agreement and Put-Call Option Agreement matters needed progress by October 2019 or GCF's US$100m approval could lapse for a second time. The letter reportedly said 13 sponsors had submitted detailed information packs, eight projects were preferred by May 2019, the sponsors authorised funders to negotiate PPAs/PCOAs/PRGs or other credit support with NBET, and NBET had issued letters agreeing to work directly with funders.
+
+This means the programme had moved beyond a purely abstract pipeline: sponsors had submitted information, a preferred group had been identified, and transaction negotiations were underway. Yet the public evidence still does not establish that the eight became a final approved shortlist or that any had fully satisfied investment conditions.
+
+**Interpretation:** The failure chain appears to include at least two distinct coordination/authorisation problems:
+1. **Public-counterparty contracting:** PPA and PCOA terms and federal agreements were unresolved, according to AFC's contemporaneous letter as reported.
+2. **Accredited-entity readiness:** GCF later required AFC to evidence its own final internal approvals and authority/capacity to implement.
+
+These may be related, but the sources do not establish the causal relationship. Do not collapse them into one “AFC delay” or one “government guarantee failure.” The project economics and tariff/contingent-liability problem remains a third, separate layer.
