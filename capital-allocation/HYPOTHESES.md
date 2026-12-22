@@ -167,3 +167,15 @@ The last concept is already substantially addressed by contingent refinancing gu
 **Falsification test:** Obtain audited fund accounts, approved and released budget lines, staff/committee appointments, investment decisions, disbursement schedules, and project-level records. If these show adequately funded operations and a functioning portfolio, reject the claim that institutional execution is a binding constraint in this case.
 
 **Status:** Plausible, unproven.
+
+## H8 — Project finance can be blocked by inter-organisational contract completion, even after sponsor screening
+
+**Hypothesis:** A recurring bottleneck may arise when sponsors, offtakers, sovereign counterparties, accredited entities, and guarantors must negotiate interdependent agreements (PPA, PCOA, PRG and financing documents), but no party can complete its own approval or commit until the others have resolved their terms.
+
+**Supporting observations:** In September 2019, AFC reportedly said the Nigerian solar programme was stalled because federal agreements could not be finalised; PPA and PCOA matters remained unresolved. The same report said 13 sponsors had submitted information packs and eight projects had been identified as preferred. GCF later required AFC to evidence final internal approvals and implementation authority/capacity.
+
+**Counterarguments:** This may be ordinary commercial negotiation where tariffs and public liabilities were genuinely unacceptable. A process tool cannot make uneconomic terms acceptable or force a sovereign counterparty to assume risk. The source is a news report quoting an AFC letter, not the complete transaction file.
+
+**Falsification test:** Reconstruct the actual negotiation timeline and clause-level issues. If delay mainly reflects rational disagreement over price, termination compensation, or unaffordable liabilities, classify it as an economic/policy constraint, not an execution coordination failure. If repeated document/approval dependencies created avoidable delay across otherwise viable deals, quantify that separately.
+
+**Status:** Plausible and better evidenced than a generic information-gap hypothesis; still unproven.
