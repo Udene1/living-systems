@@ -130,3 +130,27 @@ The last concept is already substantially addressed by contingent refinancing gu
 
 **Status:** Open research hypothesis; not a product proposal.
 
+
+## H10 — Capital facilities can fail between approval and operational readiness
+
+**Claim:** A project-development or blended-finance facility may secure formal approval but fail to meet internal legal, governance, staffing, or execution conditions needed to become operational.
+
+**Evidence lead:** GCF FP104 (Nigeria Solar IPP Support Program) was approved in 2019 but lapsed in 2021. GCF Board decisions document repeated extensions for AFC to evidence final internal approvals and capacity/authority to implement.
+
+**Counterarguments:** This is one programme and may have specific circumstances. The public record does not fully explain the internal cause. Do not generalise to all DFIs or financing facilities.
+
+**Test:** Build a sample of approved-but-lapsed or delayed African infrastructure/blended-finance programmes. Record conditions precedent, time to effectiveness, first disbursement, cancellation/lapse, and reasons. Compare with successful facilities. Determine whether institutional execution readiness is a recurring bottleneck with measurable cost.
+
+**Status:** Strong case lead; not yet a general market-gap finding.
+
+## H11 — Public affordability constraints may dominate project financeability
+
+**Claim:** Some projects fail to close because the tariff, availability payment, or public offtaker obligation required for bankability is unaffordable or creates unsustainable contingent liabilities—not because lenders are irrationally withholding capital.
+
+**Evidence lead:** The original FP104 proposal says the 14 solar IPPs' contracted tariff was unsustainable for NBET and increased sovereign contingent liabilities; most projects needed concessional finance to work at the lower proposed tariff.
+
+**Counterarguments:** The proposal was authored by the facility sponsor and may overstate the need for concessionality. The correct answer depends on project-specific costs, grid value, externalities, and alternative supply costs.
+
+**Test:** Reconstruct the levelised cost, tariff, currency/indexation, payment security, fiscal contingent liability, and economic value for each project. Compare with distributed solar, mini-grids, alternative generation and avoided diesel costs.
+
+**Status:** Open; crucial to distinguish economic viability from private financial bankability.
