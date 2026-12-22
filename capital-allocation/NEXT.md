@@ -81,3 +81,80 @@ Distinguish a process bottleneck from a prudent rejection.
 ## Decision gate
 
 Continue only if evidence identifies a recurring, material, addressable failure. If the projects are mostly unviable, or existing preparation institutions already solve the problem adequately, reject this direction.
+
+# Next Research Actions
+
+## Immediate objective
+
+Determine which specific bottleneck is responsible for projects failing to reach financial close, and whether the failure is addressable without simply transferring uneconomic risk to the public.
+
+## Workstream 1 — Forensic reconstruction of the 14 solar IPPs
+
+Build a project-by-project record for the 14 PPAs signed in 2016:
+- Sponsor, project company, ownership and track record
+- Contracted capacity, site and grid connection
+- PPA tariff, term, currency and indexation
+- PCOA requirements and government position
+- PRG requirements and DFI position
+- Sponsor equity and debt commitments
+- Land, environmental, technical and interconnection readiness
+- Procurement process and selection record
+- Status at 2019, 2022, 2024/25 and 2026
+- Whether the project was abandoned, restructured, replaced, or remains dormant
+
+Do not assume the 14 projects were all technically or financially viable. Test sponsor quality and tariff economics against guarantee constraints.
+
+## Workstream 2 — Compare with Azura-Edo
+
+Reconstruct the Azura-Edo financing and risk allocation:
+- Why did it achieve financial close?
+- Which government commitments, guarantees, and contractual protections were decisive?
+- Who bore the contingent liabilities?
+- What did lenders and DFIs independently diligence?
+- What risks were ultimately borne by Nigerian public institutions?
+- Did the project deliver operating performance consistent with its original case?
+
+Use this comparison to test whether the binding constraint is guarantee credibility, sponsor quality, tariff design, offtaker credit, or transaction structuring.
+
+## Workstream 3 — Trace the Nasarawa State University accommodation case
+
+Find the post-February-2025 status:
+- Did it reach commercial/financial close?
+- Who is the selected developer?
+- What is the final capital structure and affordability mechanism?
+- Did construction begin?
+- How much time and technical-assistance input were required?
+- What changed between the failed initial funding attempts and the advanced negotiation stage?
+
+This is a useful project-preparation case but cannot be counted as a success until close and delivery are verified.
+
+## Workstream 4 — Map existing project-development institutions and actual outcomes
+
+Compare AFC, NSIA/Nigeria Infrastructure Fund, SMDF/AFC facility, InfraCredit/NSIA CFWF, BPE/ICRC PPP processes, UKNIAF legacy pipeline, and DFI facilities.
+
+For each, seek:
+- applications received and screened;
+- mandates/approvals and rejection reasons;
+- project-development capital committed and recovered;
+- average time to financial close;
+- projects reaching financial close;
+- projects that reached construction and operations;
+- preparation costs, guarantees and fiscal exposure;
+- independently assessed service/economic outcomes.
+
+Do not equate announced pipelines with committed finance or completed assets.
+
+## Workstream 5 — Test the possible information/accountability gap
+
+Only after mapping institutions, ask whether missing comparable cohort and outcome data materially impairs:
+- capital provider selection;
+- project screening;
+- learning from failed projects;
+- repeated diligence and preparation costs;
+- accountability for contingent public liabilities.
+
+A disclosure/data mechanism is not justified merely because public reporting is incomplete. Demonstrate who makes a worse decision because of the missing information.
+
+## Decision gate
+
+Proceed only if one recurring failure mode is shown to be material, addressable, and not already adequately handled by existing institutions. If the solar cohort mainly reflects weak sponsors, unaffordable tariffs, or rational public-risk limits, reject the financing-gap interpretation.
