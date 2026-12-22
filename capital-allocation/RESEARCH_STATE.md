@@ -93,3 +93,23 @@ The current focus is not a generic project-preparation gap. The 14 solar IPPs pr
 The central question is now: **which risks can a project reasonably bear, which must be borne by its offtaker or government, and when does the required public backstop become too costly or politically/financially incredible to support the project?**
 
 Do not assume that providing the missing guarantee would be socially optimal. A guarantee is a contingent public liability, not free capital.
+
+## 2026-12-22 — A financing programme itself failed to become operational
+
+The Green Climate Fund's Nigeria Solar IPP Support Program (FP104), implemented through AFC with AfDB co-lending, is a particularly important case. GCF approved it on 28 February 2019. It proposed US$100m GCF lending plus US$367m co-financing to support the first 3–5 utility-scale solar projects (approximately 400 MW) to reach financial close. GCF's current project record marks it Lapsed on 13 February 2021 and records 0.0% financing.
+
+The failure mechanism is partly documented: GCF repeatedly extended the deadline for AFC to submit evidence of final internal approvals and legal authority/capacity to implement. In March 2020, the Board noted with concern the delay and warned that no further extension might be granted after 21 August 2020. The public records examined do not establish every internal reason for AFC's failure to satisfy the condition; do not assert fraud, incompetence, or a single definitive cause.
+
+This creates a second failure point in the capital-allocation chain: not only can projects fail to become bankable, but approved capital facilities can fail to become executable. The distinction matters because this is institutional execution risk, not proof that the underlying solar projects were all good investments.
+
+The original FP104 proposal itself is revealing. It said the contracted US$0.115/kWh tariff was considered unsustainably high for NBET and would worsen sector liquidity and federal contingent liabilities. It proposed reducing the tariff to US$0.075/kWh, but said most projects would not be viable at that price without concessional GCF finance. In other words, the proposed concessional facility was not just filling a conventional bank funding gap; it was bridging a gap between project cost/required returns and the price the public offtaker and sovereign could sustainably support.
+
+The proposal's design also had substantive project selection: screen the 14 projects, shortlist on five criteria, rank by least need for concessionality, and select 3–5. It required at least 30% sponsor equity. This suggests a more discriminating approach than financing all 14.
+
+**Important correction to the solar case:** the 2019 AFC/GCF proposal already recorded that none of the 14 had achieved financial close by its then-extended long-stop date of 21 January 2018. The 2024 NIRP is later evidence that none had closed as of its reporting baseline. The 14-IPP failure is therefore not a new post-2024 discovery.
+
+**Nasarawa student accommodation update:** NASIDA's project page now lists a 7 May 2025 concession-agreement signing as commercial close. Press reporting identifies Advent Integrated Services as the private partner under a 25-year BOT, initially delivering 1,152 of 4,000 planned beds. This is a material milestone after the February 2025 UKNIAF case study. It is not evidence of financial close, construction commencement, completion, or operational performance. The NASIDA page last update is 9 August 2024 despite showing the later milestone, so status needs independent confirmation.
+
+**Nasarawa Project Facilitation Fund:** the state's 29 December 2025 Business and Financial Plan explicitly describes weak upstream preparation, fragmented feasibility/advisory funding, limited contracting-authority capacity, and absent structured risk instruments. It proposes a state-owned PFF to finance preparation, transaction advisory, VGF and contingent liabilities. But the published MEL framework still has blank baselines and targets for several core pipeline and mobilisation KPIs. This is a design document and an institutional self-diagnosis, not proof the fund is operational or effective.
+
+**Revised central question:** Where does the project-to-capital chain fail in practice, including the implementation capacity of the institutions meant to repair it? What is the measurable cost of each failure, and can it be reduced without underwriting bad economics or hiding fiscal liabilities?
