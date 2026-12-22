@@ -9,13 +9,13 @@ Can financial systems better discover, evaluate, fund, monitor, and reallocate c
 
 ## Current focus
 
-Investigate the gap—if any—between a productive project's operating/economic condition, its financial condition, and the availability of suitable capital.
+Investigate why potentially productive infrastructure projects fail to progress from concept and preparation to financial close—and distinguish project-preparation gaps from sponsor, offtaker, sovereign-risk, tariff, regulatory, and grid constraints.
 
 ### Current working question
 
-When a project remains operationally or economically viable but its financing structure becomes unsustainable or replacement capital is unavailable, how well do existing mechanisms identify the situation and preserve value?
+Which exact failure modes prevent otherwise sound projects from reaching financial close, and which are addressable without transferring uneconomic risks to taxpayers or duplicating existing project-development institutions?
 
-This is a research question, not a claim that the market has no solution.
+The 14 Nigerian solar IPPs and the Nasarawa State University accommodation case are initial diagnostic cases. This is a research question, not a claim that the market has no solution.
 
 ## Established observations
 
@@ -64,7 +64,7 @@ The investigation must therefore move upstream: are potentially valuable project
 
 ## Next decision gate
 
-Study the project-preparation-to-financial-close funnel using actual projects and institutional data. Identify rejection, delay, and conversion causes. Do not infer a gap from pipeline size alone.
+Reconstruct the 14 solar IPPs project by project and compare them with Azura-Edo. Trace the Nasarawa student accommodation case beyond its February 2025 status. Obtain cohort-level outcomes from existing project-development institutions. Do not infer a gap from pipeline size or a repeated practitioner estimate alone.
 
 ## 2026-12-22 research update — bankability is not just project preparation
 
