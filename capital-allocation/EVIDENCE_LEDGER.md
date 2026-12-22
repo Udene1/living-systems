@@ -345,3 +345,13 @@ https://nasida.na.gov.ng/documents
 **Use:** The state approved a 2026 appropriation of approximately ₦545.2bn. NASIDA's public document register lists a 2026 budget publication and a Q1 2026 budget implementation report, but the reviewed search results did not expose the relevant detailed line-item or actual expenditure data for the PFF.
 
 **Limit:** No conclusion can yet be drawn about whether the PFF's projected ₦3bn seed capital or ₦2.402bn state contribution was appropriated, released, or spent. The existence of a state budget and a PFF financial plan does not establish PFF funding. This is an explicit unresolved evidence gap.
+
+
+## E39 — AFC's September 2019 warning on unresolved PPA/PCOA negotiations
+
+**TheCable, “EXCLUSIVE: Foreign donors threaten to withdraw funding for Nigeria's first utility-scale solar projects,” 13 September 2019.**  
+https://www.thecable.ng/exclusive-foreign-donors-threaten-to-withdraw-300m-funding-for-nigerias-first-utility-scale-solar-projects/
+
+**Use:** The report reproduces details from an AFC letter dated 10 September 2019 to NBET's managing director. AFC reportedly said the 14-project programme had stalled because agreements with the Federal Government could not be finalised. It said unresolved PPA and Put-Call Option Agreement (PCOA) matters needed significant progress by October 2019 or key approvals, including the US$100m GCF approval, could lapse for a second time. AFC said 13 sponsors had submitted detailed information packs; eight projects were identified as preferred in May 2019; those sponsors authorised funders to negotiate PPAs, PCOAs, partial risk guarantees or other credit support directly with NBET; NBET also issued letters confirming willingness to work directly with funders.
+
+**Limit:** This is a contemporaneous news report based on an AFC letter, not the complete letter or a full official transaction file. It supports the claim that PPA/PCOA and federal counterparty negotiations were an important obstacle in 2019; it does not prove these were the only causes of FP104's eventual lapse. Keep separate from GCF's later formal requirement for AFC to evidence its own final internal approvals and implementation authority/capacity.
