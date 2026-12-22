@@ -113,3 +113,18 @@ The proposal's design also had substantive project selection: screen the 14 proj
 **Nasarawa Project Facilitation Fund:** the state's 29 December 2025 Business and Financial Plan explicitly describes weak upstream preparation, fragmented feasibility/advisory funding, limited contracting-authority capacity, and absent structured risk instruments. It proposes a state-owned PFF to finance preparation, transaction advisory, VGF and contingent liabilities. But the published MEL framework still has blank baselines and targets for several core pipeline and mobilisation KPIs. This is a design document and an institutional self-diagnosis, not proof the fund is operational or effective.
 
 **Revised central question:** Where does the project-to-capital chain fail in practice, including the implementation capacity of the institutions meant to repair it? What is the measurable cost of each failure, and can it be reduced without underwriting bad economics or hiding fiscal liabilities?
+
+
+## 2026-12-22 — Nasarawa PFF: formal design is not demonstrated deployment
+
+New evidence sharpens the Nasarawa PFF test. The December 2025 plan describes a ring-fenced fund hosted by NASIDA, with a Fund Management Committee, an administering officer, a dedicated Secretariat, and Finance and Audit/Risk subcommittees. NASIDA's public document register lists a PFF Regulation and Operational Manual dated 30 December 2025. This is more than a concept note: a governance and operating framework was published.
+
+But its financial plan is still a forecast. It estimates ₦800m seed capital and ₦1.689bn state contribution in 2025; for 2026 it projects ₦3bn seed capital, ₦2.402bn state appropriation, ₦1.05bn DFI/donor grants, and additional assumed reflows/co-financing, producing a ₦7.712bn total. Donor funding is explicitly subject to agreements; some reflows depend on project milestones. These are not verified receipts or disbursements.
+
+A separate NASIDA report covering 2021–2024 says the broader Nasarawa State Infrastructure Fund framework had been established but was “yet to fully kick off.” Do not conflate that older fund with the new PFF, but do treat it as a reason to test implementation rather than infer it from legal and planning documents.
+
+The state approved a 2026 budget of approximately ₦545.2bn. NASIDA's public document register lists the FY2026 budget publication and Q1 2026 budget implementation report, but the reviewed evidence did not establish a PFF-specific appropriation release, cash balance, staff appointment, first project approval, or disbursement. The PFF's operational status therefore remains **unverified**, not proven inactive.
+
+**NSUK update:** NASIDA's live PPP register now labels the student accommodation project “Implementation,” with an indicative ₦14.5bn value and 48-month timeline. NASIDA's own post says the 1,152-bed first phase reached concession signing after an 18-month transaction process supported by UKNIAF. This strengthens evidence of commercial transaction execution, but “Implementation” is not a substitute for evidence of financial close, notice to proceed, construction or physical progress. The 18-month comparison is a self-reported agency claim without a disclosed comparison cohort.
+
+**Research implication:** the next investigation must distinguish at least four states for a public project-development institution: (1) legally constituted, (2) governed/staffed, (3) funded with cash actually released, and (4) making and recovering project-development investments. Only the fourth demonstrates operating capital-allocation capability. For a supported project, distinguish (a) commercial close, (b) financial close, (c) notice to proceed, (d) construction progress, and (e) service delivery.
