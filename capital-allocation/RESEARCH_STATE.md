@@ -22,21 +22,28 @@ This is a research question, not a claim that the market has no solution.
 1. Secondary loan markets allow lenders to transfer existing credit exposure. Assignment and participation are established structures.
 2. A secondary loan sale transfers an existing financial claim; it does not, by itself, inject new money into the project.
 3. Loan trading can be impaired by information asymmetry, adverse selection, and liquidity deterioration.
-4. Takeout finance already exists. India's IIFCL Takeout Finance Scheme is a concrete example of a mechanism that takes out portions of bank exposure and supports capital recycling.
+4. Takeout finance exists. India's IIFCL Takeout Finance Scheme is a concrete example.
 5. Refinancing, restructuring, guarantees, step-in rights, development-finance institutions, and project bonds already address different parts of project-finance continuity.
 6. Financial distress is not identical to operational failure. Some distressed projects continue operating and may be restructured, sold, or refinanced.
 7. A project's ability to attract debt (bankability) is not identical to its social/economic value.
 8. Financing design can affect project investment timing, exit decisions, and exposure to refinancing risk.
-9. Evidence from African dam projects indicates that lender procedures, risk controls, and timing of disbursements can themselves contribute to delays and overruns. The available study uses 28 project completion reports and reports correlations; its abstract's causal framing should not be accepted uncritically.
+9. Evidence from African dam projects indicates that lender procedures, risk controls, and timing of disbursements can be associated with delays and overruns; causal claims require scrutiny.
 10. Nigerian infrastructure research and World Bank policy work identify constraints in long-term local-currency financing, delayed public payments, project preparation, and financial close.
+11. **Critical update: Nigeria already has an established institutional bridge between long-term domestic investors and infrastructure issuers.** InfraCredit's 2025 annual report reports 27 projects reaching financial close, 20 pension-fund investors, and a combined headline guarantee figure of ₦492bn, including ₦170bn of contingent refinancing guarantee. Its FY2025 results separately report ₦266.3bn in guarantee transactions: ₦96.3bn direct guarantees across 13 clients and a ₦170bn contingent refinancing guarantee issued in December 2025 for Transgrid Enerco acquisition financing.
+12. InfraCredit's contingent refinancing guarantee is explicitly designed to support eligible greenfield projects with post-commercial-operation refinancing through senior guaranteed infrastructure bonds. This directly addresses the construction-to-operational-capital transition we were investigating.
+13. InfraCredit's current eligibility requirements include naira-denominated debt, acceptable internal credit profile, at least BBB- investment grade, adequate security, eligible infrastructure activity, and issuer PENCOM compliance. These criteria indicate a defined boundary of the guarantee model, not proof that excluded projects are viable.
+14. InfraCredit's 2025 annual report says its originated/contracted pipeline was ₦628.8bn and mandated pipeline ₦1.26tn across 79 clients; management describes execution scalability, rather than pipeline depth, as the current growth constraint. This is company-reported and needs independent examination.
+15. InfraCredit reports a transaction process with origination, due diligence/structuring, credit approval, documentation, conditions precedent, and financial close. It says assessment can take as little as one month when required information is available, with public bond issuance typically requiring another 4–6 weeks. Complexity and information completeness matter.
+16. A 2026 IFC announcement says InfraCredit had facilitated over ₦600bn of long-term local-currency financing across 28 infrastructure projects and supported 14 first-time issuers. These are institution-reported outputs, not independent measures of additionality or productivity.
 
 ## What is not established
 
 - That viable projects are systematically stranded by a general market failure.
 - That existing restructuring, takeout, refinancing, guarantee, or insolvency mechanisms are inadequate in aggregate.
-- That an information or transfer layer would reduce costs rather than duplicate due diligence.
+- That a new information or transfer layer would reduce costs rather than duplicate due diligence.
 - That additional capital would create net social value rather than refinance weak projects or shift losses.
-- That the problem is large enough, measurable enough, and addressable enough to justify a new financial mechanism.
+- That the remaining bankability gap reflects inefficient finance rather than genuine project, sponsor, governance, revenue, or macroeconomic risk.
+- That execution scalability is a market failure rather than a constraint internal to a particular institution.
 
 ## Key distinctions
 
@@ -47,17 +54,14 @@ This is a research question, not a claim that the market has no solution.
 - **Economic/social value:** broader value created, including benefits not captured in project cash flows.
 - **Secondary liquidity:** ability to sell an existing claim.
 - **New financing:** additional capital actually made available to the productive activity.
-
-These must not be treated as interchangeable.
+- **Bankability formation:** the work required to turn a concept or early-stage project into a sufficiently prepared, structured, documented, and risk-allocated investment opportunity.
 
 ## Current assessment
 
-The initial idea of making project financing transferable is not novel. The initial idea of adaptive or staged funding is not novel either. The remaining question is narrower: whether the handoff between project condition, financial restructuring, and suitable replacement capital creates measurable delays, value destruction, or avoidable project abandonment.
+The initial ideas of making project finance transferable, creating staged finance, or matching completed projects with long-term investors are not novel. In Nigeria, InfraCredit already provides local-currency guarantees, direct guarantees, and a contingent refinancing guarantee designed to bridge project financing stages.
+
+The investigation must therefore move upstream: are potentially valuable projects failing to become bankable because of missing preparation, fragmented data, sponsor capability, risk allocation, offtaker arrangements, permitting, or transaction-execution capacity? Or are these projects correctly excluded because their economics do not justify financing?
 
 ## Next decision gate
 
-Do not advance to solution design until we have:
-1. comparable cases across successful rescue, failed rescue, restructuring, refinancing, and abandonment;
-2. a defensible classification of operational viability versus financial viability;
-3. evidence of the size and causes of any losses;
-4. an inventory of existing mechanisms and why they did or did not work in each case.
+Study the project-preparation-to-financial-close funnel using actual projects and institutional data. Identify rejection, delay, and conversion causes. Do not infer a gap from pipeline size alone.
