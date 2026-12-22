@@ -70,3 +70,26 @@ Examined InfraCredit's official 2025 annual report, product descriptions, annual
 ## 2026-12-22 — Next research question
 
 Investigate the project-preparation-to-financial-close funnel. Seek actual data on projects screened, mandated, credit-approved, guaranteed, delayed, rejected, withdrawn, and reaching financial close. Separate project quality from process friction and institutional capacity.
+
+## 2026-12-22 — Project-preparation ecosystem and a real failure cohort
+
+**Question:** Is the upstream project-preparation gap genuinely unserved, or do existing institutions already provide the relevant capital and expertise?
+
+**Findings:**
+- AFC's project-development unit funds/co-develops early-stage projects and provides technical, environmental, commercial, legal, financial, and structuring support. It generally requires a pre-feasibility study before considering a project and reports individual project-development exposures of US$1m–US$20m.
+- AFC and the Solid Minerals Development Fund have a dedicated Nigeria mining project-development facility. The SMDF investment manual describes origination, screening, evaluation/due diligence, term-sheet development, negotiation, monitoring, and co-development through financial close.
+- NSIA's Nigeria Infrastructure Fund says it identifies domestic infrastructure opportunities, facilitates project development, and recommends investments to its Board.
+- UKNIAF was a technical-assistance programme, not simply a capital pool. Its official site says operations closed in spring 2026 after more than six years. Its Nasarawa State University accommodation case study (February 2025) records failed early design/funding attempts, high costs/inflation, affordability-bankability trade-offs, and institutional-capacity building. At publication, detailed drawings were complete and negotiations advanced, but financial close remained a next step.
+- The World Bank's current Project Development Funds primer says Nigeria's World Bank PPP institutional-strengthening operation did not specifically establish or operationalise a government project development fund. This is evidence of an institutional design gap in that particular programme, not proof that Nigeria has no project-preparation funding at all.
+
+**Case cohort: 14 solar IPPs.**
+- Nigeria signed PPAs in 2016 with 14 solar IPPs for about 1.125 GW of grid-connected capacity.
+- The Nigeria Integrated Resource Plan 2024 says none had reached financial close; it identifies government guarantees as the main challenge and notes renewed discussions without an announced agreement.
+- Earlier Oxford Institute for Energy Studies analysis describes two critical risk instruments: a government put-call option agreement (PCOA) and a partial risk guarantee (PRG) supporting NBET's payment obligations. It also records a tariff dispute: the government sought a reduction from the contracted USD 0.115/kWh to USD 0.075/kWh; only two developers accepted, according to the report's account.
+- A 2022 THISDAY report separately quoted anonymous sources alleging weak sponsor capacity and politically influenced project selection. These allegations are not established facts, but they warn against treating the entire cohort as high-quality projects wrongly blocked by finance.
+
+**Interpretation:** This is a useful case because the projects did not merely lack feasibility studies. They faced a chain of interdependent risks: sponsor credibility, buyer/offtaker credit, sovereign support, tariff affordability, and grid readiness. More project-preparation money alone would not necessarily solve these.
+
+**Evidence limitation:** The often-repeated claim that only 10 of every 100 Nigerian public projects reach financial close is sourced by UKNIAF to a 2021 InfraCredit presentation. No cohort definition, sampling method, project register, observation period, or attrition audit was found in the materials examined. Treat as an indicative practitioner estimate, not a measured national rate.
+
+**Next:** Compare cases where public/offtaker guarantees enabled financial close (e.g. Azura-Edo) with cases where guarantees/tariff alignment failed (14 solar IPPs); establish whether the binding problem is risk allocation, fiscal credibility, project quality, grid constraints, or governance. Separately trace the Nasarawa accommodation case to determine whether it ultimately closed and reached construction.
