@@ -2,60 +2,82 @@
 
 ## Immediate objective
 
-Determine whether existing finance systematically fails to preserve value when productive projects become financially distressed or lose access to suitable capital.
+Determine whether potentially valuable projects are lost before they become bankable, or whether their failure to obtain financing reflects genuine economic, sponsor, governance, demand, or execution risks.
 
-## Workstream 1 — Case comparison
+## Workstream 1 — Map the project-to-capital funnel
 
-Build a structured case matrix containing:
+For Nigerian infrastructure projects, map:
+1. Concept and sponsor formation
+2. Pre-feasibility and feasibility
+3. Project preparation and development support
+4. Permits, land, offtaker, and concession arrangements
+5. Financial structuring and risk allocation
+6. Lender/guarantor mandate
+7. Due diligence and credit approval
+8. Conditions precedent and financial close
+9. Construction and commissioning
+10. Operations and refinancing
+
+For each stage, identify who pays, who evaluates, what evidence is required, what can cause failure, and who bears the sunk cost.
+
+## Workstream 2 — Examine InfraCredit as a real existing system
+
+Use its FY2025 annual report and public product information to answer:
+- What exactly does the Contingent Refinancing Guarantee cover?
+- What are its eligibility and risk conditions?
+- What happened in the ₦170bn Transgrid Enerco transaction?
+- What is the relationship between the direct guarantee and contingent refinancing portfolios?
+- Why does the institution report execution scalability as its current constraint?
+- What proportion of pipeline mandates reach financial close, and over what period?
+- What types of projects are screened out, and for what reasons?
+
+Do not infer rejection rates from pipeline totals unless cohorts and dates are comparable.
+
+## Workstream 3 — Investigate project preparation in Nigeria
+
+Examine project preparation facilities and institutions, including:
+- Nigeria Infrastructure Advisory Facility and successor programmes where relevant
+- Africa Finance Corporation project development work
+- Nigeria Sovereign Investment Authority infrastructure platforms
+- InfraCredit's construction finance warehouse and project preparation initiatives
+- World Bank, AfDB, IFC, and other development-finance project-preparation facilities
+
+Determine what each one funds, its selection criteria, its project pipeline, and actual conversion outcomes.
+
+## Workstream 4 — Build a project case dataset
+
+For each case, record:
 - Project and jurisdiction
-- Sector and project stage
-- Original financing structure
-- Operating condition before distress
-- Financial condition and trigger
-- Whether the project continued operating
-- Intervention: refinancing, restructuring, guarantee, sale, insolvency, public support, or abandonment
-- Time taken to resolve the distress
-- New capital actually injected (not merely claims transferred)
-- Losses borne by lenders, investors, taxpayers, contractors, and users
-- Subsequent operating and financial performance
-- Counterfactual: what likely happens without intervention?
-- Evidence quality and missing data
+- Sector and scale
+- Sponsor and sponsor capability
+- Project preparation support received
+- Feasibility and demand evidence
+- Permitting and offtaker status
+- Financing structure sought
+- Institutions approached
+- Rejection, delay, or withdrawal reasons
+- Time and cost to financial close
+- New capital mobilised versus guarantees or transferred claims
+- Construction and operating outcomes
+- Economic/social value and who captures it
+- Evidence quality and counterfactual uncertainty
 
-Include successful rescues, unsuccessful rescues, orderly restructurings, distressed sales, and abandoned projects. Do not select only positive examples.
+Include projects that succeeded, failed, were abandoned, or never reached financial close.
 
-## Workstream 2 — Nigerian and African evidence
+## Workstream 5 — Test execution scalability
 
-1. Retrieve and examine the full study of 28 major African dam projects (DOI 10.1108/ECAM-03-2023-0286). Determine whether the identification strategy supports causal conclusions.
-2. Trace the World Bank Nigeria Policy Lab proposals on factoring, subordinated lending, collective guarantees, local-currency tenor, and financial close. Find actual implemented cases and outcomes, not only policy recommendations.
-3. Examine project-level evidence from power, roads, ports, water, and agriculture to test whether the issue is sector-specific.
+Investigate whether transaction bottlenecks arise from:
+- incomplete project information;
+- technical, legal, and environmental diligence;
+- sponsor capability;
+- documentation and contracting;
+- government approvals and permitting;
+- credit committee capacity;
+- capital or guarantee concentration limits;
+- investor appetite and market conditions.
 
-## Workstream 3 — Existing mechanism map
-
-For each case, identify whether existing tools were available and why they worked or failed:
-- Takeout finance
-- Refinancing and project bonds
-- Loan assignment and participation
-- Syndicated lending
-- Debt restructuring and insolvency
-- Guarantees and political-risk insurance
-- Development-finance institutions
-- Government support and step-in rights
-- Project monitoring, independent engineer, and technical adviser
-- Factoring of receivables and working-capital finance
-
-## Workstream 4 — Quantification
-
-Estimate, where data permits:
-- Time from distress signal to financing decision
-- Cost of repeated diligence and renegotiation
-- Financing gaps and cost overruns attributable to funding interruption
-- Project value preserved or destroyed
-- Additional capital mobilised versus existing claims transferred
-- Public subsidy and contingent liability
-- Outcomes compared with similar projects
+Distinguish a process bottleneck from a prudent rejection.
 
 ## Decision gate
 
-Continue only if the evidence identifies a recurring, material failure that existing mechanisms do not address adequately.
-
-If the evidence instead shows that outcomes are driven mainly by project fundamentals, governance, macroeconomic shocks, or risks that cannot be efficiently transferred, reject the proposed mechanism direction and investigate another capital-allocation problem.
+Continue only if evidence identifies a recurring, material, addressable failure. If the projects are mostly unviable, or existing preparation institutions already solve the problem adequately, reject this direction.
