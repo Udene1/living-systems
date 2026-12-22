@@ -208,3 +208,19 @@ Reviewed NSIA's original 30 January 2023 commissioning release, the 2016/2022 pu
 **Interpretation:** We cannot yet publish a reliable 14-row outcome table by simply joining on company names. The identity key must include original NBET PPA counterparty, NERC licence number, licensee legal name, site, capacity, and successor/renamed entity. Non-operational is not synonymous with formal PPA termination, and an expired licence does not by itself prove the underlying project company or PPA was terminated.
 
 **Comparator caveat:** Kumbotso is a delivery case, not yet a performance case. Commissioning does not establish actual generation, availability, payment, collection or operating profitability. Its public ownership and project-manager/EPC model also make it an imperfect control for private NBET IPPs.
+
+
+## 2026-12-22 — Kumbotso: commercial activation lag and financial statements
+
+Located a July 2023 KEDCO rate-design filing that describes HASKE's planned business model as a premium-grid-franchising partnership with Konexa and NSIA for medium- and maximum-demand customers in the Challawa Premium Grid area. The filing says the project was 75% complete but the franchising agreement had not yet been finalised; Q3 2023 was the expected completion date.
+
+KEDCO's later announcement says a PPA with Haske Solar Company Ltd was signed and 10MW offtake commenced in August 2025. The plant had been commissioned in January 2023. The formal PPA/offtake milestone therefore followed commissioning by about 2.5 years. This does not rule out interim power supply or other arrangements; the exact operational history needs meter and settlement records.
+
+Reviewed the Kano Solar Fund 2024 financial statements. At year-end 2024 they report:
+- Federal Government contributions: ₦4.708bn;
+- infrastructure assets: ₦7.353bn;
+- cash and cash equivalents: ₦3.638bn;
+- trade and other payables: ₦1.018bn.
+For 2024, revenue consists of ₦348.5m investment income and ₦898.3m revaluation gains. No electricity-sales line is presented. The 2023 comparative similarly shows investment income and revaluation gains, not electricity-sale revenue. PwC issued a review conclusion (moderate assurance) and explicitly said it had not performed an audit.
+
+**Interpretation:** This is a concrete example of the difference between capital expenditure, commissioning and commercial activation. It suggests the plant's route-to-market arrangements lagged the physical asset. However, the financial statements are for the Kano Solar Fund and may not capture every operating-company transaction; no electricity revenue line is not proof that no electricity was delivered. We need generation/dispatch, PPA effective date, billing and collection records before quantifying any cost of delay.
