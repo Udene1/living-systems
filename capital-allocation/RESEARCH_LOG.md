@@ -191,3 +191,20 @@ The NASIDA document register lists a Q1 2026 budget implementation report (publi
 Rechecked the NASIDA live PPP register and the original May 2025 concession announcement. The project is labelled “Implementation,” has ₦14.5bn indicative value and a 48-month timeline; the signed 25-year concession covers 4,000 beds with 1,152 in phase one. NASIDA's official representative described a 24-month phase-one delivery period.
 
 **Finding:** No independently verifiable financial-close date, lender, financial commitments, notice to proceed or dated construction evidence was located in this pass. Keep it at commercial close / administrative implementation status. Do not count it as a closed or operating project.
+
+
+## 2026-12-22 — Kumbotso delivery architecture and NERC roster reconciliation
+
+Reviewed NSIA's original 30 January 2023 commissioning release, the 2016/2022 published list of 14 solar PPA counterparties, and NERC's current online licensee register.
+
+**Kumbotso primary-source facts:** NSIA states that the 10MW, US$16m Kumbotso plant was jointly owned by the federal government, Kano State and Kumbotso LGA; NSIA acted as funds and project manager; it included 12km of evacuation infrastructure; and the EPC consortium delivered it on a turnkey, lump-sum, date-certain basis. This is more operational detail than the timeline alone provides.
+
+**NERC register findings:** Several names and project sites/capacities can be matched to the PPA cohort, and NERC labels them non-operational. However, the register does not cleanly reconcile with the 14-project roster. Notable examples:
+- Motir Dusable is listed as 300MW at Udi, Enugu, not the 100MW Nasarawa roster entry.
+- Anjeed appears as Anjeed Kafanchan Solar Ltd, 100MW at Kafanchan, Kaduna.
+- The register contains other solar licensees (e.g. Sinosun/Jibiya, Shiroro Solar, Avensol/Keffi) and project-company names that cannot be assumed to be members of the 14 PPAs.
+- Some names from the press roster are not found verbatim in the current register.
+
+**Interpretation:** We cannot yet publish a reliable 14-row outcome table by simply joining on company names. The identity key must include original NBET PPA counterparty, NERC licence number, licensee legal name, site, capacity, and successor/renamed entity. Non-operational is not synonymous with formal PPA termination, and an expired licence does not by itself prove the underlying project company or PPA was terminated.
+
+**Comparator caveat:** Kumbotso is a delivery case, not yet a performance case. Commissioning does not establish actual generation, availability, payment, collection or operating profitability. Its public ownership and project-manager/EPC model also make it an imperfect control for private NBET IPPs.
