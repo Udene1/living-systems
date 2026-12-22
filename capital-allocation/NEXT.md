@@ -247,3 +247,17 @@ NASIDA's project register labels the NSUK concession “Implementation,” but t
 - first-phase delivery schedule, student tariffs and occupancy assumptions.
 
 Do not count the project as a financing or delivery success based only on concession signing or a generic “Implementation” status.
+
+
+## Workstream 14 — Reconstruct the 2019 FP104 negotiation sequence
+
+Use the AFC letter reported by TheCable on 13 September 2019 as a lead. Seek the original letter and the subsequent government/NBET response. Establish:
+- What exact PPA terms remained open?
+- What PCOA clauses and sovereign termination commitments were disputed?
+- Did the eight preferred projects remain the same through final diligence?
+- Were the eight reduced to 3–5, and by what criteria?
+- Did NBET or the Federal Government ever sign revised PPAs/PCOAs?
+- Did GCF/AFC receive the internal approval certificate or legal opinion after the August 2020 extension?
+- Did the federal counterparties' negotiation delay cause or merely coincide with AFC's internal approval delay?
+
+The key distinction is between public-counterparty contracting, accredited-entity governance/authority, and project economics. Collect primary documents for each before asserting causality.
