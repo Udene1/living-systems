@@ -355,3 +355,42 @@ https://www.thecable.ng/exclusive-foreign-donors-threaten-to-withdraw-300m-fundi
 **Use:** The report reproduces details from an AFC letter dated 10 September 2019 to NBET's managing director. AFC reportedly said the 14-project programme had stalled because agreements with the Federal Government could not be finalised. It said unresolved PPA and Put-Call Option Agreement (PCOA) matters needed significant progress by October 2019 or key approvals, including the US$100m GCF approval, could lapse for a second time. AFC said 13 sponsors had submitted detailed information packs; eight projects were identified as preferred in May 2019; those sponsors authorised funders to negotiate PPAs, PCOAs, partial risk guarantees or other credit support directly with NBET; NBET also issued letters confirming willingness to work directly with funders.
 
 **Limit:** This is a contemporaneous news report based on an AFC letter, not the complete letter or a full official transaction file. It supports the claim that PPA/PCOA and federal counterparty negotiations were an important obstacle in 2019; it does not prove these were the only causes of FP104's eventual lapse. Keep separate from GCF's later formal requirement for AFC to evidence its own final internal approvals and implementation authority/capacity.
+
+
+## E40 — Two named projects from the 14-IPP cohort now have independently tracked cancellation status
+
+**Premium Times, “Stalled wind farm project in Katsina typifies Nigeria’s struggle to build renewable-energy industry,” 18 October 2026.**  
+https://www.premiumtimesng.com/news/headlines/917951-stalled-wind-farm-project-in-katsina-typifies-nigerias-struggle-to-build-renewable-energy-industry.html
+
+**Use:** The report states that Global Energy Monitor lists the 50MW Onyi solar project in Kokona, Nasarawa, associated with Afrinergia Power Limited, as cancelled (inferred June 2024). It also reports that the 75MW Kankia project promoted by Pan Africa Solar had a NERC generation licence that expired in December 2024; NERC listed it as non-operational and GEM classified it as cancelled (inferred February 2025). The article also reports that NSIA's 10MW Kumbotso solar project was commissioned in 2023.
+
+**Limit:** GEM's “inferred” cancellation is a dataset classification based on lack of observed progress, not necessarily a formal sponsor or government cancellation notice. These two cases do not establish the status of all 14 projects. The 10MW Kumbotso plant is a different, smaller project and procurement/financing structure; it is a counterexample to the claim that Nigeria cannot deliver utility-scale solar at all, not a like-for-like comparator for 50–100MW NBET-backed PPAs.
+
+## E41 — NSIA's Kumbotso solar project and broader renewable investment milestones
+
+**Nigeria Sovereign Investment Authority, “Our History” (official institutional timeline).**  
+https://nsia.com.ng/our-history/
+
+**Use:** NSIA's official timeline says it commenced development of a 10MW solar power plant in Kano in 2019, commenced construction in 2022, and commissioned/operationalised the Kumbotso plant in 2023. It also records a 20MW solar-hydro hybrid joint-venture agreement in Shiroro in 2024 and launch of a Distributed Renewable Energy Fund with Africa50, ISA and SEforALL in 2025.
+
+**Limit:** This is NSIA's self-reported institutional timeline. Kumbotso is 10MW and differs materially from the 50–100MW projects under the 2016 NBET solar PPAs. It demonstrates a delivery pathway exists, but not that the original projects could have been delivered under the same tariff, offtaker, grid and sovereign-risk structure.
+
+## E42 — Nasarawa State 2025 audited financial statements and PFF account visibility
+
+**Nasarawa State Accountant-General, 2025 Annual Report with Financial Statements, published 2026.**  
+https://documents1.worldbank.org/curated/en/099093026121012458/pdf/P174114-8c847a56-9ada-406f-a4f9-1ec699e3e321.pdf
+
+**Use:** The statement's Note 12 lists the state's project and programme intervention fund bank accounts. The published list contains 76 entries and does not show an account named “Project Facilitation Fund” or “PFF.” The report was signed by the Commissioner of Finance on 29 July 2026 and covers the year ended 31 December 2025. This is a useful check against treating the PFF's financial-plan estimates as proven 2025 cash balances.
+
+**Limit:** The PFF Regulation and Operational Manual were listed by NASIDA as dated 30 December 2025, so the fund was only formally documented at year-end. The absence of a separately named PFF account in Note 12 is not proof that the fund received no appropriation, had no account elsewhere in the statements, or was inactive in 2026. The Q1 2026 budget implementation report and 2026 financial records must be inspected for PFF-specific appropriations, releases and expenditure.
+
+## E43 — NSUK concession reached commercial close, not proven financial close
+
+**NASIDA official PPP register and contemporaneous reports.**  
+https://ppp.nasida.na.gov.ng/project/nasarawa-state-university-keffi-on-campus-student-accommodation  
+https://www.linkedin.com/posts/ibrahim-a-abdullahi-9a214a19_great-pleasure-to-bring-to-a-commercial-close-activity-7326206555643691009-xDeO  
+https://www.thecable.ng/nasarawa-government-signs-deal-with-private-firm-to-build-4000-bed-hostel-for-nsuk/
+
+**Use:** The official register lists the NSUK student accommodation PPP at ₦14.5bn indicative value, 48-month duration, and “Implementation” phase. The concessionaire is Advent Integrated Services under a 25-year BOT/DBOT concession; the first phase is 1,152 beds. A NASIDA official's contemporaneous LinkedIn post says phase one was to be delivered over 24 months and describes the transaction as commercial close.
+
+**Limit:** The published status label and concession signature do not verify debt/equity funding, financial close, notice to proceed, construction start or physical progress. The NASIDA page's displayed last-update date is 9 August 2024 even though it includes the May 2025 milestone, so its “Implementation” label may not be a fresh progress report.
