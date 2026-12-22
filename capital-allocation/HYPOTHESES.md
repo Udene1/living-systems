@@ -154,3 +154,16 @@ The last concept is already substantially addressed by contingent refinancing gu
 **Test:** Reconstruct the levelised cost, tariff, currency/indexation, payment security, fiscal contingent liability, and economic value for each project. Compare with distributed solar, mini-grids, alternative generation and avoided diesel costs.
 
 **Status:** Open; crucial to distinguish economic viability from private financial bankability.
+
+
+## H7 — Project-development institutions may be formally established but lack deployable capital or execution capacity
+
+**Hypothesis:** Some project-to-capital failures occur inside institutions created to solve them: legal mandate and operating design may precede staffing, cash release, investment approvals, and actual project-development disbursements.
+
+**Supporting observations:** Nasarawa's PFF has a published business plan, regulation and operational manual, while its projected 2026 capitalisation includes large state and donor assumptions not yet verified as cash. NASIDA's earlier report said the broader State Infrastructure Fund had not fully kicked off.
+
+**Counterarguments:** The newer PFF may have been operationalised since the earlier report; the absence of easily discoverable disbursement records is not evidence of zero activity. Formal governance documents are a legitimate implementation milestone.
+
+**Falsification test:** Obtain audited fund accounts, approved and released budget lines, staff/committee appointments, investment decisions, disbursement schedules, and project-level records. If these show adequately funded operations and a functioning portfolio, reject the claim that institutional execution is a binding constraint in this case.
+
+**Status:** Plausible, unproven.
