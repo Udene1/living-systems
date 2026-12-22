@@ -145,3 +145,96 @@ https://infracredit.ng/our-products/our-financial-guarantee/
 ## Source quality policy
 
 Prefer primary institutional reports, peer-reviewed empirical studies, official programme data, and transparent case records. Record publication date, sample, method, geography, and limitations. A source's conclusion must not be broadened beyond its evidence.
+
+## E18 — UKNIAF / InfraCredit practitioner estimate of project conversion
+
+**UKNIAF, “Briefing Note: What makes a project bankable?” (July 2024) and “Access to Climate Finance: Report of Roundtable 2” (May 2024).**  
+https://ukniaf.ng/wp-content/uploads/2024/07/Briefing-Note-How-to-make-a-project-bankable.pdf  
+https://ukniaf.ng/wp-content/uploads/2025/08/Access-to-Climate-Finance-Report-of-Roundtable-2.pdf
+
+**Use:** These materials state that, for every 100 public projects conceptualised and selected at initiation, 20 reach execution and 10 reach financial/project close. They identify weak project-origination frameworks, limited screening, poor strategic alignment, and mismatches between public/private delivery models as recurring issues. The roundtable report records state-level demand for project-origination support.
+
+**Critical limitation:** The briefing explicitly attributes the 100/20/10 statistic to a 2021 InfraCredit presentation by Chinua Azubike to a BPE webinar. The reviewed materials do not disclose a project-level dataset, denominator definition, sample, time window, or method. It is a repeated practitioner estimate, not a verified national conversion statistic. Do not use it as a measured national failure rate.
+
+## E19 — UKNIAF Nasarawa State University accommodation case study
+
+**UKNIAF, “Delivering Climate-Smart and Inclusive Student Accommodation: A case study on the development of a public-private partnership in Nasarawa State, Nigeria,” February 2025.**  
+https://ukniaf.ng/wp-content/uploads/2025/06/NSUK-Case-study.pdf
+
+**Use:** Records early unsuccessful attempts to develop a practicable design and funding package for 4,000 student beds; UKNIAF subsequently supported project conceptualisation, stakeholder engagement, outline business case, screening, commercial-model selection, and institutional capacity. It identifies inflation, high costs, affordability-bankability tension, and institutional capacity as challenges. At publication, detailed drawings were complete and negotiations advanced, but commercial and financial close were still stated as next steps.
+
+**Limit:** A qualitative case study, not an impact evaluation. The document does not establish final financial close or construction. Follow-up status remains to be verified.
+
+## E20 — AFC project development capability
+
+**Africa Finance Corporation, “Project Development.”**  
+https://www.africafc.org/our-approach/project-development
+
+**Use:** AFC explicitly provides project development financing, co-development, advisory, technical expertise, and end-to-end project coordination. It funds third-party development costs including feasibility, technical/environmental studies, project structuring, financial modelling, legal advisory, and contract negotiations. It states that projects generally need completed pre-feasibility and that single-project development exposure ranges from US$1m to US$20m. It also describes AFC-SMDF support for Nigerian mining projects.
+
+**Limit:** Institutional product description. Does not disclose comprehensive application counts, rejection rates, project-preparation conversion cohorts, or independently evaluated additionality.
+
+## E21 — NSIA Nigeria Infrastructure Fund
+
+**Nigeria Sovereign Investment Authority, “Nigeria Infrastructure Fund.”**  
+https://nsia.com.ng/nigeria-infrastructure-fund
+
+**Use:** NSIA describes an in-house investment team that identifies infrastructure opportunities, facilitates project development, and recommends projects for investment. Confirms a domestic institutional project-development function.
+
+**Limit:** Mandate description, not a project-level conversion or impact dataset.
+
+## E22 — World Bank Project Development Funds primer: Nigeria institutional gap
+
+**World Bank PPP Resource Center, “Funding — Primer on Project Development Funds.”**  
+https://ppp.worldbank.org/funding-primer-project-development-funds
+
+**Use:** Explains public project-development fund financing, success fees, reimbursement mechanisms, and the high-risk economics of project preparation. It specifically states that World Bank financing in Nigeria strengthened PPP institutions and capacity but did not include specific support to establish or operationalise a project development fund.
+
+**Limit:** This is a statement about the design of the cited World Bank operation, not proof that no Nigerian public or private project-preparation facility exists. AFC, NSIA, SMDF, InfraCredit and technical-assistance programmes are separate mechanisms.
+
+## E23 — Nigeria Integrated Resource Plan 2024 (published 2025)
+
+**Federal Ministry of Power, “Nigeria Integrated Resource Plan 2024.”**  
+https://ukniaf.ng/wp-content/uploads/2025/05/Nigeria-Integrated-Resource-Plan-report-2025-20-Feb-WEBSITE-FINAL.pdf
+
+**Use:** Reports that 14 solar IPPs signed PPAs in 2016 for approximately 1.12 GW, but none had reached financial close. Identifies provision of government guarantees to mitigate developer risk as the main challenge and notes that discussions on reactivating PPAs had resumed without announced agreements. Also flags grid operability/transmission limitations as constraints on integration of solar IPPs.
+
+**Limit:** Official planning document, but its description is a summary rather than a transaction-by-transaction forensic audit. It does not resolve whether guarantees, tariff economics, sponsor capability, procurement, grid constraints, or other issues were decisive for each individual project.
+
+## E24 — Oxford Institute for Energy Studies: Nigerian on-grid renewables market constraints
+
+**Oxford Institute for Energy Studies, “Overcoming the Market Constraints to On-Grid Renewable Energy Investments in Nigeria,” EL37, November 2019.**  
+https://www.oxfordenergy.org/wpcms/wp-content/uploads/2019/11/Overcoming-the-Market-Constraints-to-On-Grid-Renewable-Energy-Investments-in-Nigeria-EL37.pdf
+
+**Use:** Detailed analysis of the 14 solar IPPs and the Nigerian Electricity Supply Industry. Describes the need for a put-call option agreement (PCOA) and partial risk guarantee (PRG), NBET's role as central offtaker, government reluctance to accept the original tariff, and the interdependence between offtaker liquidity, sovereign support, and project bankability. Provides a useful comparison with Azura-Edo, which reached financial close with PRG and PCOA support.
+
+**Limit:** Published in 2019; it describes the situation at that time. Reconcile with later official status reports before making current claims.
+
+## E25 — 14 solar IPPs: 2022 reporting on sponsor capability and tariff dispute
+
+**THISDAY, “Six Years After Signing 1125mw Power Purchase Deals, 14 Firms Fail to Get Funding,” 25 April 2022.**  
+https://www.thisdaylive.com/2022/04/25/six-years-after-signing-1125mw-power-purchase-deals-14-firms-fail-to-get-funding/
+
+**Use:** Reports that none of the 14 projects had reached financial close six years after PPAs; cites anonymous industry sources alleging inadequate sponsor competence/capital and political influence in project selection, and describes a tariff disagreement.
+
+**Limit:** Some allegations are anonymous and contested; do not treat them as verified findings. Use as evidence of competing explanations requiring project-level verification.
+
+## E26 — UKNIAF programme closure and scope
+
+**UKNIAF official website and programme description.**  
+https://ukniaf.ng/  
+https://ukniaf.ng/about-us/
+
+**Use:** UKNIAF describes itself as a technical-assistance programme supporting Nigeria's ability to plan, finance, deliver, and maintain infrastructure. Its homepage states that it closed operations in spring 2026 after more than six years.
+
+**Limit:** Programme-level description; does not provide a full public cohort of projects supported and their final outcomes.
+
+## E27 — AFC-SMDF project development facility and process
+
+**AFC / Solid Minerals Development Fund, “An Overview of the Investment Process” and project-development information.**  
+https://www.smdf.gov.ng/investment-manual.pdf  
+https://www.africafc.org/our-approach/project-development/unlocking-developmental-financing-for-the-mining-sector
+
+**Use:** Documents a Nigerian mining project-development partnership with origination, initial screening, evaluation/due diligence, committee review, term-sheet, negotiation, monitoring, and co-development through financial close. Applicants are expected to have pre-feasibility studies and relevant permits.
+
+**Limit:** Programme design and process documentation; application volumes, rejection rates, and completed-project conversion outcomes remain unverified.
