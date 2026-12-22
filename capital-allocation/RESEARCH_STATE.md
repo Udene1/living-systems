@@ -65,3 +65,23 @@ The investigation must therefore move upstream: are potentially valuable project
 ## Next decision gate
 
 Study the project-preparation-to-financial-close funnel using actual projects and institutional data. Identify rejection, delay, and conversion causes. Do not infer a gap from pipeline size alone.
+
+## 2026-12-22 research update — bankability is not just project preparation
+
+The evidence now shows that Nigeria has multiple project-development and preparation actors, so a generic project-preparation fund or project-readiness platform is not a defensible novelty claim.
+
+- Africa Finance Corporation (AFC) explicitly funds and co-develops early-stage projects, including technical/environmental studies, feasibility, structuring, legal work, and contract negotiation. Its published project-development exposure is US$1m–US$20m per project, and it requires pre-feasibility before consideration.
+- AFC and Nigeria's Solid Minerals Development Fund (SMDF) have a dedicated project-development partnership for mining projects.
+- NSIA's Nigeria Infrastructure Fund identifies opportunities, facilitates project development, and recommends projects for investment.
+- InfraCredit/NSIA's Construction Finance Warehouse Facility already addresses construction-stage liquidity and later refinancing for eligible projects.
+- UKNIAF provided technical assistance rather than acting as a universal project-preparation bank; it closed operations in spring 2026.
+
+A more specific observed failure is the 14 Nigerian solar IPPs with PPAs signed in 2016 for approximately 1.125 GW. Nigeria's 2024 Integrated Resource Plan (published 2025) says none had reached financial close, identifying the provision of government guarantees as the main challenge and noting renewed discussions without announced agreements. Earlier research describes a more complicated combination: NBET/offtaker credit risk, partial risk guarantees, put-call option agreements, tariff renegotiation, grid constraints, and questions about sponsor capability. These competing explanations must remain separate.
+
+The UKNIAF 10%-to-financial-close statistic is not a verified administrative cohort dataset. The 2024 roundtable report traces it to a 2021 InfraCredit presentation; the same statistic appears in a 2024 UKNIAF briefing. It is a practitioner estimate repeated in programme materials, not a published longitudinal census with a defined denominator, time window, project list, or attrition audit. Do not use it as a measured national conversion rate.
+
+A UKNIAF case study of Nasarawa State University student accommodation shows an assisted project where early design and funding attempts failed, UKNIAF helped redesign and structure it, and detailed drawings/negotiations were advanced. But as of the February 2025 case study, commercial and financial close were still future objectives. It is evidence of real preparation work and friction, not yet evidence of successful conversion.
+
+**Updated working question:** Which exact failure modes prevent otherwise sound projects from reaching financial close—project economics, sponsor quality, public/offtaker creditworthiness, sovereign guarantees, regulatory/grid infrastructure, project preparation, or transaction execution—and which of these failures are actually addressable by a financing mechanism?
+
+**Assessment:** We have found concrete failure cases and a dense ecosystem of existing support. We have not established that there is an unmet market opportunity. The next step is comparative causal diagnosis, not product ideation.
