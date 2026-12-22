@@ -65,3 +65,21 @@
 **Decision:** Analyse feasibility/advisory, sponsor development capital, public/offtaker guarantees, grid readiness, tariff policy, and project execution as separate interventions.
 
 **Reason:** More preparation funding cannot fix an uneconomic tariff, weak sponsor, insolvent offtaker, missing grid, or unaffordable sovereign guarantee.
+
+## 2026-12-22 — Distinguish programme approval from executable capital
+
+**Decision:** Treat GCF FP104 as an approved-but-lapsed financing programme, not as a deployed fund or proof that finance reached the solar projects.
+
+**Reason:** GCF's portfolio record says the programme lapsed in February 2021 and records zero financing. Board decisions document repeated extensions for AFC to evidence final internal approvals and implementation authority/capacity.
+
+## 2026-12-22 — Treat tariff affordability and contingent liabilities as primary explanations
+
+**Decision:** Do not describe the 14 solar IPPs as simply blocked by guarantee scarcity.
+
+**Reason:** The original FP104 proposal says the PPA tariff was unsustainable for NBET and increased federal contingent liabilities; it proposed concessional finance to make projects viable at a lower tariff. A guarantee or subsidy could shift risk rather than solve underlying economics.
+
+## 2026-12-22 — Update NSUK accommodation case status
+
+**Decision:** Mark the NSUK project as having reached reported commercial close on 7 May 2025, but not verified financial close or construction.
+
+**Reason:** NASIDA records concession agreement signing; news reports identify Advent Integrated Services and a 25-year BOT. There is no verified evidence yet of financing close, construction start, completion, or occupancy.
