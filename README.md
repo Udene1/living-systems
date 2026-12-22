@@ -32,6 +32,10 @@ This is a research question, not an established result. The project does not ass
 
 Earlier milestones have been explored in conversation and will be documented only when their arguments are consolidated.
 
+## Separate research track
+
+- [The Architecture of Capital Allocation](capital-allocation/README.md) — an independent investigation into financial capital allocation, project distress, and continuity of productive investment. This is a separate research subject housed here for convenience; it is not part of the Living Systems computing thesis.
+
 ## What this project is not
 
 At this stage, Living Systems is not a product specification, an agent framework, an automation platform, a chatbot, or an extension of another project. It is an independent inquiry into the foundations and possible future forms of computing.
