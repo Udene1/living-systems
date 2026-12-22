@@ -313,3 +313,35 @@ https://api.nasida.na.gov.ng/public/services/Nasarawa%20State%20Project%20Facili
 **Use:** State plan explicitly identifies weak upstream preparation, fragmented feasibility/advisory funding, limited contracting-authority capacity and missing project-risk instruments. Proposes a state-owned PFF to fund feasibility, transaction advisory, safeguards, procurement documentation, viability-gap support and contingent-liability management. It includes a project pipeline and monitoring framework.
 
 **Limit:** Strategy/business plan, not evidence of actual fund capitalisation, disbursements, financial closes or outcomes. Several MEL baselines and targets remain placeholders in the published framework.
+
+
+## E36 — NASIDA's Project Facilitation Fund governance and capitalisation design
+
+**Nasarawa Investment and Development Agency (NASIDA), “Nasarawa State Project Facilitation Fund (PFF) Business and Financial Plan,” 29 December 2025; related NASIDA institutional documents.**  
+https://api.nasida.na.gov.ng/public/services/Nasarawa%20State%20Project%20Facilitation%20Fund%20%28PFF%29%20Business%20and%20Financial%20Plan.pdf  
+NASIDA institutional documents: https://nasida.na.gov.ng/documents
+
+**Use:** The plan describes the PFF as a ring-fenced fund hosted within NASIDA, with a Fund Management Committee, an Officer Administering the Fund, a dedicated Secretariat, and Finance and Audit/Risk subcommittees. Its capitalisation table estimates ₦800m seed capital and ₦1.689bn state budget contribution in 2025; for 2026 it projects ₦3bn seed capital, ₦2.402bn annual state appropriation, ₦1.05bn DFI/donor grants, plus assumed reflows, federal co-financing and other sources. The resulting 2026 projected capitalisation is ₦7.712bn. The plan itself makes clear that donor funds are subject to available grant agreements and some reflows depend on project milestones. NASIDA's document register lists a PFF Regulation and an Operational Manual dated 30 December 2025.
+
+**Critical limitation:** These are planning estimates and institutional design documents, not audited cash receipts, appropriations actually released, fund balances, executed grant agreements, disbursements or project outcomes. Do not describe ₦7.712bn as money raised or available. A separate NASIDA report covering 2021–2024 says the broader Nasarawa State Infrastructure Fund was “yet to fully kick off”; that is a historical status of the broader fund and must not be conflated with the newly designed PFF.
+
+## E37 — Nasarawa institutional status and NSUK project register
+
+**NASIDA, “Four Years of Innovation, Transformation and Growth | 2021–2024”; NASIDA PPP project register; NASIDA social media post on NSUK concession.**  
+https://api.nasida.na.gov.ng/services/NASIDA/08-01-2025/NASIDA%20REPORT%200.6.pdf  
+https://ppp.nasida.na.gov.ng/project/all  
+https://www.linkedin.com/posts/nasarawa-investment-and-development-agency_ppps-partnerships-publicprivatepartnerships-activity-7326267711099957249-fORK
+
+**Use:** NASIDA's 2021–2024 report states that the Nasarawa State Infrastructure Fund framework had been set up but the fund was “yet to fully kick off.” The NASIDA public project register currently labels the NSUK accommodation PPP “Implementation,” with a ₦14.5bn indicative value and a 48-month implementation timeline. NASIDA's post about the 7 May 2025 concession signing says the 1,152-bed first phase was completed as a transaction in 18 months, compared with more than 40 months for similar transactions in other states, and attributes technical assistance to UKNIAF.
+
+**Limit:** “Implementation” is a project-stage label, not independently verified evidence of financial close, notice to proceed, construction or physical progress. The 18-month comparison is NASIDA's own claim; no matched comparison sample or independent validation was located. The older Infrastructure Fund's slow start is relevant institutional history but not proof that the new PFF has the same status.
+
+## E38 — Nasarawa State 2026 budget and PFF execution gap
+
+**Voice of Nigeria, “Nasarawa Governor Assents To N545 Billion 2026 Budget,” 29 December 2025; NASIDA institutional document register.**  
+https://von.gov.ng/nasarawa-governor-assents-to-n545-billion-2026-budget/  
+https://nasida.na.gov.ng/documents
+
+**Use:** The state approved a 2026 appropriation of approximately ₦545.2bn. NASIDA's public document register lists a 2026 budget publication and a Q1 2026 budget implementation report, but the reviewed search results did not expose the relevant detailed line-item or actual expenditure data for the PFF.
+
+**Limit:** No conclusion can yet be drawn about whether the PFF's projected ₦3bn seed capital or ₦2.402bn state contribution was appropriated, released, or spent. The existence of a state budget and a PFF financial plan does not establish PFF funding. This is an explicit unresolved evidence gap.
