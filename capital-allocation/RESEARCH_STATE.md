@@ -141,3 +141,30 @@ This means the programme had moved beyond a purely abstract pipeline: sponsors h
 2. **Accredited-entity readiness:** GCF later required AFC to evidence its own final internal approvals and authority/capacity to implement.
 
 These may be related, but the sources do not establish the causal relationship. Do not collapse them into one “AFC delay” or one “government guarantee failure.” The project economics and tariff/contingent-liability problem remains a third, separate layer.
+
+
+## 2026-12-22 — Project-level outcomes and a counterexample to blanket failure
+
+New 2026 reporting identifies two named members of the 14-project solar cohort with cancellation status in the Global Energy Monitor dataset:
+- Onyi, a 50MW project associated with Afrinergia Power Limited in Nasarawa, is listed as cancelled, inferred June 2024.
+- Kankia, a 75MW Pan Africa Solar project in Katsina, had a NERC generation licence that expired in December 2024, is listed by NERC as non-operational, and is classified by GEM as cancelled, inferred February 2025.
+
+These are useful project-level outcomes, but “inferred cancellation” is a tracker classification based on lack of observed progress, not necessarily a formal cancellation announcement. They do not establish the status of the other 12 projects.
+
+The same October 2026 Premium Times report notes that NSIA's 10MW Kumbotso solar plant was commissioned in 2023. NSIA's own timeline says development began in 2019, construction in 2022, and commissioning in 2023. This is a meaningful counterexample to the claim that Nigeria cannot deliver solar generation. It is not a like-for-like comparator: 10MW, a different project sponsor/financing structure, and not one of the 50–100MW NBET-backed 2016 PPAs.
+
+**Interpretation:** The evidence points away from a generic “no finance for solar” explanation. Delivery depends on the specific market architecture: project size, offtaker, tariff/payment arrangements, grid evacuation, sponsor capability, and institutional sponsor/developer. We need project-level comparison rather than national-level averages.
+
+## 2026-12-22 — PFF cash visibility: a useful but incomplete audit check
+
+Nasarawa's 2025 Accountant-General financial statements were published in 2026. Note 12 lists project/programme intervention fund bank accounts, but no separately named Project Facilitation Fund/PFF account appears in the published list. This is a useful reason not to treat the PFF plan's projected 2025 capitalisation as proof of a funded account.
+
+However, the PFF Regulation and Operational Manual were listed as dated 30 December 2025, immediately before year-end. The 2025 accounts therefore cannot establish whether the fund received or spent money during 2026. The Q1 2026 budget implementation report is listed by NASIDA, but the detailed PFF line and release data have not yet been extracted. The correct status remains **funding and deployment unverified**, not “no funding.”
+
+The 2025 state financial statements also show why project-fund tracing is difficult: they contain many distinct intervention accounts and programme balances. The absence of a PFF-named entry in one note does not rule out a different accounting treatment or later account opening.
+
+## 2026-12-22 — NSUK PPP: “Implementation” remains a weak status signal
+
+The NASIDA public register labels the NSUK accommodation PPP “Implementation,” with a ₦14.5bn indicative value and a 48-month duration. The concession agreement with Advent Integrated Services was signed in May 2025; the first phase is 1,152 beds and a 25-year BOT/DBOT concession. An official NASIDA post described phase one as planned for delivery over 24 months.
+
+No primary evidence located in this pass establishes financial close, debt/equity funding, notice to proceed, contractor mobilisation or physical construction progress. Treat the register's generic phase as an administrative status, not verified construction. The project should not yet be counted as a successful capital mobilisation or delivered asset.
