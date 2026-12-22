@@ -158,3 +158,21 @@ A disclosure/data mechanism is not justified merely because public reporting is 
 ## Decision gate
 
 Proceed only if one recurring failure mode is shown to be material, addressable, and not already adequately handled by existing institutions. If the solar cohort mainly reflects weak sponsors, unaffordable tariffs, or rational public-risk limits, reject the financing-gap interpretation.
+
+## Updated immediate research objective
+
+For the 14 solar IPPs, distinguish:
+1. **Project-level quality:** sponsor equity, track record, feasibility, land, permits, grid connection and technical design.
+2. **Contract economics:** tariff, currency, indexation, PPA duration, curtailment, payment terms.
+3. **Offtaker risk:** NBET liquidity and payment capacity.
+4. **Sovereign risk:** PCOA scope, currency, trigger, fiscal exposure and government's willingness/ability to honour it.
+5. **DFI risk mitigation:** PRG structure, amount, conditions, withdrawal/pause decisions and reform conditionality.
+6. **System readiness:** transmission capacity, grid operability, dispatch and evacuation.
+
+## Workstream 6 — Azura-Edo comparator
+
+Use primary World Bank, IFC and MIGA records to reconstruct the Azura-Edo package. Identify what was different from the solar cohort: sponsor quality, site, gas/grid access, PPA, payment security, political-risk cover, lender mix, and fiscal commitments. Do not assume the comparison is causal because the project types and risk profiles differ.
+
+## Workstream 7 — Recheck the 14-IPP cohort after the 2024 NIRP
+
+Search for official 2025–2026 status updates, revised PPAs, terminations, direct bilateral offtake, grid connection changes, and any individual projects that progressed. The NIRP's statement is a 2024-status baseline published in 2025, not proof of each project's status on 22 December 2026.
