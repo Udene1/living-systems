@@ -56,3 +56,10 @@ The original proposal also says the 14 solar PPAs' tariff was unsustainable for 
 The Nasarawa State University accommodation PPP reached reported commercial close through a concession agreement signed 7 May 2025 with Advent Integrated Services. Financial close and construction remain unverified. Nasarawa's December 2025 Project Facilitation Fund plan describes the same upstream project-preparation problems under study, but its published performance framework still contains baseline/target placeholders.
 
 **Current focus:** the transition from project preparation and financing approval to an executable, financially closed transaction. Separate project economics, sponsor capability, public-risk affordability, and institutional execution. No product opportunity is validated.
+
+
+## 2026-12-22 — Institutional design versus operational capital
+
+The Nasarawa PFF now has a published business/financial plan, regulation and operational manual. Its 2026 plan projects ₦7.712bn in total capitalisation, but the figures include forecast state contributions, donor grants subject to agreements, expected reflows and other sources. They are not verified cash receipts or disbursements. NASIDA's earlier report also says the broader Nasarawa State Infrastructure Fund was yet to fully kick off; this is a caution, not proof about the newer PFF.
+
+The key test is now whether the PFF has actual appropriations, released cash, appointed governance/staff, approved project investments and measurable project outcomes. Legal establishment and a financial plan are not deployment.
