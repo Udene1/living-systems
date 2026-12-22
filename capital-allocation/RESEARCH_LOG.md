@@ -131,3 +131,21 @@ Separately, Nasarawa State University's 4,000-bed accommodation PPP moved from t
 Nasarawa's 29 December 2025 PFF Business and Financial Plan identifies upstream preparation and transaction execution constraints and sets up a state-owned facilitation-fund model. Several core MEL baselines/targets in the published framework remain placeholders. It is a proposed/operationalising institutional design, not an evaluated success.
 
 **Interpretation:** We now have evidence of two distinct failures: projects can fail to reach financial close, and a programme intended to help them can itself fail its implementation conditions. These should be analysed separately.
+
+
+## 2026-12-22 — Nasarawa PFF: verify the institution beyond its business plan
+
+Returned to NASIDA's institutional document register and cross-checked the PFF plan against the agency's 2021–2024 report and the state's 2026 budget record.
+
+**Findings:**
+- The PFF plan describes a ring-fenced fund hosted by NASIDA, with a Fund Management Committee, administering officer, dedicated Secretariat, and Finance and Audit/Risk subcommittees.
+- NASIDA's document register lists a PFF Regulation and Operational Manual dated 30 December 2025. This indicates formal institutional design has progressed beyond a proposal.
+- The plan projects 2026 capitalisation of ₦7.712bn. Its components include ₦3bn seed capital, ₦2.402bn state budget appropriations, ₦1.05bn donor/DFI grants, plus reflows, federal co-financing and other sources.
+- These figures are forecasts, not verified cash. The plan says donor resources depend on grant agreements and reflows occur as projects reach milestones.
+- NASIDA's report on 2021–2024 says the broader Nasarawa State Infrastructure Fund was “yet to fully kick off.” This is a cautionary institutional precedent, but the older Infrastructure Fund should not be conflated with the PFF.
+- The state approved a 2026 budget of about ₦545.2bn. NASIDA's document register lists the detailed FY2026 budget publication and Q1 budget implementation report, but we have not yet extracted a PFF-specific appropriation, release, or expenditure.
+- NASIDA's PPP register labels NSUK accommodation “Implementation.” The agency says the 1,152-bed first phase reached concession signing after an 18-month process, but this does not establish financial close or construction.
+
+**Interpretation:** We have evidence of institutional design, but not yet evidence of funded operational capacity. The absence of an easily located public disbursement record is not proof that no disbursement occurred.
+
+**New analytical distinction:** institution established ≠ governance staffed ≠ capital appropriated ≠ cash released ≠ project-development investment approved ≠ project reaching financial close ≠ asset built and operating. The research dataset should record each milestone separately.
