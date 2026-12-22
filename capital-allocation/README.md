@@ -63,3 +63,12 @@ The Nasarawa State University accommodation PPP reached reported commercial clos
 The Nasarawa PFF now has a published business/financial plan, regulation and operational manual. Its 2026 plan projects ₦7.712bn in total capitalisation, but the figures include forecast state contributions, donor grants subject to agreements, expected reflows and other sources. They are not verified cash receipts or disbursements. NASIDA's earlier report also says the broader Nasarawa State Infrastructure Fund was yet to fully kick off; this is a caution, not proof about the newer PFF.
 
 The key test is now whether the PFF has actual appropriations, released cash, appointed governance/staff, approved project investments and measurable project outcomes. Legal establishment and a financial plan are not deployment.
+
+
+## 2026-12-22 — First project-level outcome evidence
+
+An October 2026 investigation reports that two projects from the 2016 solar IPP cohort—Onyi (Afrinergia) and Kankia (Pan Africa Solar)—are now listed as cancelled by Global Energy Monitor, with dates inferred from lack of progress. Kankia's NERC licence expired in 2024 and NERC lists it as non-operational. This does not establish the status of all 14.
+
+A useful counterexample is NSIA's 10MW Kumbotso solar plant, developed from 2019, built from 2022 and commissioned in 2023. This shows solar delivery is possible in Nigeria, but does not prove the original 50–100MW NBET-backed PPAs had viable economics or equivalent conditions.
+
+The Nasarawa PFF's projected capitalisation still cannot be treated as cash deployed. The state's 2025 financial statements do not list a separately named PFF account in the project/programme intervention-fund note; because the PFF's regulation/manual were dated 30 December 2025, this is not evidence about 2026 funding. The actual 2026 budget releases and PFF transactions remain unverified.
