@@ -8,7 +8,7 @@ Chronological record of the capital-allocation investigation. Entries distinguis
 
 **Working direction:** Examine whether capital can be better discovered, evaluated, funded, and reallocated at the level of productive opportunities rather than only at company/security level.
 
-**Important caution:** Productivity, risk, externalities, time-to-production, absorptive capacity, and information quality complicate any simple ranking of opportunities by expected return.
+**Caution:** Productivity, risk, externalities, time-to-production, absorptive capacity, and information quality complicate any simple ranking of opportunities by expected return.
 
 ## 2026-12-22 — Existing mechanisms challenge novelty
 
@@ -24,15 +24,11 @@ A secondary loan sale changes who owns the credit exposure. The purchase price g
 
 **Finding:** Financial-claim mobility and productive-capital formation are different processes.
 
-**Open question:** Do frictions in transferring information, rights, and project understanding prevent capital from moving to a productive use when the original financier exits?
-
 ## 2026-12-22 — Takeout finance
 
-India's IIFCL Takeout Finance Scheme demonstrates that lenders can be taken out of infrastructure exposure to support capital recycling. IIFCL's 2024–25 annual report records substantial cumulative sanctions and disbursements.
+India's IIFCL Takeout Finance Scheme demonstrates that lenders can be taken out of infrastructure exposure to support capital recycling.
 
-**Finding:** A general takeout-finance mechanism is established and operating at scale.
-
-**Decision:** Do not propose a generic takeout-finance platform as the invention.
+**Finding:** A generic takeout-finance mechanism is established and operating at scale.
 
 ## 2026-12-22 — Financial distress versus project operation
 
@@ -44,16 +40,33 @@ The US Department of Transportation's retrospective of four TIFIA toll-road proj
 
 ## 2026-12-22 — Emerging-market and Nigerian context
 
-A study of 28 major African dam projects reports that risk-attenuation procedures, erratic or ill-timed fund releases, and financing arrangements were associated with project delays and overruns. Its abstract uses causal language but reports correlations; stronger causal evidence is required before relying on that interpretation.
+A World Bank Policy Lab report based on interviews from 2019 through March 2020 describes Nigeria's scarcity of long-term local-currency private finance, banks' reluctance to lend long-term because of short-term liabilities, limited institutional-investor capacity to evaluate infrastructure, and limited diversification opportunities. It says there was then no market for refinancing construction debt once projects became operational, and notes InfraCredit's takeout facility as a recent change.
 
-World Bank policy material identifies Nigerian infrastructure constraints including long-term local-currency funding, delayed government invoice payments, dormant projects due to insufficient preparation/financial close, and possible use of factoring, subordinated loans, and collective guarantees.
+The same report describes InfraCredit's local-currency guarantee as a mechanism to improve the credit quality of infrastructure debt and attract pension funds, insurers, and other long-term investors.
 
-**Emerging hypothesis:** Financing procedures and the structure/timing of capital can themselves affect project execution—not merely respond to project risk.
+**Caution:** This is a historical baseline, not a description of the market in 2026.
 
-**Caution:** This is not proof that lender controls are generally harmful. They may protect capital against genuine execution and governance risks.
+## 2026-12-22 — InfraCredit substantially narrows the hypothesised gap
 
-## 2026-12-22 — Current research question
+Examined InfraCredit's official 2025 annual report, product descriptions, annual report metrics, and 2026 IFC announcement.
 
-Can we distinguish and measure cases where a project is economically recoverable but financially stranded, and determine whether existing mechanisms resolve those cases efficiently?
+**Findings:**
+- InfraCredit's mandate is to provide local-currency guarantees and mobilise long-term domestic debt for Nigerian infrastructure.
+- Its contingent refinancing guarantee is explicitly designed to support eligible greenfield projects with post-commercial-operation refinancing through guaranteed infrastructure bonds.
+- The 2025 annual report reports a ₦170bn contingent refinancing guarantee issued in December 2025 in support of Transgrid Enerco acquisition financing.
+- FY2025 guarantee transactions totalled ₦266.3bn: ₦96.3bn in direct guarantees across 13 clients and ₦170bn in the contingent refinancing guarantee.
+- The report's headline impact panel reports ₦492bn total guaranteed debt, including ₦322bn direct guarantees and ₦170bn contingent refinancing guarantee, 20 pension-fund investors, and 27 projects reaching financial close. These are report-level figures and should not be conflated with FY2025 transaction flow.
+- The 2025 report states that the originated/contracted pipeline was ₦628.8bn and mandated pipeline ₦1.26tn across 79 clients; management describes execution scalability as the growth constraint rather than pipeline depth.
+- InfraCredit's published eligibility includes naira debt, acceptable credit profile, minimum BBB- investment grade, adequate security, eligible infrastructure, and issuer PENCOM compliance.
+- Its annual report describes a multi-stage origination, diligence, credit approval, documentation, conditions-precedent, and financial-close process.
+- An IFC announcement dated September 2026 states that InfraCredit had facilitated over ₦600bn in long-term local-currency financing across 28 projects and supported 14 first-time issuers.
 
-**Next:** Build a case matrix of successful rescues, failed rescues, refinancing, restructuring, and abandonment. For each case, record project operations, cash generation, debt structure, cause of distress, capital providers, intervention, timing, final outcomes, and counterfactual uncertainty.
+**Decision:** The original transition hypothesis is not a valid novelty claim in Nigeria. A mature, active institution already addresses much of it.
+
+**New question:** What happens before a project reaches the threshold at which an institution like InfraCredit can guarantee it? Are worthwhile projects lost in preparation, structuring, sponsor-capability, data, risk allocation, or execution—or are they correctly rejected?
+
+**Caution:** InfraCredit's annual report and announcements are primary institutional sources but are self-reported. Output metrics do not prove additionality, project productivity, or a market failure.
+
+## 2026-12-22 — Next research question
+
+Investigate the project-preparation-to-financial-close funnel. Seek actual data on projects screened, mandated, credit-approved, guaranteed, delayed, rejected, withdrawn, and reaching financial close. Separate project quality from process friction and institutional capacity.
