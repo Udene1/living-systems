@@ -100,3 +100,11 @@
 **Reason:** AFC's September 2019 letter, as reported contemporaneously, said PPA and PCOA matters with the Federal Government remained unresolved and threatened the GCF approval. GCF's March 2020 Board decision separately required evidence of AFC's final internal approvals and authority/capacity to implement. The public record does not establish whether one caused the other.
 
 **Implication:** Do not reduce FP104's lapse to “government failed to guarantee” or “AFC failed internally.” Reconstruct the sequence and distinguish rational commercial disagreement from avoidable transaction-execution friction.
+
+## 2026-12-22 — Do not treat the 14 solar IPPs as a homogeneous failed cohort
+
+**Decision:** Build a project-level outcome register and compare with delivered Nigerian solar projects.
+
+**Reason:** Two named 2016 projects now have inferred cancellation classifications, while NSIA's separate 10MW Kumbotso plant was commissioned in 2023. The latter is a counterexample to blanket claims about solar delivery, but is not a like-for-like control. The 14 projects may differ in sponsor quality, site, grid, tariff and risk structure.
+
+**Implication:** No aggregate diagnosis until all 14 projects are reconciled individually.
