@@ -45,3 +45,14 @@ Project preparation and guarantees already exist. The research question is which
 ## Status
 
 Exploratory research. No product, financial instrument, market, or implementation has been selected. The current hypothesis remains unproven.
+
+
+## Latest research finding — 22 December 2026
+
+A major new case is the Green Climate Fund's Nigeria Solar IPP Support Program (FP104). It was approved in February 2019 to support 3–5 utility-scale solar projects, with US$100m GCF financing and US$367m co-financing, but the GCF now marks it lapsed in February 2021 with no financing recorded. Board decisions show repeated deadline extensions because AFC had not evidenced final internal approvals and implementation authority/capacity. The full internal reasons remain unverified.
+
+The original proposal also says the 14 solar PPAs' tariff was unsustainable for NBET and that most projects required concessional finance to work at a lower tariff. This makes affordability and sovereign contingent liabilities central—not simply lender appetite.
+
+The Nasarawa State University accommodation PPP reached reported commercial close through a concession agreement signed 7 May 2025 with Advent Integrated Services. Financial close and construction remain unverified. Nasarawa's December 2025 Project Facilitation Fund plan describes the same upstream project-preparation problems under study, but its published performance framework still contains baseline/target placeholders.
+
+**Current focus:** the transition from project preparation and financing approval to an executable, financially closed transaction. Separate project economics, sponsor capability, public-risk affordability, and institutional execution. No product opportunity is validated.
