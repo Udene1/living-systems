@@ -41,3 +41,27 @@
 **Decision:** Investigate the project-preparation-to-financial-close funnel, including whether potentially productive projects fail to become bankable and whether transaction execution capacity is a binding constraint.
 
 **Reason:** InfraCredit's published criteria set a defined credit and documentation threshold. Its annual report reports a large pipeline and identifies execution scalability as a current institutional constraint. These are research leads, not proof of a market failure.
+
+## 2026-12-22 — Reject generic project-preparation platform as a novelty claim
+
+**Decision:** Do not propose a generic project-preparation fund, readiness marketplace, or bankability advisory platform as a novel invention.
+
+**Reason:** AFC, NSIA, SMDF/AFC, UKNIAF, InfraCredit/NSIA and development partners already perform overlapping development, preparation, structuring, and finance functions. Their coverage and outcomes still need comparison, but existence alone defeats the broad novelty claim.
+
+## 2026-12-22 — Treat the 10% financial-close statistic as indicative only
+
+**Decision:** Do not cite the UKNIAF 100/20/10 pipeline graphic as a verified national project conversion rate.
+
+**Reason:** The UKNIAF briefing traces the statistic to a 2021 InfraCredit presentation. No underlying cohort, denominator, time window, or method was identified in the reviewed material.
+
+## 2026-12-22 — Use the 14 solar IPPs as a diagnostic case, not proof of a financing gap
+
+**Decision:** Investigate the 2016 solar IPP cohort in detail and compare it with Azura-Edo.
+
+**Reason:** The NIRP reports none of the 14 projects reached financial close and identifies government guarantees as a main barrier. Other sources point to tariff disputes, offtaker risk, grid constraints, and sponsor capability. The case is useful precisely because the causes are contested and interdependent.
+
+## 2026-12-22 — Distinguish project preparation from risk absorption
+
+**Decision:** Analyse feasibility/advisory, sponsor development capital, public/offtaker guarantees, grid readiness, tariff policy, and project execution as separate interventions.
+
+**Reason:** More preparation funding cannot fix an uneconomic tariff, weak sponsor, insolvent offtaker, missing grid, or unaffordable sovereign guarantee.
