@@ -83,3 +83,12 @@
 **Decision:** Mark the NSUK project as having reached reported commercial close on 7 May 2025, but not verified financial close or construction.
 
 **Reason:** NASIDA records concession agreement signing; news reports identify Advent Integrated Services and a 25-year BOT. There is no verified evidence yet of financing close, construction start, completion, or occupancy.
+
+
+## 2026-12-22 — Do not equate Nasarawa PFF financial projections with capital mobilisation
+
+**Decision:** Treat the PFF as formally designed, but classify its actual capitalisation and operating status as unverified.
+
+**Reason:** The published plan projects ₦7.712bn of 2026 capitalisation, but includes estimated state contributions, donor/DFI grants subject to agreements, projected reflows and other assumed sources. The public evidence reviewed does not yet establish cash receipts, appropriations released, fund balances, project approvals or disbursements. NASIDA's earlier report that the broader State Infrastructure Fund had not fully kicked off is a cautionary precedent, not proof that the new PFF is inactive.
+
+**Implication:** The institution itself becomes a case study in the gap between formal establishment and operational capital allocation. Do not claim a failure until primary budget, staffing and transaction records are obtained.
