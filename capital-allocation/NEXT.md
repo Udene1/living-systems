@@ -176,3 +176,47 @@ Use primary World Bank, IFC and MIGA records to reconstruct the Azura-Edo packag
 ## Workstream 7 — Recheck the 14-IPP cohort after the 2024 NIRP
 
 Search for official 2025–2026 status updates, revised PPAs, terminations, direct bilateral offtake, grid connection changes, and any individual projects that progressed. The NIRP's statement is a 2024-status baseline published in 2025, not proof of each project's status on 22 December 2026.
+
+## Workstream 8 — Forensic review of GCF FP104
+
+Find the complete implementation/lapse record:
+- What final internal approvals were missing?
+- Did AFC submit any certificate/legal opinion after the Board deadline?
+- Did GCF Secretariat issue a formal lapse/cancellation notice with reasons?
+- Were any of the 3–5 selected projects ever formally shortlisted?
+- Did AFC or AfDB finance any of the proposed projects through another facility?
+- What happened to the US$367m co-financing commitments?
+
+Do not assume that the entire 14-IPP cohort failed solely because FP104 lapsed.
+
+## Workstream 9 — Reconstruct solar tariff and public-liability economics
+
+For each project, model:
+- contracted tariff vs revised target tariff;
+- sponsor equity and required return;
+- debt currency, tenor and cost;
+- NBET payment security and PRG coverage;
+- PCOA/sovereign termination liability;
+- grid evacuation and curtailment;
+- cost of alternative generation, diesel and distributed energy;
+- social/economic value and carbon benefits.
+
+Test whether concessionality corrected a genuine market failure or merely made high-cost projects appear bankable.
+
+## Workstream 10 — Track NSUK concession implementation
+
+The concession agreement was signed 7 May 2025 with Advent Integrated Services under a 25-year BOT, initially 1,152 beds. Verify:
+- financial close and lender identity;
+- conditions precedent and sponsor equity;
+- notice to proceed and contractor;
+- construction commencement and current physical progress;
+- affordability/occupancy assumptions and student tariffs;
+- public guarantees, land, utilities and contingent liabilities.
+
+## Workstream 11 — Examine Nasarawa PFF as a live institutional experiment
+
+The December 2025 Business and Financial Plan identifies project-preparation fragmentation and proposes a state-owned PFF. Determine whether the fund has actually been capitalised, staffed and begun disbursing. Compare the published KPI placeholders with the intended MEL framework. Do not treat a strategy document as an operational fund.
+
+## Revised decision gate
+
+The opportunity, if any, must be demonstrated by a recurring failure in the transition from approved financing or prepared project to executable transaction. It must be measurable, costly, and not already addressed by AFC, NSIA, InfraCredit, state PFFs, DFIs or project sponsors.
