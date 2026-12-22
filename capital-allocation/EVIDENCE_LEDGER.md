@@ -423,3 +423,32 @@ https://www.thisdaylive.com/2022/04/25/six-years-after-signing-1125mw-power-purc
 **Use:** The reports provide a named 14-company PPA roster, project capacities and intended locations. The 2022 report quotes an NBET official saying none had reached financial close by then and lists the 14 names/capacities.
 
 **Limit:** These are press reports, not the executed PPA schedule or official NBET project register. They are useful for building the initial cohort list, but not sufficient to reconcile legal counterparties, project companies, amendments or successor licences. The 2022 report also contains anonymous allegations about sponsor competence and political selection; treat those as allegations, not verified findings.
+
+
+## E47 — KEDCO's 2023 plan shows HASKE commercial arrangement was unfinished
+
+**Kano Electricity Distribution Company, Rate Design and Filing Report, July 2023, Table 17.**  
+https://nerc.gov.ng/wp-content/uploads/2023/07/Kano%20Rate%20Case%20Application_20072023.pdf
+
+**Use:** KEDCO describes the 10MW HASKE Solar Plant at Kumbotso as a premium-grid-franchising partnership with Konexa and NSIA to supply medium- and maximum-demand customers in the Challawa Premium Grid area. The report states the project was 75% complete and the franchising agreement was yet to be finalised, with completion projected for Q3 2023.
+
+**Limit:** This is a regulatory rate-case filing and records the status/plan at the time, not proof of the eventual franchise agreement's exact terms or whether interim supply occurred. The filing's Q3 2023 target should not be treated as an actual completion date.
+
+## E48 — HASKE/KEDCO PPA and commencement of offtake
+
+**Kano Electricity Distribution Company, “KEDCO, Haske Solar Company Ltd. Sign Pact on 10MW Solar Power”; corroborating BusinessDay report, 20 August 2025.**  
+https://kedco.ng/kedco-haske-solar-company-ltd-sign-pact-on-10mw-solar-power/  
+https://businessday.ng/energy/article/kano-disco-begins-10mw-solar-power-offtake-from-haske-plant/
+
+**Use:** KEDCO announced a PPA with Haske Solar Company Ltd and commencement of 10MW solar offtake from the already operational plant. BusinessDay reported this in August 2025. The plant had been commissioned in January 2023. This establishes a reported post-commissioning commercial activation milestone.
+
+**Limit:** The announcements do not disclose the PPA's effective date, tariff, minimum-take obligation, payment security, metered monthly deliveries, billing, collections or whether interim supply arrangements existed. “Commencement of offtake” does not establish sustained utilisation or financial performance.
+
+## E49 — Kano Solar Fund 2024 financial statements
+
+**Kano Solar Fund, Financial Statements for year ended 31 December 2024, published by MOFI; PwC review report.**  
+https://mofi.com.ng/wp-content/uploads/2026/04/HASKE-SOLAR-COMPANY-LIMITED-_2024-AFS.pdf
+
+**Use:** The statements identify NSIA as fund/project manager and the Federal Government, Kano State and Kumbotso LGA as fund owners (80/15/5). At 31 December 2024 they report Federal Government contributions of ₦4.708bn, infrastructure assets of ₦7.353bn, cash of ₦3.638bn and trade/other payables of approximately ₦1.018bn. 2024 revenue comprises ₦348.5m investment income and ₦898.3m revaluation gains; no electricity-sales revenue line appears. The 2023 comparative similarly shows investment income and revaluation gains. PwC's report is a review engagement and explicitly states that it did not perform an audit.
+
+**Limit:** Fund-level statements may not capture all transactions at an operating company or distribution counterparties. Absence of a power-sales line does not prove no interim energy delivery. Do not label the infrastructure asset idle or quantify foregone revenue without generation, dispatch, billing and settlement records.
