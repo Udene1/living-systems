@@ -276,3 +276,34 @@ NASIDA lists a Q1 2026 Budget Implementation Report published 28 April 2026, and
 ## Workstream 17 — Verify NSUK first-phase financial close and construction
 
 The NSUK PPP reached reported commercial close in May 2025. Find the financing agreements, lender, equity contribution, financial-close certificate, notice to proceed, contractor/EPC, site handover, construction reports and dated progress evidence. The 24-month phase-one delivery period reported by a NASIDA official makes 2026 progress evidence especially important. Distinguish this concession from a separately TETFund-funded hostel at the university's Shabu-Lafia campus.
+
+
+## Workstream 18 — Resolve the 14-IPP identity problem before publishing cohort outcomes
+
+Do not join the original PPA roster to NERC's live register by approximate company name alone. Build an identity table with:
+- exact NBET PPA counterparty and executed PPA date;
+- NERC license number, exact licensee name and licence order;
+- original site, local government and state;
+- contracted capacity versus licensed capacity;
+- developer/project-company relationship and ownership;
+- any renaming, transfer, amendment, replacement or successor;
+- PPA/PCOA execution and termination evidence.
+
+Flag uncertain joins explicitly. In particular, investigate the Motir Dusable capacity/site discrepancy, Anjeed Kafanchan's legal identity, and the roster names not found verbatim in the current register. The live register's “Non-Operational” label is not a formal PPA termination notice.
+
+## Workstream 19 — Test whether Kumbotso's delivery architecture explains its commissioning
+
+Obtain primary records for:
+- actual funding source, release schedule and cost overruns/contingencies;
+- project development and procurement approvals;
+- EPC contract, scope, performance guarantees, completion tests and defects liability;
+- land title/site readiness and evacuation-line ownership/connection agreement;
+- PPA/offtake or supply arrangement, tariff and payment mechanism;
+- metered monthly generation, availability, curtailment and dispatch;
+- collections, operating costs, maintenance and current operational status.
+
+Compare its project manager, ownership, EPC and grid-evacuation bundling with the 14 NBET IPPs. Treat this as a mechanism comparison, not a causal control, until scale, offtake, financing and technical differences are accounted for.
+
+## Workstream 20 — Check licence and project status at source
+
+For each likely PPA cohort member, seek the underlying NERC licence/order and any renewal, variation, transfer or cancellation notice. Reconcile the register with NBET's PPA schedule and project company records. Separate regulator's current operating status, licence validity/expiry, PPA validity/termination, sponsor status, physical construction, and formal cancellation versus tracker-inferred cancellation.
