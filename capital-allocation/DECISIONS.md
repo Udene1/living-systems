@@ -92,3 +92,11 @@
 **Reason:** The published plan projects ₦7.712bn of 2026 capitalisation, but includes estimated state contributions, donor/DFI grants subject to agreements, projected reflows and other assumed sources. The public evidence reviewed does not yet establish cash receipts, appropriations released, fund balances, project approvals or disbursements. NASIDA's earlier report that the broader State Infrastructure Fund had not fully kicked off is a cautionary precedent, not proof that the new PFF is inactive.
 
 **Implication:** The institution itself becomes a case study in the gap between formal establishment and operational capital allocation. Do not claim a failure until primary budget, staffing and transaction records are obtained.
+
+## 2026-12-22 — Separate FP104's contracting bottleneck from its internal approval condition
+
+**Decision:** Treat public-counterparty contract negotiations and AFC's internal authorisation/capacity condition as distinct, potentially interacting failure modes.
+
+**Reason:** AFC's September 2019 letter, as reported contemporaneously, said PPA and PCOA matters with the Federal Government remained unresolved and threatened the GCF approval. GCF's March 2020 Board decision separately required evidence of AFC's final internal approvals and authority/capacity to implement. The public record does not establish whether one caused the other.
+
+**Implication:** Do not reduce FP104's lapse to “government failed to guarantee” or “AFC failed internally.” Reconstruct the sequence and distinguish rational commercial disagreement from avoidable transaction-execution friction.
