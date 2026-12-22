@@ -394,3 +394,32 @@ https://www.thecable.ng/nasarawa-government-signs-deal-with-private-firm-to-buil
 **Use:** The official register lists the NSUK student accommodation PPP at ₦14.5bn indicative value, 48-month duration, and “Implementation” phase. The concessionaire is Advent Integrated Services under a 25-year BOT/DBOT concession; the first phase is 1,152 beds. A NASIDA official's contemporaneous LinkedIn post says phase one was to be delivered over 24 months and describes the transaction as commercial close.
 
 **Limit:** The published status label and concession signature do not verify debt/equity funding, financial close, notice to proceed, construction start or physical progress. The NASIDA page's displayed last-update date is 9 August 2024 even though it includes the May 2025 milestone, so its “Implementation” label may not be a fresh progress report.
+
+
+## E44 — NERC current licensee register: non-operational solar licences and identity mismatches
+
+**Nigerian Electricity Regulatory Commission, “List of Licensees” (live register, accessed 22 December 2026).**  
+https://nerc.gov.ng/need-help/services/licencees/
+
+**Use:** The register lists multiple solar licensees as non-operational. Examples include Pan Africa Solar Limited (75MW, Kankia, Katsina; NERC/LC/123), Nigeria Solar Capital Partners Limited (100MW, Ganjuwa, Bauchi; NERC/LC/125), LR-Aaron Power Limited (100MW, Gwagwalada, FCT; NERC/LC/127), KVK Power (Nigeria) PVT Limited (100MW, Yabo, Sokoto; NERC/LC/116), Middle Band Solar One Limited (100MW, Lokoja, Kogi; NERC/LC/136), Motir Dusable Power Investment Limited (300MW, Udi, Enugu; NERC/LC/137), Nova Solar 5 Farms Limited (100MW, Kankiya, Katsina; NERC/LC/138), Nova Scotia Power Development Limited (80MW, Dutse, Jigawa; NERC/LC/140), Afrinergia Power Limited (50MW, Kokona, Nasarawa; NERC/LC/142), and CT Cosmos Limited (70MW, Mangu, Plateau; NERC/LC/143). It also lists Anjeed Kafanchan Solar Limited (100MW, Kaduna; NERC/LC/114), Oriental Renewable Solutions Limited (50MW, Dutse, Jigawa; NERC/LC/154), EN Consulting and Projects Limited (50MW, Igabi, Kaduna; NERC/LC/155), and Quaint Global Energy (50MW, Kaura, Kaduna; NERC/LC/153).
+
+**Limit:** The live register does not map one-to-one onto the 14 NBET PPA roster published in 2016/2022. Motir's current listed capacity/site differs from the 100MW Nasarawa roster entry; some company names differ or are absent verbatim; other solar licensees appear in the register. A licensee may have been renamed, amended, transferred or be a separate project. Do not assert that every listed solar license belongs to the 14-project PPA cohort without primary identity evidence. NERC's “Non-Operational” status is not a formal PPA termination notice or proof of project cancellation. The register itself contains apparent data inconsistencies, so validate licence records against underlying orders where material.
+
+## E45 — Kumbotso primary commissioning release and delivery model
+
+**Nigeria Sovereign Investment Authority, “President Buhari Commissions 10MW Kano Solar Project,” 30 January 2023.**  
+https://nsia.com.ng/download/35/press-release/9578/press-release-kano-solar-commissioning-rev-6-0_au.pdf
+
+**Use:** NSIA reports a 10MW, US$16m grid-connected PV plant on 24 hectares, jointly owned by the Federal Government, Kano State and Kumbotso LGA. NSIA acted as funds and project manager and says it developed, constructed and operationalised the project over approximately two years. The project included 12km of energy evacuation infrastructure. NSIA says the EPC consortium of Eauxwell Nigeria and Greencells Energy Middle East & Africa delivered it on a turnkey, lump-sum, date-certain basis.
+
+**Limit:** This is a primary institutional announcement, but self-reported. It establishes commissioning and the stated delivery arrangement, not independently audited generation, plant availability, payment collections, operating costs or long-run performance. It is 10MW and differs from the 50–100MW private NBET PPA projects in scale, ownership and risk allocation.
+
+## E46 — Published roster of the 14 solar PPAs
+
+**Vanguard, “Solar power devt: Investors commit $2.5bn into 14 projects,” 22 July 2016; and THISDAY, “Six Years After Signing 1125mw Power Purchase Deals, 14 Firms Fail to Get Funding,” 25 April 2022.**  
+https://www.vanguardngr.com/2016/07/solar-power-devt-investors-commit-2-5bn-14-projects/  
+https://www.thisdaylive.com/2022/04/25/six-years-after-signing-1125mw-power-purchase-deals-14-firms-fail-to-get-funding/
+
+**Use:** The reports provide a named 14-company PPA roster, project capacities and intended locations. The 2022 report quotes an NBET official saying none had reached financial close by then and lists the 14 names/capacities.
+
+**Limit:** These are press reports, not the executed PPA schedule or official NBET project register. They are useful for building the initial cohort list, but not sufficient to reconcile legal counterparties, project companies, amendments or successor licences. The 2022 report also contains anonymous allegations about sponsor competence and political selection; treat those as allegations, not verified findings.
