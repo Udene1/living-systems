@@ -5,7 +5,7 @@ This register records sources used in the current investigation. A source suppor
 ## E01 — Investor demand and capital misallocation
 
 **Choi, Tian, Wu, Kargar (2025), “Investor demand, firm investment, and capital misallocation,” Journal of Financial Economics.**  
-https://doi.org/ (bibliographic DOI to verify before formal citation; article record: https://www.sciencedirect.com/)
+https://doi.org/10.1016/j.jfineco.2025.104039 (publisher record: https://www.sciencedirect.com/science/article/abs/pii/S0304405X25000479)
 
 **Use:** Model-based evidence that investor-demand fluctuations can affect equity issuance, investment, and dispersion in marginal product of capital among US public firms.  
 **Limit:** Model-based estimates and US public-company setting; not a universal estimate of global misallocation.
@@ -13,7 +13,7 @@ https://doi.org/ (bibliographic DOI to verify before formal citation; article re
 ## E02 — Financial market concentration and misallocation
 
 **Neuhann and Sockin (2024), “Financial market concentration and misallocation,” Journal of Financial Economics.**  
-https://www.sciencedirect.com/
+https://doi.org/10.1016/j.jfineco.2024.103875 (publisher record: https://www.sciencedirect.com/science/article/pii/S0304405X24000989)
 
 **Use:** Theoretical mechanism connecting market concentration, price impact, and capital misallocation.  
 **Limit:** Model implications should not be presented as direct measurement of all markets.
