@@ -149,3 +149,19 @@ Returned to NASIDA's institutional document register and cross-checked the PFF p
 **Interpretation:** We have evidence of institutional design, but not yet evidence of funded operational capacity. The absence of an easily located public disbursement record is not proof that no disbursement occurred.
 
 **New analytical distinction:** institution established ≠ governance staffed ≠ capital appropriated ≠ cash released ≠ project-development investment approved ≠ project reaching financial close ≠ asset built and operating. The research dataset should record each milestone separately.
+
+
+## 2026-12-22 — FP104 had reached sponsor screening and negotiations before the programme stalled
+
+Reviewed TheCable's contemporaneous 13 September 2019 report, which cites an AFC letter dated 10 September 2019 to NBET.
+
+**Reported facts from the letter:**
+- AFC said the 14-project programme had stalled because agreements with the Federal Government could not be finalised.
+- AFC warned that unresolved PPA and PCOA matters needed progress by October 2019 or the GCF approval could lapse for a second time.
+- Thirteen sponsors had submitted detailed information packs after a request in November 2018.
+- AFC identified eight preferred projects in May 2019.
+- Those sponsors authorised funders to negotiate PPA, PCOA, PRG or other credit-support arrangements directly with NBET; NBET reportedly issued letters agreeing to work with funders.
+
+**Interpretation:** This adds evidence of an inter-organisational contracting bottleneck. FP104 was not simply an untouched approved proposal: sponsor information had been collected and a preferred group identified. However, the source is a news report quoting a letter, and “preferred” does not mean final credit approval or an investable project.
+
+**Causal separation:** The 2019 PPA/PCOA negotiation problem is distinct from the 2019–2020 GCF requirement that AFC submit evidence of its own final internal approvals and implementation authority/capacity. The public record does not prove whether one caused the other. The tariff/affordability problem is a third separate issue.
