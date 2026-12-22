@@ -179,3 +179,15 @@ The last concept is already substantially addressed by contingent refinancing gu
 **Falsification test:** Reconstruct the actual negotiation timeline and clause-level issues. If delay mainly reflects rational disagreement over price, termination compensation, or unaffordable liabilities, classify it as an economic/policy constraint, not an execution coordination failure. If repeated document/approval dependencies created avoidable delay across otherwise viable deals, quantify that separately.
 
 **Status:** Plausible and better evidenced than a generic information-gap hypothesis; still unproven.
+
+## H9 — The 2016 solar IPP cohort contains heterogeneous project outcomes and should not be treated as one failed asset
+
+**Hypothesis:** The 14 PPAs may have shared sector-wide contractual problems, but individual projects likely differed materially in sponsor capability, land/site readiness, grid connection, project economics and ability to survive delays.
+
+**Supporting observations:** Two named projects (Onyi/Afrinergia and Kankia/Pan Africa Solar) are now classified as cancelled by GEM, with cancellation inferred from inactivity; Kankia's NERC licence expired in 2024. NSIA's separate 10MW Kumbotso plant was commissioned in 2023.
+
+**Counterarguments:** Two inferred cancellations do not explain the other 12. Kumbotso is a different size and structure. GEM's inferred status is not formal cancellation. The shared PPA/offtaker and sovereign-risk constraints may still have been decisive.
+
+**Falsification test:** Reconstruct every project and compare sponsor, site, permit, grid, PPA, tariff, guarantee, financing, cancellation and replacement status. If project-specific readiness and sponsor differences explain most variation, avoid treating the cohort as a single institutional failure.
+
+**Status:** Strong reason to disaggregate; causal explanation unresolved.
